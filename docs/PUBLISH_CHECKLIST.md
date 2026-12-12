@@ -12,22 +12,25 @@ Status key: [x] done · [ ] open · (S) needs Shaya · (C) Claude
 - [ ] Final approval of the IT/EN texts (S)
 
 ## Contact form (Formspree)
-- [ ] Shaya creates a free Formspree account and a form that delivers to info@shaya-tech.com (S)
-- [ ] Check Formspree's DPA availability and terms in the account; confirm the data processing note in the privacy notice (S/C)
-- [ ] Set `formspree_id` in build.py, rebuild, push to PR #2 (C)
-- [ ] Real test: one submission → delivery checked in Aruba (IMAP) → reply-to = sender's email (C)
-- [ ] Spam: Formspree's default filter + `_gotcha` honeypot + client-side honeypot. No reCAPTCHA, to avoid Google cookies (C)
+- [x] Formspree account (Shaya) + form `xgayajak` → info@shaya-tech.com; archive OFF, Formshield ON, CAPTCHA OFF (C, 2026-12-12)
+- [ ] DPA: Formspree states GDPR compliance with SCCs as processor (formspree.io/security), but no signable DPA is published and the privacy policy dates from 2022. Request a DPA from team@formspree.io before go-live, or switch to Tally (EU, DPA included in its Terms) (S)
+- [x] `formspree_id` set and privacy notice updated (archive off; technical logs) (C)
+- [x] Real test 2026-12-12 15:14 UTC: IT + EN test submissions delivered to the Aruba Inbox (uids 762, 763), all fields correct (C). The Reply-To header was not visible through the read-only IMAP tool; check it on the first real reply.
+- [x] Spam: Formshield (ML) + `_gotcha` honeypot + client-side honeypot; no CAPTCHA (no Google cookies) (C)
 - [x] Error path tested (simulated 422 → error message with direct email) (C)
 
 ## Search and analytics (free, cookieless)
-- [ ] Google Search Console: Shaya adds the property "https://shaya-tech.com" (URL prefix) and chooses the "HTML tag" method; Claude puts the code in `gsc_verification`, then submits sitemap.xml after go-live (S/C)
-- [ ] Cloudflare Web Analytics (optional): Shaya creates a free account and adds the site **without** changing DNS (JS beacon); Claude sets `cf_analytics_token`; the privacy notice then switches to the analytics text automatically (S/C)
+- [x] Search Console: the existing **Domain** property `shaya-tech.com` is unverified (it needs a DNS TXT record, which is out of scope). A URL-prefix property `https://shaya-tech.com/` was prepared; the verification file `google28870a24a1484ed4.html` is in this PR (C)
+- [ ] After go-live: press Verify, submit sitemap.xml, inspect home IT/EN (C)
+- [x] Cloudflare Web Analytics: site added in Shaya's account (JS snippet, no DNS change); beacon in all pages; privacy notice lists Cloudflare and "no cookies" (C)
 
 ## Technical QA (re-run after any change: `qa.py` in ops repo notes)
 - [x] 9 pages × 3 viewports: no overflow, no JS errors
 - [x] axe-core WCAG 2 A/AA + best practices: 0 violations
 - [x] Internal links/anchors, canonical, hreflang reciprocity, language switch, mobile menu
 - [x] Meta titles 10–65 chars, descriptions 50–165 chars, one h1 per page, OG image
+- [x] Performance (local, 2026-12-12): home is about 105 KB; first contentful paint under 150 ms; the only external request is the Cloudflare beacon
+- [x] Security: HTTPS (GitHub Pages), no third-party scripts except the Cloudflare beacon, no cookies, no inline secrets; form posts only to formspree.io
 
 ## Go-live (only after explicit approval)
 - [ ] Merge PR #2 → GitHub Pages builds main (C, after S approval)

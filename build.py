@@ -21,7 +21,7 @@ CONFIG = {
     # Public phone number on the site: pending Shaya's final confirmation.
     "show_phone": True,
     # Cookieless statistics (Cloudflare Web Analytics token). Empty = no analytics script.
-    "cf_analytics_token": "",
+    "cf_analytics_token": "366bf67247f04cb5ac6368e2b049fa11",
     # Google Search Console HTML-tag verification code. Empty = no tag.
     "gsc_verification": "",
     "updated": "2026-12-12",
@@ -281,6 +281,7 @@ PRIVACY = {
 <ul>
 <li>GitHub, Inc. (hosting del sito tramite GitHub Pages), con sede negli Stati Uniti;</li>
 {form_processor}
+{analytics_processor}
 <li>il fornitore del servizio di posta elettronica di Shaya-Tech (Aruba S.p.A., Italia), per i messaggi ricevuti via email.</li>
 </ul>
 <p>Per i fornitori con sede fuori dall'Unione europea il trasferimento avviene sulla base delle garanzie previste dal GDPR, come l'EU-US Data Privacy Framework o le clausole contrattuali standard.</p>
@@ -310,6 +311,7 @@ PRIVACY = {
 <ul>
 <li>GitHub, Inc. (site hosting via GitHub Pages), based in the United States;</li>
 {form_processor}
+{analytics_processor}
 <li>Shaya-Tech's email provider (Aruba S.p.A., Italy), for messages received by email.</li>
 </ul>
 <p>For providers based outside the European Union, transfers rely on the safeguards provided by the GDPR, such as the EU-US Data Privacy Framework or standard contractual clauses.</p>
@@ -325,10 +327,12 @@ PRIVACY = {
 PRIV_EXTRA = {
     "it": {"form": "<li>Formspree, Inc. (Stati Uniti), che riceve i messaggi del modulo di contatto e li inoltra all'email di Shaya-Tech. L'archivio dei messaggi presso Formspree è disattivato; il servizio può conservare registri tecnici (per esempio l'indirizzo IP) per sicurezza e prevenzione dello spam;</li>",
            "form_off": "<li>il tuo fornitore di posta elettronica, perché il modulo prepara un messaggio che invii dal tuo programma di posta;</li>",
+           "an_proc": "<li>Cloudflare, Inc. (Stati Uniti), per le statistiche di visita aggregate, senza cookie;</li>",
            "an_on": "Le statistiche di visita sono raccolte con Cloudflare Web Analytics, che non usa cookie e non identifica i singoli visitatori.",
            "an_off": "Il sito non usa strumenti di statistica.", "upd": "12 dicembre 2026"},
     "en": {"form": "<li>Formspree, Inc. (United States), which receives contact form messages and forwards them to Shaya-Tech's email. Message archiving at Formspree is switched off; the service may keep technical logs (for example the IP address) for security and spam prevention;</li>",
            "form_off": "<li>your own email provider, because the form prepares a message that you send from your email app;</li>",
+           "an_proc": "<li>Cloudflare, Inc. (United States), for aggregate visit statistics, without cookies;</li>",
            "an_on": "Visit statistics are collected with Cloudflare Web Analytics, which uses no cookies and does not identify individual visitors.",
            "an_off": "The site uses no statistics tools.", "upd": "12 December 2026"},
 }
@@ -390,8 +394,6 @@ def head(L, title, desc, path, alt_path, extra=""):
     ]
     if c["gsc_verification"]:
         tags.append(f'<meta name="google-site-verification" content="{E(c["gsc_verification"])}">')
-    if c["cf_analytics_token"]:
-        tags.append(f'<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon=\'{{"token": "{E(c["cf_analytics_token"])}"}}\'></script>')
     return "\n".join(tags) + extra
 
 def header(L, current=None, alt_path="/"):
@@ -403,6 +405,11 @@ def header(L, current=None, alt_path="/"):
 <button class="menu-btn" aria-expanded="false" aria-controls="nav">{E(L["menu"])}</button>
 <nav class="nav" id="nav" aria-label="Main">{links}<a class="lang" href="{alt_path}" hreflang="{L["other_lang"]}" lang="{L["other_lang"]}">{E(L["other_label"])}</a><a class="btn" href="{L["prefix"]}/#{ANCHORS[L["lang"]]["con"]}">{E(L["cta"])}</a></nav>
 </div></header>'''
+
+def cf_beacon():
+    # Cloudflare Web Analytics: cookieless, no DNS change (JS snippet). Empty token = nothing loaded.
+    t = CONFIG["cf_analytics_token"]
+    return (f'<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon=\'{{"token": "{E(t)}"}}\'></script>') if t else ""
 
 def footer(L):
     c = CONFIG
@@ -417,7 +424,8 @@ def footer(L):
 </div>
 <div class="legal"><p>{E(legal)}</p><p>© {c["year"]} Shaya-Tech</p></div>
 </div></footer>
-<script src="/assets/js/site.js" defer></script>'''
+<script src="/assets/js/site.js" defer></script>
+{cf_beacon()}'''
 
 def page(L, title, desc, path, alt_path, body, current=None, extra_head=""):
     return f'''<!doctype html>
@@ -530,7 +538,8 @@ def privacy(L):
     c = CONFIG; x = PRIV_EXTRA[L["lang"]]
     txt = PRIVACY[L["lang"]].format(vat=c["vat"], vat_eu=c["vat_eu"], email=c["email"], updated_h=x["upd"],
                                     form_processor=x["form"] if c["formspree_id"] else x["form_off"],
-                                    analytics_note=x["an_on"] if c["cf_analytics_token"] else x["an_off"])
+                                    analytics_note=x["an_on"] if c["cf_analytics_token"] else x["an_off"],
+                                    analytics_processor=x["an_proc"] if c["cf_analytics_token"] else "")
     return f'<section><div class="wrap doc">{txt}</div></section>'
 
 def write(rel, s):
