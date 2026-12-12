@@ -21,12 +21,12 @@
 
   form.addEventListener('submit', function (e) {
     e.preventDefault();
-    if (form.querySelector('.hp input').value) return; // bot
+    if (form.querySelector('.hp input').value) return; // bot (honeypot)
     if (!form.checkValidity()) { form.reportValidity(); return; }
     var data = new FormData(form);
-    var key = t.key || '';
+    var fs = t.fs || '';
 
-    if (!key) {
+    if (!fs) {
       // No form service configured yet: hand the message to the visitor's mail app.
       var lines = ['name', 'company', 'email', 'phone', 'topic'].map(function (k) {
         var v = data.get(k); return v ? (form.querySelector('[name="' + k + '"]').dataset.label + ': ' + v) : null;
@@ -38,13 +38,14 @@
       return;
     }
 
-    data.append('access_key', key);
-    data.append('subject', t.subject + ' - ' + (data.get('company') || data.get('name')));
-    data.append('from_name', 'shaya-tech.com');
+    data.delete('privacy');
+    data.append('_subject', t.subject + ' - ' + (data.get('company') || data.get('name')));
+    data.append('privacy_notice_read', 'yes');
     var submit = form.querySelector('button[type="submit"]');
     submit.disabled = true; say(t.msgSending);
-    fetch('https://api.web3forms.com/submit', { method: 'POST', body: data, headers: { Accept: 'application/json' } })
-      .then(function (r) { return r.json().then(function (j) { return { ok: r.ok && j.success, j: j }; }); })
+    // Formspree: https://help.formspree.io (AJAX available on all plans). The "email" field becomes Reply-To.
+    fetch('https://formspree.io/f/' + encodeURIComponent(fs), { method: 'POST', body: data, headers: { Accept: 'application/json' } })
+      .then(function (r) { return { ok: r.ok }; })
       .then(function (res) {
         if (res.ok) { form.reset(); say(t.msgOk, 'ok'); }
         else { say(t.msgErr, 'err'); }

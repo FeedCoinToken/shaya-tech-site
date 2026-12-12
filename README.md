@@ -7,7 +7,8 @@ Static website for shaya-tech.com, served by GitHub Pages from `main`.
 - The Italian site is at `/`; the English site is at `/en/`.
 
 Settings in `build.py` → `CONFIG`:
-- `web3forms_key`: free contact-form relay. While it is empty, the form opens the visitor's own mail app.
+- `formspree_id`: free contact-form relay (Formspree; AJAX works on all plans; free plan is 50 submissions a month). While it is empty, the form opens the visitor's own mail app.
+- `show_phone`: shows or hides the public phone number.
 - `cf_analytics_token`: Cloudflare Web Analytics, cookieless. While it is empty, there is no statistics script.
 - `gsc_verification`: Google Search Console verification meta tag.
 

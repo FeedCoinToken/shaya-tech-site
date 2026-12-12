@@ -15,8 +15,11 @@ CONFIG = {
     "owner": "Shaya Ahmadi",
     "vat": "03323170609",
     "vat_eu": "IT03323170609",
-    # Free form relay (web3forms.com). Empty = the form opens the visitor's mail app instead.
-    "web3forms_key": "",
+    # Contact form relay: Formspree form id (the part after formspree.io/f/). Empty = the form
+    # opens the visitor's mail app instead. Activate only with Shaya's approval.
+    "formspree_id": "",
+    # Public phone number on the site: pending Shaya's final confirmation.
+    "show_phone": True,
     # Cookieless statistics (Cloudflare Web Analytics token). Empty = no analytics script.
     "cf_analytics_token": "",
     # Google Search Console HTML-tag verification code. Empty = no tag.
@@ -38,21 +41,21 @@ IT = {
     "nav": [("Servizi", "/#servizi"), ("Come lavoro", "/#metodo"), ("Insights", "/insights/"), ("Contatti", "/#contatti")],
     "cta": "Descrivi la tua esigenza",
     "home_title": "Shaya-Tech | Consulenza tecnica e digitale per le imprese",
-    "home_desc": "Consulenza tecnica e digitale, sviluppo commerciale B2B e supporto allo sviluppo internazionale per piccole e medie imprese. Un solo referente, dal primo confronto all'avvio del lavoro.",
+    "home_desc": "Consulenza tecnica e digitale, sviluppo commerciale B2B e supporto allo sviluppo internazionale per piccole e medie imprese.",
     "h1": "Consulenza tecnica e digitale per imprese che vogliono crescere.",
     "lede": "Shaya-Tech aiuta le aziende a chiarire di cosa hanno bisogno, a scegliere soluzioni tecnologiche adatte e a trovare nuove opportunità commerciali, in Italia e all'estero. Un solo referente, dal primo confronto all'avvio del lavoro.",
     "cta2": "Come lavoro",
     "schem": {"you": "La tua azienda", "you_s": "esigenza o obiettivo", "me_s": "analisi e coordinamento",
               "a": "Soluzione tecnica", "b": "Professionista partner", "c": "Nuovo cliente o mercato",
               "aria": "Schema: la tua azienda si rivolge a Shaya-Tech, che analizza l'esigenza e la collega a una soluzione tecnica, a un professionista partner o a un nuovo cliente o mercato."},
-    "svc_h": "Servizi", "svc_lede": "Alcuni servizi sono svolti direttamente da Shaya-Tech. Per le competenze specialistiche intervengono professionisti e aziende indipendenti. La differenza è sempre dichiarata.",
+    "svc_h": "Servizi", "svc_lede": "Alcuni servizi sono svolti direttamente da Shaya-Tech. Per le competenze specialistiche intervengono professionisti e aziende indipendenti. La differenza è indicata qui sotto.",
     "direct_t": "Svolti da Shaya-Tech", "direct_n": "Consulenza erogata direttamente da Shaya Ahmadi.",
     "direct": [
         ("Analisi tecnica e digitale", "Valutazione di sito, strumenti e processi digitali dell'azienda. Il risultato è un quadro chiaro di priorità e requisiti, scritto in modo comprensibile."),
         ("Definizione del progetto", "Un'esigenza diventa un brief preciso: obiettivi, funzioni, vincoli e tempi. Così le offerte di fornitori diversi si possono confrontare sulla stessa base."),
         ("Sviluppo commerciale B2B", "Ricerca di mercato, individuazione di potenziali clienti, fornitori e partner, e presentazioni mirate tra aziende quando c'è un interesse reale da entrambe le parti."),
         ("Sviluppo internazionale", "Supporto alle aziende che cercano fornitori, acquirenti o partner in altri paesi, e alle aziende estere interessate al mercato italiano."),
-        ("Coordinamento con professionisti", "Quando servono competenze specialistiche, Shaya-Tech individua i professionisti adatti e resta il punto di riferimento durante l'avvio."),
+        ("Coordinamento con professionisti", "Quando servono competenze specialistiche, Shaya-Tech individua professionisti adatti e, se concordato, resta il punto di riferimento durante l'avvio."),
     ],
     "partner_t": "Svolti da partner indipendenti", "partner_n": "Professionisti e agenzie scelti per il singolo progetto.",
     "partner": [
@@ -61,35 +64,37 @@ IT = {
         ("Software e automazioni", "Strumenti su misura e integrazioni tra sistemi."),
         ("Altri servizi specialistici", "Secondo le esigenze del progetto."),
     ],
-    "disclosure": "Il partner presenta la propria offerta, firma il contratto direttamente con il cliente ed è responsabile del lavoro che svolge. Shaya-Tech può ricevere un compenso dal partner per la segnalazione: viene sempre indicato prima che tu decida.",
+    "disclosure": "Il partner presenta la propria offerta, firma il contratto direttamente con il cliente ed è responsabile del lavoro che svolge. Shaya-Tech può ricevere dal partner un compenso per la segnalazione.",
     "proc_h": "Come lavoro", "proc_lede": "Quattro passaggi, dal primo messaggio all'avvio del lavoro.",
     "steps": [
-        ("Primo contatto", "Descrivi la tua esigenza con il modulo o via email. Ricevi una risposta personale con le domande utili a capire il caso."),
+        ("Primo contatto", "Descrivi la tua esigenza con il modulo o via email. Ricevi una risposta con le domande utili a capire il caso."),
         ("Analisi", "Si chiariscono obiettivi, vincoli e priorità. Se serve, si esaminano sito, strumenti o mercato di riferimento."),
-        ("Proposta", "Ricevi una proposta di lavoro diretto oppure la presentazione di uno o più partner adatti, con ruoli e condizioni chiari."),
-        ("Avvio e verifica", "Shaya-Tech coordina l'avvio e verifica che quanto concordato venga rispettato."),
+        ("Proposta", "Ricevi una proposta di lavoro diretto oppure la presentazione di uno o più partner adatti, con il ruolo di ciascuno indicato chiaramente."),
+        ("Avvio", "Se lo desideri, Shaya-Tech resta il punto di riferimento durante l'avvio. Il lavoro specialistico resta responsabilità di chi lo svolge."),
     ],
-    "who_h": "Per chi lavoro",
+    "who_h": "A chi mi rivolgo",
     "who": ["Piccole e medie imprese, in particolare industriali e manifatturiere",
             "Aziende che devono rinnovare il sito o gli strumenti digitali e non sanno da dove partire",
             "Aziende che cercano nuovi clienti, fornitori o partner, anche all'estero",
             "Aziende estere interessate a fornitori o partner italiani"],
     "about_h": "Chi è Shaya-Tech",
     "about": ["Shaya-Tech è l'attività professionale di Shaya Ahmadi, consulente in servizi tecnici e digitali con partita IVA in Italia.",
-              "Lavoro come consulente indipendente. Non rappresento un unico fornitore: per ogni progetto cerco la soluzione o il partner più adatto e dichiaro sempre il mio ruolo."],
+              "Lavoro come consulente indipendente. Non rappresento un unico fornitore: per ogni progetto cerco la soluzione o il partner più adatto, e il mio ruolo è indicato chiaramente."],
     "about_link": "Profilo LinkedIn",
     "ins_h": "Insights", "ins_lede": "Note pratiche su tecnologia, digitale e sviluppo commerciale per le imprese.", "ins_all": "Tutti gli articoli",
     "ins_title": "Insights | Shaya-Tech", "ins_desc": "Articoli pratici di Shaya-Tech su tecnologia, digitale e sviluppo commerciale per le imprese.",
     "ins_empty": "Nuovi articoli in preparazione.",
     "con_h": "Descrivi la tua esigenza",
-    "con_lede": "Bastano poche righe: cosa vuoi ottenere, entro quando e cosa hai già. Rispondo personalmente.",
+    "con_lede": "Bastano poche righe: cosa vuoi ottenere, entro quando e cosa hai già.",
     "k_email": "Email", "k_phone": "Telefono", "k_li": "LinkedIn",
     "f": {"name": "Nome e cognome", "company": "Azienda", "email": "Email", "phone": "Telefono", "opt": "(facoltativo)",
           "topic": "Argomento", "topics": ["Consulenza tecnica o digitale", "Sito web o progetto digitale", "Nuovi clienti o mercati", "Fornitori o acquisti internazionali", "Altro"],
           "message": "Messaggio", "consent": "Ho letto l'<a href=\"/privacy.html\">informativa privacy</a>.", "submit": "Invia richiesta",
           "subject": "Richiesta dal sito", "ok": "Richiesta inviata. Riceverai una risposta all'indirizzo indicato.",
           "mail": "Si è aperto il tuo programma di posta con il messaggio già compilato: premi Invia per completare.",
-          "err": "L'invio non è riuscito. Scrivi direttamente a info@shaya-tech.com.", "sending": "Invio in corso…"},
+          "err": "L'invio non è riuscito. Scrivi direttamente a info@shaya-tech.com.", "sending": "Invio in corso…",
+          "hp": "Non compilare questo campo",
+          "note_mail": "Premendo il pulsante si apre il tuo programma di posta con il messaggio già compilato."},
     "foot_tag": "Consulenza tecnica e digitale per le imprese.",
     "foot_nav": "Sito", "foot_con": "Contatti",
     "legal": "Shaya-Tech di Shaya Ahmadi, libero professionista. Consulente in servizi tecnici e digitali. Partita IVA {vat}.",
@@ -104,21 +109,21 @@ EN = {
     "nav": [("Services", "/en/#services"), ("How I work", "/en/#process"), ("Insights", "/en/insights/"), ("Contact", "/en/#contact")],
     "cta": "Describe your project",
     "home_title": "Shaya-Tech | Technical and digital consulting for businesses",
-    "home_desc": "Technical and digital consulting, B2B business development and international business support for small and mid-sized companies. One point of contact from the first conversation to the start of work.",
+    "home_desc": "Technical and digital consulting, B2B business development and international business support for small and mid-sized companies.",
     "h1": "Technical and digital consulting for companies that want to grow.",
     "lede": "Shaya-Tech helps companies clarify what they need, choose suitable technology and find new business opportunities, in Italy and abroad. One point of contact from the first conversation to the start of work.",
     "cta2": "How I work",
     "schem": {"you": "Your company", "you_s": "need or goal", "me_s": "analysis and coordination",
               "a": "Technical solution", "b": "Partner professional", "c": "New customer or market",
               "aria": "Diagram: your company comes to Shaya-Tech, which analyses the need and connects it to a technical solution, a partner professional or a new customer or market."},
-    "svc_h": "Services", "svc_lede": "Some services are delivered by Shaya-Tech directly. Specialist work is done by independent professionals and companies. Which is which is always stated.",
+    "svc_h": "Services", "svc_lede": "Some services are delivered by Shaya-Tech directly. Specialist work is done by independent professionals and companies. Which is which is shown below.",
     "direct_t": "Delivered by Shaya-Tech", "direct_n": "Consulting provided directly by Shaya Ahmadi.",
     "direct": [
         ("Technical and digital review", "A review of the company's website, tools and digital processes. The result is a clear, readable list of priorities and requirements."),
         ("Project definition", "A need becomes a precise brief: goals, features, constraints and timing, so quotes from different suppliers can be compared on the same basis."),
         ("B2B business development", "Market research, identifying potential customers, suppliers and partners, and targeted introductions between companies when there is real interest on both sides."),
         ("International business development", "Support for companies looking for suppliers, buyers or partners in other countries, and for foreign companies interested in the Italian market."),
-        ("Coordination with professionals", "When specialist skills are needed, Shaya-Tech finds suitable professionals and remains the point of contact while the work starts."),
+        ("Coordination with professionals", "When specialist skills are needed, Shaya-Tech finds suitable professionals and, if agreed, remains the point of contact while the work starts."),
     ],
     "partner_t": "Delivered by independent partners", "partner_n": "Professionals and agencies chosen for each project.",
     "partner": [
@@ -127,35 +132,37 @@ EN = {
         ("Software and automation", "Custom tools and system integrations."),
         ("Other specialist services", "As each project requires."),
     ],
-    "disclosure": "The partner makes its own offer, signs the contract directly with the client and is responsible for its work. Shaya-Tech may receive a referral fee from the partner; this is always stated before you decide.",
+    "disclosure": "The partner makes its own offer, signs the contract directly with the client and is responsible for its work. Shaya-Tech may receive a referral fee from the partner.",
     "proc_h": "How I work", "proc_lede": "Four steps from the first message to the start of work.",
     "steps": [
-        ("First contact", "Describe your need using the form or by email. You get a personal reply with the questions needed to understand the case."),
+        ("First contact", "Describe your need using the form or by email. You get a reply with the questions needed to understand the case."),
         ("Analysis", "Goals, constraints and priorities are clarified. Where useful, the website, tools or target market are reviewed."),
-        ("Proposal", "You receive a proposal for direct work, or an introduction to one or more suitable partners, with clear roles and terms."),
-        ("Start and follow-up", "Shaya-Tech coordinates the start and checks that what was agreed is delivered."),
+        ("Proposal", "You receive a proposal for direct work, or an introduction to one or more suitable partners, with each party's role clearly stated."),
+        ("Start", "If you wish, Shaya-Tech remains your point of contact while the work starts. Specialist work remains the responsibility of whoever delivers it."),
     ],
-    "who_h": "Who I work with",
+    "who_h": "Who this is for",
     "who": ["Small and mid-sized companies, especially in industry and manufacturing",
             "Companies that need to renew their website or digital tools and don't know where to start",
             "Companies looking for new customers, suppliers or partners, including abroad",
             "Foreign companies interested in Italian suppliers or partners"],
     "about_h": "About Shaya-Tech",
     "about": ["Shaya-Tech is the professional practice of Shaya Ahmadi, a consultant in technical and digital services registered for VAT in Italy.",
-              "I work as an independent consultant. I don't represent a single supplier: for each project I look for the most suitable solution or partner, and I always state my role."],
+              "I work as an independent consultant. I don't represent a single supplier: for each project I look for the most suitable solution or partner, and my role is clearly stated."],
     "about_link": "LinkedIn profile",
     "ins_h": "Insights", "ins_lede": "Practical notes on technology, digital and business development for companies.", "ins_all": "All articles",
     "ins_title": "Insights | Shaya-Tech", "ins_desc": "Practical articles from Shaya-Tech on technology, digital and business development for companies.",
     "ins_empty": "New articles are in preparation.",
     "con_h": "Describe your project",
-    "con_lede": "A few lines are enough: what you want to achieve, by when, and what you already have. I reply personally.",
+    "con_lede": "A few lines are enough: what you want to achieve, by when, and what you already have.",
     "k_email": "Email", "k_phone": "Phone", "k_li": "LinkedIn",
     "f": {"name": "Full name", "company": "Company", "email": "Email", "phone": "Phone", "opt": "(optional)",
           "topic": "Topic", "topics": ["Technical or digital consulting", "Website or digital project", "New customers or markets", "International suppliers or sourcing", "Other"],
           "message": "Message", "consent": "I have read the <a href=\"/en/privacy.html\">privacy notice</a>.", "submit": "Send request",
           "subject": "Website enquiry", "ok": "Request sent. You will receive a reply at the address you gave.",
           "mail": "Your email app has opened with the message filled in: press Send to finish.",
-          "err": "Sending failed. Please write to info@shaya-tech.com.", "sending": "Sending…"},
+          "err": "Sending failed. Please write to info@shaya-tech.com.", "sending": "Sending…",
+          "hp": "Leave this field empty",
+          "note_mail": "Pressing the button opens your email app with the message already filled in."},
     "foot_tag": "Technical and digital consulting for businesses.",
     "foot_nav": "Site", "foot_con": "Contact",
     "legal": "Shaya-Tech by Shaya Ahmadi, self-employed professional (libero professionista). Consultant in technical and digital services. VAT no. {vat_eu}.",
@@ -187,7 +194,7 @@ POSTS = [
 <p>Se vuoi, Shaya-Tech può fare questa verifica con te e, quando serve, presentarti professionisti adatti per l'intervento. <a href="/#contatti">Descrivi la tua esigenza</a>.</p>
 """},
         "en": {"slug": "three-signs-company-website", "date": "2026-12-12", "date_h": "12 December 2026",
-               "title": "Three signs your company website isn't bringing in enquiries",
+               "title": "Three signs your company website isn't bringing in enquiries", "seo_title": "3 signs your website isn't bringing in enquiries",
                "desc": "Three practical checks, done in half an hour, to see why a company website gets few enquiries.",
                "body": """
 <p>Many companies have a well-designed website but receive few enquiries. The problem is often not the design: it is three practical points you can check in half an hour, without paid tools.</p>
@@ -268,10 +275,12 @@ PRIVACY = {
 """,
 }
 PRIV_EXTRA = {
-    "it": {"form": "<li>Web3Forms (inoltro dei messaggi del modulo di contatto all'email di Shaya-Tech);</li>",
+    "it": {"form": "<li>Formspree, Inc. (Stati Uniti), che riceve i messaggi del modulo di contatto, li inoltra all'email di Shaya-Tech e li conserva nel proprio archivio per un periodo limitato;</li>",
+           "form_off": "<li>il tuo fornitore di posta elettronica, perché il modulo prepara un messaggio che invii dal tuo programma di posta;</li>",
            "an_on": "Le statistiche di visita sono raccolte con Cloudflare Web Analytics, che non usa cookie e non identifica i singoli visitatori.",
            "an_off": "Il sito non usa strumenti di statistica.", "upd": "12 dicembre 2026"},
-    "en": {"form": "<li>Web3Forms (relays contact form messages to Shaya-Tech's email);</li>",
+    "en": {"form": "<li>Formspree, Inc. (United States), which receives contact form messages, forwards them to Shaya-Tech's email and keeps them in its archive for a limited period;</li>",
+           "form_off": "<li>your own email provider, because the form prepares a message that you send from your email app;</li>",
            "an_on": "Visit statistics are collected with Cloudflare Web Analytics, which uses no cookies and does not identify individual visitors.",
            "an_off": "The site uses no statistics tools.", "upd": "12 December 2026"},
 }
@@ -351,11 +360,12 @@ def footer(L):
     c = CONFIG
     nav = "".join(f'<li><a href="{h}">{E(t)}</a></li>' for t, h in L["nav"])
     legal = L["legal"].format(vat=c["vat"], vat_eu=c["vat_eu"])
+    phone = f'<li><a href="tel:{c["phone_href"]}">{c["phone"]}</a></li>' if c["show_phone"] else ""
     return f'''<footer class="site-foot"><div class="wrap">
 <div class="foot-grid">
 <div><a class="brand" href="{L["prefix"]}/">{MARK.format(route="#3FB8A8", ink="#F4F6F5")}<span>Shaya-Tech</span></a><p>{E(L["foot_tag"])}</p></div>
 <div><p><strong>{E(L["foot_nav"])}</strong></p><ul class="foot-list">{nav}<li><a href="{L["prefix"]}/privacy.html">{E(L["privacy_label"])}</a></li></ul></div>
-<div><p><strong>{E(L["foot_con"])}</strong></p><ul class="foot-list"><li><a href="mailto:{c["email"]}">{c["email"]}</a></li><li><a href="tel:{c["phone_href"]}">{c["phone"]}</a></li><li><a href="{c["linkedin"]}" rel="me noopener">LinkedIn</a></li></ul></div>
+<div><p><strong>{E(L["foot_con"])}</strong></p><ul class="foot-list"><li><a href="mailto:{c["email"]}">{c["email"]}</a></li>{phone}<li><a href="{c["linkedin"]}" rel="me noopener">LinkedIn</a></li></ul></div>
 </div>
 <div class="legal"><p>{E(legal)}</p><p>© {c["year"]} Shaya-Tech</p></div>
 </div></footer>
@@ -380,7 +390,7 @@ def page(L, title, desc, path, alt_path, body, current=None, extra_head=""):
 def jsonld(L):
     c = CONFIG
     d = {"@context": "https://schema.org", "@type": "ProfessionalService", "name": "Shaya-Tech",
-         "url": c["domain"] + L["prefix"] + "/", "email": c["email"], "telephone": c["phone"], "vatID": c["vat_eu"],
+         "url": c["domain"] + L["prefix"] + "/", "email": c["email"], **({"telephone": c["phone"]} if c["show_phone"] else {}), "vatID": c["vat_eu"],
          "logo": c["domain"] + "/assets/img/apple-touch-icon.png", "image": c["domain"] + "/assets/img/og-image.png",
          "description": L["home_desc"], "areaServed": ["IT", "EU"],
          "founder": {"@type": "Person", "name": c["owner"], "sameAs": [c["linkedin"]]}, "sameAs": [c["linkedin"]]}
@@ -396,6 +406,7 @@ def home(L):
     p = POSTS[0][L["lang"]]
     post_link = f'{L["prefix"]}/insights/{p["slug"]}.html'
     topics = "".join(f"<option>{E(t)}</option>" for t in f["topics"])
+    phone_li = f'<li><span class="k">{E(L["k_phone"])}</span><a href="tel:{c["phone_href"]}">{c["phone"]}</a></li>' if c["show_phone"] else ""
     body = f'''
 <section class="hero" aria-labelledby="h1" style="padding:0"><div class="wrap">
 <div><h1 id="h1">{E(L["h1"])}</h1><p class="lede">{E(L["lede"])}</p>
@@ -430,10 +441,10 @@ def home(L):
 <div><h2 id="con-h">{E(L["con_h"])}</h2><p class="lede">{E(L["con_lede"])}</p>
 <ul class="direct-lines">
 <li><span class="k">{E(L["k_email"])}</span><a href="mailto:{c["email"]}">{c["email"]}</a></li>
-<li><span class="k">{E(L["k_phone"])}</span><a href="tel:{c["phone_href"]}">{c["phone"]}</a></li>
+{phone_li}
 <li><span class="k">{E(L["k_li"])}</span><a href="{c["linkedin"]}" rel="me noopener">linkedin.com/in/shaya-ahmadi</a></li>
 </ul></div>
-<form class="inquiry" novalidate data-key="{E(c["web3forms_key"])}" data-to="{c["email"]}" data-subject="{E(f["subject"])}" data-msg-ok="{E(f["ok"])}" data-msg-mail="{E(f["mail"])}" data-msg-err="{E(f["err"])}" data-msg-sending="{E(f["sending"])}">
+<form class="inquiry" novalidate data-fs="{E(c["formspree_id"])}" data-to="{c["email"]}" data-subject="{E(f["subject"])}" data-msg-ok="{E(f["ok"])}" data-msg-mail="{E(f["mail"])}" data-msg-err="{E(f["err"])}" data-msg-sending="{E(f["sending"])}">
 <div class="row2">
 <div class="field"><label for="f-name">{E(f["name"])}</label><input id="f-name" name="name" data-label="{E(f["name"])}" autocomplete="name" required></div>
 <div class="field"><label for="f-company">{E(f["company"])}</label><input id="f-company" name="company" data-label="{E(f["company"])}" autocomplete="organization" required></div>
@@ -444,9 +455,10 @@ def home(L):
 </div>
 <div class="field"><label for="f-topic">{E(f["topic"])}</label><select id="f-topic" name="topic" data-label="{E(f["topic"])}">{topics}</select></div>
 <div class="field"><label for="f-msg">{E(f["message"])}</label><textarea id="f-msg" name="message" required></textarea></div>
-<div class="hp" aria-hidden="true"><input name="botcheck" tabindex="-1" autocomplete="off"></div>
+<div class="hp" aria-hidden="true"><label>{E(f["hp"])}<input name="_gotcha" tabindex="-1" autocomplete="off"></label></div>
 <label class="check"><input type="checkbox" name="privacy" required><span>{f["consent"]}</span></label>
 <button class="btn" type="submit">{E(f["submit"])}</button>
+{"" if c["formspree_id"] else f'<p class="muted" style="font-size:.95rem;margin:10px 0 0">{E(f["note_mail"])}</p>'}
 <p class="form-status" role="status" aria-live="polite"></p>
 </form>
 </div></section>'''
@@ -469,7 +481,7 @@ def post_page(L, p):
 def privacy(L):
     c = CONFIG; x = PRIV_EXTRA[L["lang"]]
     txt = PRIVACY[L["lang"]].format(vat=c["vat"], vat_eu=c["vat_eu"], email=c["email"], updated_h=x["upd"],
-                                    form_processor=x["form"] if c["web3forms_key"] else "",
+                                    form_processor=x["form"] if c["formspree_id"] else x["form_off"],
                                     analytics_note=x["an_on"] if c["cf_analytics_token"] else x["an_off"])
     return f'<section><div class="wrap doc">{txt}</div></section>'
 
@@ -490,7 +502,7 @@ def build():
             me, other = p[L["lang"]], p[O["lang"]]
             body, ld = post_page(L, me)
             path = f"{pre}/insights/{me['slug']}.html"
-            write(path, page(L, f"{me['title']} | Shaya-Tech", me["desc"], path, f"{opre}/insights/{other['slug']}.html", body, current=f"{pre}/insights/", extra_head=ld))
+            write(path, page(L, me.get("seo_title", me["title"]) + " | Shaya-Tech", me["desc"], path, f"{opre}/insights/{other['slug']}.html", body, current=f"{pre}/insights/", extra_head=ld))
             urls.append(path)
     nf = f'<section><div class="wrap"><h1>{E(IT["nf_h"])}</h1><p>{E(IT["nf_p"])}</p><p><a class="btn" href="/">{E(IT["nf_home"])}</a></p><p lang="en"><a href="/en/">{E(EN["nf_home"])} (English)</a></p></div></section>'
     write("/404.html", page(IT, IT["nf_title"], IT["nf_p"], "/404.html", "/en/", nf).replace('<link rel="canonical"', '<meta name="robots" content="noindex">\n<link rel="canonical"'))
