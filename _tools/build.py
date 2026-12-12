@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Static site generator for shaya-tech.com (no dependencies).
 
-Edit CONFIG and the content dicts below, then run:  python3 build.py
+Edit CONFIG and the content dicts below, then run:  python3 _tools/build.py
 Pages are written next to this file (GitHub Pages serves the repo root).
 """
 import html, json, os
@@ -17,7 +17,7 @@ CONFIG = {
     "vat_eu": "IT03323170609",
     # Contact form relay: Formspree form id (the part after formspree.io/f/). Empty = the form
     # opens the visitor's mail app instead. Activate only with Shaya's approval.
-    "formspree_id": "xgayajak",
+    "formspree_id": "",  # Formspree form xgayajak exists but is disabled until its DPA is resolved
     # Public phone number on the site: pending Shaya's final confirmation.
     "show_phone": True,
     # Cookieless statistics (Cloudflare Web Analytics token). Empty = no analytics script.
@@ -28,7 +28,7 @@ CONFIG = {
     "year": "2026",
 }
 E = html.escape
-ROOT = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))  # repo root (this file lives in _tools/)
 
 MARK = ('<svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path d="M47 14H23a9 9 0 0 0-9 9v0a9 9 0 0 0 9 9h18a9 9 0 0 1 9 9v0a9 9 0 0 1-9 9H17" '
         'fill="none" stroke="{route}" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="48" cy="14" r="6.5" fill="#E9B92E"/>'
@@ -64,7 +64,7 @@ IT = {
         ("Software e automazioni", "Strumenti su misura e integrazioni tra sistemi."),
         ("Altri servizi specialistici", "Secondo le esigenze del progetto."),
     ],
-    "disclosure": "Il partner presenta la propria offerta, firma il contratto direttamente con il cliente ed è responsabile del lavoro che svolge. Shaya-Tech può ricevere dal partner un compenso per la segnalazione.",
+    "disclosure": "Il partner presenta la propria offerta, firma il contratto direttamente con il cliente ed è responsabile del lavoro che svolge.",
     "proc_h": "Come lavoro", "proc_lede": "Quattro passaggi, dal primo messaggio all'avvio del lavoro.",
     "steps": [
         ("Primo contatto", "Descrivi la tua esigenza con il modulo o via email. Ricevi una risposta con le domande utili a capire il caso."),
@@ -132,7 +132,7 @@ EN = {
         ("Software and automation", "Custom tools and system integrations."),
         ("Other specialist services", "As each project requires."),
     ],
-    "disclosure": "The partner makes its own offer, signs the contract directly with the client and is responsible for its work. Shaya-Tech may receive a referral fee from the partner.",
+    "disclosure": "The partner makes its own offer, signs the contract directly with the client and is responsible for its work.",
     "proc_h": "How I work", "proc_lede": "Four steps from the first message to the start of work.",
     "steps": [
         ("First contact", "Describe your need using the form or by email. You get a reply with the questions needed to understand the case."),

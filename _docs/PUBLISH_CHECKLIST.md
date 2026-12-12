@@ -36,3 +36,9 @@ Status key: [x] done · [ ] open · (S) needs Shaya · (C) Claude
 - [ ] Merge PR #2 → GitHub Pages builds main (C, after S approval)
 - [ ] Verify live https://shaya-tech.com and /en/ on desktop and mobile; real form submission; sitemap in Search Console (C)
 - [ ] Rollback plan: revert the merge commit on main (Pages rebuilds in about 1 minute) (C)
+
+## Launch decision (Shaya, 2026-12-12 16:26)
+- Launch authorized. The Formspree DPA and the commercialista's answers are no longer launch blockers.
+- Formspree is temporarily disabled (`formspree_id` empty): the form opens the visitor's mail app, and the privacy notice describes that path. The form `xgayajak` stays in the account, unused.
+- The referral-fee sentence is removed from the site until the commercialista confirms; partner wording describes roles only.
+- Cloudflare Web Analytics stays enabled (cookieless).
