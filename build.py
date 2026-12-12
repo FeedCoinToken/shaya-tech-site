@@ -17,7 +17,7 @@ CONFIG = {
     "vat_eu": "IT03323170609",
     # Contact form relay: Formspree form id (the part after formspree.io/f/). Empty = the form
     # opens the visitor's mail app instead. Activate only with Shaya's approval.
-    "formspree_id": "",
+    "formspree_id": "xgayajak",
     # Public phone number on the site: pending Shaya's final confirmation.
     "show_phone": True,
     # Cookieless statistics (Cloudflare Web Analytics token). Empty = no analytics script.
@@ -323,11 +323,11 @@ PRIVACY = {
 """,
 }
 PRIV_EXTRA = {
-    "it": {"form": "<li>Formspree, Inc. (Stati Uniti), che riceve i messaggi del modulo di contatto, li inoltra all'email di Shaya-Tech e li conserva nel proprio archivio per un periodo limitato;</li>",
+    "it": {"form": "<li>Formspree, Inc. (Stati Uniti), che riceve i messaggi del modulo di contatto e li inoltra all'email di Shaya-Tech. L'archivio dei messaggi presso Formspree è disattivato; il servizio può conservare registri tecnici (per esempio l'indirizzo IP) per sicurezza e prevenzione dello spam;</li>",
            "form_off": "<li>il tuo fornitore di posta elettronica, perché il modulo prepara un messaggio che invii dal tuo programma di posta;</li>",
            "an_on": "Le statistiche di visita sono raccolte con Cloudflare Web Analytics, che non usa cookie e non identifica i singoli visitatori.",
            "an_off": "Il sito non usa strumenti di statistica.", "upd": "12 dicembre 2026"},
-    "en": {"form": "<li>Formspree, Inc. (United States), which receives contact form messages, forwards them to Shaya-Tech's email and keeps them in its archive for a limited period;</li>",
+    "en": {"form": "<li>Formspree, Inc. (United States), which receives contact form messages and forwards them to Shaya-Tech's email. Message archiving at Formspree is switched off; the service may keep technical logs (for example the IP address) for security and spam prevention;</li>",
            "form_off": "<li>your own email provider, because the form prepares a message that you send from your email app;</li>",
            "an_on": "Visit statistics are collected with Cloudflare Web Analytics, which uses no cookies and does not identify individual visitors.",
            "an_off": "The site uses no statistics tools.", "upd": "12 December 2026"},
