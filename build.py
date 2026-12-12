@@ -175,6 +175,54 @@ ANCHORS = {"it": {"svc": "servizi", "proc": "metodo", "con": "contatti"}, "en": 
 
 POSTS = [
     {
+        "it": {"slug": "brief-sito-aziendale-preventivi", "date": "2026-12-12", "date_h": "12 dicembre 2026",
+               "title": "Come scrivere un brief per il sito aziendale e confrontare i preventivi",
+               "seo_title": "Brief del sito aziendale: confrontare i preventivi",
+               "desc": "Una pagina, sei sezioni: come preparare un brief chiaro per il nuovo sito aziendale e confrontare offerte diverse sulla stessa base.",
+               "body": """
+<p>Chiedere tre preventivi per un nuovo sito e ricevere tre proposte impossibili da confrontare è un'esperienza comune. Una propone un sito di cinque pagine, un'altra un e-commerce, la terza un progetto di marketing. Spesso il motivo è semplice: la richiesta iniziale era troppo vaga.</p>
+<p>Un brief è un documento breve che descrive cosa serve, prima di parlare di come farlo. Non serve essere tecnici: basta una pagina, divisa in sei sezioni.</p>
+<h2>1. Obiettivo</h2>
+<p>Una frase su cosa deve ottenere il sito. Per esempio: ricevere richieste di preventivo da aziende del settore, oppure presentare il catalogo ai distributori esteri. Un obiettivo chiaro orienta tutte le altre scelte.</p>
+<h2>2. A chi si rivolge</h2>
+<p>Chi deve trovare il sito e cosa cerca: clienti diretti, rivenditori, candidati, fornitori. Indica anche le lingue necessarie.</p>
+<h2>3. Contenuti e pagine</h2>
+<p>Elenca le pagine che immagini e chi fornirà testi e foto. Se i contenuti devono essere scritti da zero, dillo: cambia molto l'offerta.</p>
+<h2>4. Funzioni</h2>
+<p>Modulo di contatto, area riservata, catalogo, prenotazioni, integrazione con il gestionale. Separa ciò che è indispensabile da ciò che sarebbe utile.</p>
+<h2>5. Vincoli</h2>
+<p>Budget indicativo, data entro cui il sito deve essere online, sistemi già in uso, dominio e hosting esistenti. Un budget indicativo non è una debolezza: permette ai fornitori di proporre la soluzione adatta.</p>
+<h2>6. Cosa chiedi nell'offerta</h2>
+<p>Chiedi a tutti le stesse voci: costo di realizzazione, costi annuali (hosting, licenze, manutenzione), tempi, chi aggiorna i contenuti dopo la consegna, a chi appartengono dominio e accessi. Così le offerte diventano confrontabili.</p>
+<h2>Prima di inviarlo</h2>
+<p>Rileggi il brief come se fossi il fornitore: si capisce cosa va fatto? Se una sezione è incerta, scrivilo esplicitamente. Un'incertezza dichiarata è meglio di un'ipotesi sbagliata.</p>
+<p>La definizione del progetto è uno dei servizi che Shaya-Tech svolge direttamente. Se vuoi preparare il brief insieme, <a href="/#contatti">descrivi la tua esigenza</a>.</p>
+"""},
+        "en": {"slug": "website-brief-compare-quotes", "date": "2026-12-12", "date_h": "12 December 2026",
+               "title": "How to write a brief for your company website and compare quotes",
+               "seo_title": "Company website brief: how to compare quotes",
+               "desc": "One page, six sections: how to prepare a clear brief for a new company website and compare different offers on the same basis.",
+               "body": """
+<p>Asking for three quotes for a new website and getting back three proposals you can't compare is a common experience. One offers a five-page site, another an online shop, the third a marketing project. The reason is often simple: the original request was too vague.</p>
+<p>A brief is a short document that describes what is needed before discussing how to build it. You don't need to be technical: one page, in six sections, is enough.</p>
+<h2>1. Goal</h2>
+<p>One sentence on what the site must achieve. For example: receive quote requests from companies in your sector, or present your catalogue to foreign distributors. A clear goal guides every other choice.</p>
+<h2>2. Audience</h2>
+<p>Who needs to find the site and what they are looking for: direct customers, resellers, job candidates, suppliers. Include the languages you need.</p>
+<h2>3. Content and pages</h2>
+<p>List the pages you have in mind and who will provide the text and photos. If content must be written from scratch, say so: it changes the offer a lot.</p>
+<h2>4. Features</h2>
+<p>Contact form, private area, catalogue, bookings, integration with your management software. Separate what is essential from what would be nice to have.</p>
+<h2>5. Constraints</h2>
+<p>An indicative budget, the date the site must be live, systems already in use, existing domain and hosting. An indicative budget is not a weakness: it lets suppliers propose the right solution.</p>
+<h2>6. What to ask for in the offer</h2>
+<p>Ask everyone for the same items: build cost, yearly costs (hosting, licences, maintenance), timing, who updates content after delivery, and who owns the domain and access credentials. That makes offers comparable.</p>
+<h2>Before you send it</h2>
+<p>Read the brief as if you were the supplier: is it clear what must be done? If a section is uncertain, say so explicitly. A stated uncertainty is better than a wrong assumption.</p>
+<p>Project definition is one of the services Shaya-Tech delivers directly. If you'd like to prepare the brief together, <a href="/en/#contact">describe your project</a>.</p>
+"""},
+    },
+    {
         "it": {"slug": "tre-segnali-sito-aziendale", "date": "2026-12-12", "date_h": "12 dicembre 2026",
                "title": "Tre segnali che il sito aziendale non porta contatti",
                "desc": "Tre controlli pratici, da fare in mezz'ora, per capire perché un sito aziendale riceve poche richieste.",
@@ -433,7 +481,7 @@ def home(L):
 
 <section aria-labelledby="ins-h"><div class="wrap">
 <div class="section-head"><h2 id="ins-h">{E(L["ins_h"])}</h2><p class="lede">{E(L["ins_lede"])}</p></div>
-<ul class="posts"><li><a href="{post_link}">{E(p["title"])}</a><span class="meta">{E(p["date_h"])}</span></li></ul>
+<ul class="posts">{"".join(f'<li><a href="{L["prefix"]}/insights/{q[L["lang"]]["slug"]}.html">{E(q[L["lang"]]["title"])}</a><span class="meta">{E(q[L["lang"]]["date_h"])}</span></li>' for q in POSTS[:3])}</ul>
 <p style="margin-top:20px"><a href="{L["prefix"]}/insights/">{E(L["ins_all"])}</a></p>
 </div></section>
 
