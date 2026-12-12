@@ -1,888 +1,121 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="it">
 <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Shaya Tech — Crypto & Digital Consulting</title>
-
-    <style>
-        :root {
-            --bg: #050711;
-            --bg-alt: #060818;
-            --accent: #53d7ff;
-            --accent-soft: rgba(83, 215, 255, 0.15);
-            --text-main: #f5f5f7;
-            --text-muted: #a2a5b9;
-            --card-bg: #0c0f23;
-            --border-subtle: #1c2037;
-            --danger: #ff4f6a;
-        }
-
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        html {
-            scroll-behavior: smooth;
-        }
-
-        body {
-            font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
-                sans-serif;
-            background: radial-gradient(circle at top, #151a3a 0, #050711 45%, #020308 100%);
-            color: var(--text-main);
-            overflow-x: hidden;
-        }
-
-        /* ---------- NAVBAR ---------- */
-
-        .nav {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            z-index: 50;
-            backdrop-filter: blur(14px);
-            background: linear-gradient(
-                to bottom,
-                rgba(5, 7, 17, 0.9),
-                rgba(5, 7, 17, 0.6),
-                transparent
-            );
-            border-bottom: 1px solid rgba(255, 255, 255, 0.04);
-        }
-
-        .nav-inner {
-            max-width: 1100px;
-            margin: 0 auto;
-            padding: 12px 20px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-        }
-
-        .logo {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            font-weight: 700;
-            letter-spacing: 0.08em;
-            text-transform: uppercase;
-            font-size: 14px;
-        }
-
-        .logo-mark {
-            width: 26px;
-            height: 26px;
-            border-radius: 50%;
-            background: conic-gradient(
-                from 210deg,
-                #53d7ff,
-                #5b8bff,
-                #ff4f9a,
-                #53d7ff
-            );
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            box-shadow: 0 0 18px rgba(83, 215, 255, 0.55);
-            font-size: 15px;
-        }
-
-        .nav-links {
-            display: flex;
-            gap: 24px;
-            font-size: 14px;
-        }
-
-        .nav-links a {
-            color: var(--text-muted);
-            text-decoration: none;
-            position: relative;
-            padding-bottom: 4px;
-        }
-
-        .nav-links a:hover {
-            color: var(--text-main);
-        }
-
-        .nav-links a::after {
-            content: "";
-            position: absolute;
-            left: 0;
-            bottom: 0;
-            width: 0;
-            height: 2px;
-            border-radius: 999px;
-            background: linear-gradient(90deg, var(--accent), var(--danger));
-            transition: width 0.22s ease-out;
-        }
-
-        .nav-links a:hover::after {
-            width: 100%;
-        }
-
-        .nav-cta {
-            padding: 8px 18px;
-            border-radius: 999px;
-            background: linear-gradient(90deg, var(--accent), #5b8bff);
-            color: #020308;
-            font-weight: 600;
-            font-size: 13px;
-            text-decoration: none;
-            box-shadow: 0 0 22px rgba(83, 215, 255, 0.65);
-        }
-
-        /* ---------- LAYOUT ---------- */
-
-        main {
-            max-width: 1100px;
-            margin: 0 auto;
-            padding: 80px 16px 80px;
-        }
-
-        section {
-            padding: 80px 0;
-        }
-
-        .tagline {
-            font-size: 13px;
-            letter-spacing: 0.28em;
-            text-transform: uppercase;
-            color: var(--accent);
-            margin-bottom: 14px;
-        }
-
-        h1 {
-            font-size: clamp(40px, 5vw, 56px);
-
-line-height: 1.1;
-            margin-bottom: 16px;
-        }
-
-        h2 {
-            font-size: 30px;
-            margin-bottom: 10px;
-        }
-
-        p.lead {
-            font-size: 17px;
-            color: var(--text-muted);
-            max-width: 620px;
-        }
-
-        /* ---------- HERO ---------- */
-
-        .hero {
-            min-height: 90vh;
-            display: grid;
-            grid-template-columns: minmax(0, 3fr) minmax(0, 2.5fr);
-            gap: 36px;
-            align-items: center;
-        }
-
-        .hero-left {
-            position: relative;
-        }
-
-        .hero-badge {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            padding: 6px 12px;
-            border-radius: 999px;
-            background: rgba(10, 17, 40, 0.85);
-            border: 1px solid rgba(83, 215, 255, 0.3);
-            font-size: 12px;
-            margin-bottom: 16px;
-        }
-
-        .hero-badge span.icon {
-            width: 18px;
-            height: 18px;
-            border-radius: 999px;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            background: rgba(83, 215, 255, 0.1);
-        }
-
-        .hero-actions {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 14px;
-            margin-top: 26px;
-        }
-
-        .btn-primary {
-            padding: 12px 26px;
-            border-radius: 999px;
-            border: none;
-            cursor: pointer;
-            background: linear-gradient(90deg, var(--accent), #5b8bff);
-            color: #020308;
-            font-weight: 600;
-            font-size: 15px;
-            text-decoration: none;
-            box-shadow: 0 0 24px rgba(83, 215, 255, 0.7);
-        }
-
-        .btn-ghost {
-            padding: 12px 22px;
-            border-radius: 999px;
-            border: 1px solid rgba(143, 148, 188, 0.8);
-            cursor: pointer;
-            background: transparent;
-            color: var(--text-main);
-            font-size: 14px;
-            text-decoration: none;
-        }
-
-        .hero-footnote {
-            margin-top: 20px;
-            font-size: 13px;
-            color: var(--text-muted);
-        }
-
-        .hero-right {
-            position: relative;
-        }
-
-        .hero-card {
-            position: relative;
-            border-radius: 22px;
-            padding: 24px 22px;
-            background: radial-gradient(circle at top left, #293366 0, #090b18 45%);
-            border: 1px solid var(--border-subtle);
-            box-shadow: 0 26px 60px rgba(0, 0, 0, 0.65);
-            overflow: hidden;
-        }
-
-        .hero-grid {
-            display: grid;
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-            gap: 14px;
-        }
-
-        .metric {
-            border-radius: 14px;
-            background: rgba(6, 9, 24, 0.75);
-            padding: 12px 10px;
-            border: 1px solid rgba(255, 255, 255, 0.04);
-        }
-
-        .metric-label {
-            font-size: 12px;
-            color: var(--text-muted);
-            margin-bottom: 6px;
-        }
-
-        .metric-value {
-            font-size: 18px;
-            font-weight: 600;
-        }
-
-        .metric-pill {
-            font-size: 11px;
-            margin-top: 6px;
-            display: inline-block;
-            padding: 4px 8px;
-            border-radius: 999px;
-            background: rgba(83, 215, 255, 0.1);
-            color: var(--accent);
-        }
-
-        .hero-orb {
-            position: absolute;
-            width: 180px;
-            height: 180px;
-            border-radius: 50%;
-            background: radial-gradient(circle, rgba(83, 215, 255, 0.3) 0, transparent 60%);
-            right: -70px;
-            top: -50px;
-            filter: blur(1px);
-            opacity: 0.8;
-        }
-
-        /* ---------- SECTIONS ---------- */
-
-        .section-header {
-            text-align: center;
-            max-width: 680px;
-            margin: 0 auto 40px;
-        }
-
-        .section-header p {
-            color: var(--text-muted);
-
-font-size: 15px;
-        }
-
-        .cards {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-            gap: 20px;
-        }
-
-        .card {
-            background: var(--card-bg);
-            border-radius: 18px;
-            padding: 22px 20px;
-            border: 1px solid var(--border-subtle);
-            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4);
-            position: relative;
-            overflow: hidden;
-        }
-
-        .card::before {
-            content: "";
-            position: absolute;
-            inset: 0;
-            background: radial-gradient(circle at top, var(--accent-soft), transparent 55%);
-            opacity: 0;
-            transition: opacity 0.25s ease-out;
-        }
-
-        .card:hover::before {
-            opacity: 1;
-        }
-
-        .card-icon {
-            width: 32px;
-            height: 32px;
-            border-radius: 999px;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            background: rgba(83, 215, 255, 0.08);
-            margin-bottom: 10px;
-            font-size: 18px;
-        }
-
-        .card-title {
-            font-size: 18px;
-            margin-bottom: 6px;
-        }
-
-        .card-text {
-            font-size: 14px;
-            color: var(--text-muted);
-            line-height: 1.6;
-        }
-
-        /* ---------- PROCESS ---------- */
-
-        .process {
-            margin-top: 24px;
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-            gap: 18px;
-        }
-
-        .step {
-            background: rgba(7, 9, 24, 0.9);
-            border-radius: 16px;
-            padding: 18px 16px;
-            border: 1px dashed rgba(142, 146, 190, 0.7);
-        }
-
-        .step-number {
-            width: 24px;
-            height: 24px;
-            border-radius: 999px;
-            background: linear-gradient(135deg, var(--accent), #5b8bff);
-            color: #020308;
-            font-size: 13px;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            margin-bottom: 8px;
-            font-weight: 700;
-        }
-
-        .step-title {
-            font-size: 15px;
-            margin-bottom: 4px;
-        }
-
-        .step-text {
-            font-size: 13px;
-            color: var(--text-muted);
-        }
-
-        /* ---------- TESTIMONIALS ---------- */
-
-        .testimonials {
-            display: grid;
-            grid-template-columns: 1.4fr 2fr;
-            gap: 28px;
-            align-items: center;
-        }
-
-        .quote {
-            font-size: 17px;
-            line-height: 1.7;
-            color: var(--text-muted);
-        }
-
-        .quote-mark {
-            font-size: 40px;
-            color: var(--accent);
-            line-height: 1;
-        }
-
-        .quote-meta {
-            margin-top: 12px;
-            font-size: 14px;
-        }
-
-        .quote-meta span {
-            display: block;
-            color: var(--text-muted);
-            font-size: 12px;
-        }
-
-        .testimonial-cards {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-            gap: 14px;
-        }
-
-        .t-card {
-            background: rgba(8, 11, 26, 0.95);
-            border-radius: 16px;
-            padding: 16px 14px;
-            border: 1px solid var(--border-subtle);
-            font-size: 13px;
-            color: var(--text-muted);
-        }
-
-        .t-label {
-            font-size: 12px;
-            color: var(--accent);
-            margin-bottom: 4px;
-        }
-
-        /* ---------- CONTACT ---------- */
-
-        .contact-wrapper {
-            display: grid;
-            grid-template-columns: 1.1fr 1.2fr;
-            gap: 26px;
-            align-items: center;
-        }
-
-        .contact-highlights {
-            font-size: 14px;
-            color: var(--text-muted);
-            line-height: 1.6;
-        }
-
-        .pill-row {
-            display: flex;
-            flex-wrap: wrap;
-
-gap: 8px;
-            margin-top: 14px;
-        }
-
-        .pill {
-            padding: 6px 12px;
-            border-radius: 999px;
-            border: 1px solid rgba(146, 151, 200, 0.7);
-            font-size: 12px;
-            color: var(--text-muted);
-        }
-
-        .contact-box {
-            background: rgba(5, 8, 22, 0.95);
-            border-radius: 18px;
-            padding: 20px 18px;
-            border: 1px solid var(--border-subtle);
-        }
-
-        .contact-row {
-            margin-bottom: 10px;
-            font-size: 14px;
-        }
-
-        .contact-label {
-            color: var(--text-muted);
-            font-size: 12px;
-            text-transform: uppercase;
-            letter-spacing: 0.14em;
-        }
-
-        .contact-value {
-            margin-top: 2px;
-        }
-
-        .contact-note {
-            margin-top: 10px;
-            font-size: 12px;
-            color: var(--text-muted);
-        }
-
-        footer {
-            text-align: center;
-            padding: 26px 12px 18px;
-            font-size: 12px;
-            color: var(--text-muted);
-            border-top: 1px solid rgba(255, 255, 255, 0.03);
-            margin-top: 40px;
-        }
-
-        /* ---------- RESPONSIVE ---------- */
-
-        @media (max-width: 880px) {
-            .nav-inner {
-                justify-content: space-between;
-                gap: 12px;
-            }
-
-            .nav-links {
-                display: none;
-            }
-
-            main {
-                padding-top: 96px;
-            }
-
-            .hero {
-                grid-template-columns: 1fr;
-            }
-
-            .testimonials {
-                grid-template-columns: 1fr;
-            }
-
-            .contact-wrapper {
-                grid-template-columns: 1fr;
-            }
-        }
-    </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shaya-Tech | Consulenza tecnica e digitale per le imprese</title>
+<meta name="description" content="Consulenza tecnica e digitale, sviluppo commerciale B2B e supporto allo sviluppo internazionale per piccole e medie imprese.">
+<link rel="canonical" href="https://shaya-tech.com/">
+<link rel="alternate" hreflang="it" href="https://shaya-tech.com/">
+<link rel="alternate" hreflang="en" href="https://shaya-tech.com/en/">
+<link rel="alternate" hreflang="x-default" href="https://shaya-tech.com/">
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+<meta name="theme-color" content="#13243A">
+<link rel="preload" href="/assets/fonts/archivo-wdth.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/site.css">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Shaya-Tech"><meta property="og:locale" content="it_IT">
+<meta property="og:title" content="Shaya-Tech | Consulenza tecnica e digitale per le imprese"><meta property="og:description" content="Consulenza tecnica e digitale, sviluppo commerciale B2B e supporto allo sviluppo internazionale per piccole e medie imprese."><meta property="og:url" content="https://shaya-tech.com/">
+<meta property="og:image" content="https://shaya-tech.com/assets/img/og-image.png"><meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "ProfessionalService", "name": "Shaya-Tech", "url": "https://shaya-tech.com/", "email": "info@shaya-tech.com", "telephone": "+39 351 558 1732", "vatID": "IT03323170609", "logo": "https://shaya-tech.com/assets/img/apple-touch-icon.png", "image": "https://shaya-tech.com/assets/img/og-image.png", "description": "Consulenza tecnica e digitale, sviluppo commerciale B2B e supporto allo sviluppo internazionale per piccole e medie imprese.", "areaServed": ["IT", "EU"], "founder": {"@type": "Person", "name": "Shaya Ahmadi", "sameAs": ["https://www.linkedin.com/in/shaya-ahmadi"]}, "sameAs": ["https://www.linkedin.com/in/shaya-ahmadi"]}</script>
 </head>
-
 <body>
-    <!-- NAVBAR -->
-    <header class="nav">
-        <div class="nav-inner">
-            <div class="logo">
-                <div class="logo-mark">S</div>
-                <span>Shaya Tech</span>
-            </div>
-            <nav class="nav-links">
-                <a href="#services">Services</a>
-                <a href="portfolio.html">Portfolio</a>
-                <a href="#process">Process</a>
-                <a href="#contact">Contact</a>
-            </nav>
-            <a href="#contact" class="nav-cta">Book a Call</a>
-        </div>
-    </header>
+<a class="skip" href="#main">Vai al contenuto</a>
+<header class="site-head"><div class="wrap">
+<a class="brand" href="/" aria-label="Shaya-Tech"><svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path d="M47 14H23a9 9 0 0 0-9 9v0a9 9 0 0 0 9 9h18a9 9 0 0 1 9 9v0a9 9 0 0 1-9 9H17" fill="none" stroke="#0B7A6E" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="48" cy="14" r="6.5" fill="#E9B92E"/><rect x="9" y="43" width="14" height="14" rx="2" fill="#13243A"/></svg><span>Shaya-Tech</span></a>
+<button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav class="nav" id="nav" aria-label="Main"><a href="/#servizi">Servizi</a><a href="/#metodo">Come lavoro</a><a href="/insights/">Insights</a><a href="/#contatti">Contatti</a><a class="lang" href="/en/" hreflang="en" lang="en">English</a><a class="btn" href="/#contatti">Descrivi la tua esigenza</a></nav>
+</div></header>
+<main id="main">
 
-    <main>
-        <!-- HERO -->
-        <section class="hero" id="top">
-            <div class="hero-left">
-                <div class="hero-badge">
-                    <span class="icon">⚡</span>
-                    <span>Crypto • Technical • Digital Strategy</span>
-                </div>
+<section class="hero" aria-labelledby="h1" style="padding:0"><div class="wrap">
+<div><h1 id="h1">Consulenza tecnica e digitale per imprese che vogliono crescere.</h1><p class="lede">Shaya-Tech aiuta le aziende a chiarire di cosa hanno bisogno, a scegliere soluzioni tecnologiche adatte e a trovare nuove opportunità commerciali, in Italia e all&#x27;estero. Un solo referente, dal primo confronto all&#x27;avvio del lavoro.</p>
+<div class="actions"><a class="btn" href="#contatti">Descrivi la tua esigenza</a><a class="btn ghost" href="#metodo">Come lavoro</a></div></div>
+<figure class="schematic" style="margin:0"><svg class="h-only" viewBox="-30 50 590 280" role="img" aria-label="Schema: la tua azienda si rivolge a Shaya-Tech, che analizza l&#x27;esigenza e la collega a una soluzione tecnica, a un professionista partner o a un nuovo cliente o mercato.">
+<path class="route draw" style="--len:170" d="M58 190H218"/>
+<path class="route draw d2" style="--len:330" d="M296 190H312a22 22 0 0 0 22-22V112a22 22 0 0 1 22-22H526"/>
+<path class="route ext pop p2" d="M296 190H526"/>
+<path class="route draw d4" style="--len:330" d="M296 190H312a22 22 0 0 1 22 22V268a22 22 0 0 0 22 22H526"/>
+<rect x="32" y="177" width="26" height="26" rx="3" fill="#13243A"/>
+<text class="lbl" x="45" y="232" text-anchor="middle">La tua azienda</text><text class="sub" x="45" y="250" text-anchor="middle">esigenza o obiettivo</text>
+<g transform="translate(222 160) scale(.95)"><path d="M47 14H23a9 9 0 0 0-9 9v0a9 9 0 0 0 9 9h18a9 9 0 0 1 9 9v0a9 9 0 0 1-9 9H17" fill="none" stroke="#0B7A6E" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="48" cy="14" r="6.5" fill="#E9B92E"/><rect x="9" y="43" width="14" height="14" rx="2" fill="#13243A"/></g>
+<text class="lbl" x="252" y="246" text-anchor="middle">Shaya-Tech</text><text class="sub" x="252" y="264" text-anchor="middle">analisi e coordinamento</text>
+<circle class="pop p1" cx="532" cy="90" r="8" fill="#E9B92E"/><circle class="pop p2" cx="532" cy="190" r="8" fill="#E9B92E"/><circle class="pop p3" cx="532" cy="290" r="8" fill="#E9B92E"/>
+<text class="lbl pop p1" x="540" y="72" text-anchor="end">Soluzione tecnica</text>
+<text class="lbl pop p2" x="540" y="172" text-anchor="end">Professionista partner</text>
+<text class="lbl pop p3" x="540" y="272" text-anchor="end">Nuovo cliente o mercato</text>
+</svg><svg class="v-only" viewBox="0 0 340 440" role="img" aria-label="Schema: la tua azienda si rivolge a Shaya-Tech, che analizza l&#x27;esigenza e la collega a una soluzione tecnica, a un professionista partner o a un nuovo cliente o mercato.">
+<path class="route" d="M170 58V118"/>
+<path class="route" d="M170 196V250a20 20 0 0 1-20 20H76a20 20 0 0 0-20 20V340"/>
+<path class="route ext" d="M170 196V340"/>
+<path class="route" d="M170 196V250a20 20 0 0 0 20 20H264a20 20 0 0 1 20 20V340"/>
+<rect x="157" y="20" width="26" height="26" rx="3" fill="#13243A"/>
+<text class="lbl" x="196" y="32">La tua azienda</text><text class="sub" x="196" y="48">esigenza o obiettivo</text>
+<g transform="translate(140 122) scale(.9)"><path d="M47 14H23a9 9 0 0 0-9 9v0a9 9 0 0 0 9 9h18a9 9 0 0 1 9 9v0a9 9 0 0 1-9 9H17" fill="none" stroke="#0B7A6E" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="48" cy="14" r="6.5" fill="#E9B92E"/><rect x="9" y="43" width="14" height="14" rx="2" fill="#13243A"/></g>
+<text class="lbl" x="206" y="152">Shaya-Tech</text><text class="sub" x="206" y="170">analisi e coordinamento</text>
+<circle cx="56" cy="348" r="8" fill="#E9B92E"/><circle cx="170" cy="348" r="8" fill="#E9B92E"/><circle cx="284" cy="348" r="8" fill="#E9B92E"/>
+<text class="lbl" x="56" y="382" text-anchor="middle"><tspan x="56">Soluzione</tspan><tspan x="56" dy="18">tecnica</tspan></text><text class="lbl" x="170" y="382" text-anchor="middle"><tspan x="170">Professionista</tspan><tspan x="170" dy="18">partner</tspan></text><text class="lbl" x="284" y="382" text-anchor="middle"><tspan x="284">Nuovo cliente</tspan><tspan x="284" dy="18">o mercato</tspan></text>
+</svg></figure>
+</div></section>
 
-                <p class="tagline">NEXT-GEN DIGITAL CONSULTING</p>
-                <h1>Strategic Crypto & Digital Solutions for Serious Builders.</h1>
-                <p class="lead">
-                    Shaya Tech partners with traders, investors, and digital brands
-                    who want more than hype. We deliver deep technical analysis,
-                    crypto strategy, and high-impact digital transformation.
-                </p>
+<section id="servizi" aria-labelledby="svc-h"><div class="wrap">
+<div class="section-head"><h2 id="svc-h">Servizi</h2><p class="lede">Alcuni servizi sono svolti direttamente da Shaya-Tech. Per le competenze specialistiche intervengono professionisti e aziende indipendenti. La differenza è indicata qui sotto.</p></div>
+<div class="services">
+<div class="panel direct"><p class="panel-title">Svolti da Shaya-Tech</p><p class="panel-note">Consulenza erogata direttamente da Shaya Ahmadi.</p><ul class="svc"><li><h3>Analisi tecnica e digitale</h3><p>Valutazione di sito, strumenti e processi digitali dell&#x27;azienda. Il risultato è un quadro chiaro di priorità e requisiti, scritto in modo comprensibile.</p></li><li><h3>Definizione del progetto</h3><p>Un&#x27;esigenza diventa un brief preciso: obiettivi, funzioni, vincoli e tempi. Così le offerte di fornitori diversi si possono confrontare sulla stessa base.</p></li><li><h3>Sviluppo commerciale B2B</h3><p>Ricerca di mercato, individuazione di potenziali clienti, fornitori e partner, e presentazioni mirate tra aziende quando c&#x27;è un interesse reale da entrambe le parti.</p></li><li><h3>Sviluppo internazionale</h3><p>Supporto alle aziende che cercano fornitori, acquirenti o partner in altri paesi, e alle aziende estere interessate al mercato italiano.</p></li><li><h3>Coordinamento con professionisti</h3><p>Quando servono competenze specialistiche, Shaya-Tech individua professionisti adatti e, se concordato, resta il punto di riferimento durante l&#x27;avvio.</p></li></ul></div>
+<div class="panel partner"><p class="panel-title">Svolti da partner indipendenti</p><p class="panel-note">Professionisti e agenzie scelti per il singolo progetto.</p><ul class="svc"><li><h3>Siti web ed e-commerce</h3><p>Progettazione, sviluppo e manutenzione.</p></li><li><h3>Marketing digitale e SEO</h3><p>Visibilità nei motori di ricerca, campagne e contenuti.</p></li><li><h3>Software e automazioni</h3><p>Strumenti su misura e integrazioni tra sistemi.</p></li><li><h3>Altri servizi specialistici</h3><p>Secondo le esigenze del progetto.</p></li></ul><p class="disclosure">Il partner presenta la propria offerta, firma il contratto direttamente con il cliente ed è responsabile del lavoro che svolge.</p></div>
+</div></div></section>
 
-                <div class="hero-actions">
-                    <a href="#contact" class="btn-primary">Request a Consultation</a>
-                    <a href="portfolio.html" class="btn-ghost">View Portfolio</a>
-                </div>
+<section id="metodo" aria-labelledby="proc-h"><div class="wrap">
+<div class="section-head"><h2 id="proc-h">Come lavoro</h2><p class="lede">Quattro passaggi, dal primo messaggio all&#x27;avvio del lavoro.</p></div>
+<ol class="steps"><li><h3>Primo contatto</h3><p>Descrivi la tua esigenza con il modulo o via email. Ricevi una risposta con le domande utili a capire il caso.</p></li><li><h3>Analisi</h3><p>Si chiariscono obiettivi, vincoli e priorità. Se serve, si esaminano sito, strumenti o mercato di riferimento.</p></li><li><h3>Proposta</h3><p>Ricevi una proposta di lavoro diretto oppure la presentazione di uno o più partner adatti, con il ruolo di ciascuno indicato chiaramente.</p></li><li><h3>Avvio</h3><p>Se lo desideri, Shaya-Tech resta il punto di riferimento durante l&#x27;avvio. Il lavoro specialistico resta responsabilità di chi lo svolge.</p></li></ol>
+</div></section>
 
-                <div class="hero-footnote">
-                    High-signal market insights • Smart risk management •
-                    Real execution — not theory.
-                </div>
-            </div>
+<section aria-labelledby="who-h"><div class="wrap two">
+<div><h2 id="who-h">A chi mi rivolgo</h2><ul class="ticks"><li>Piccole e medie imprese, in particolare industriali e manifatturiere</li><li>Aziende che devono rinnovare il sito o gli strumenti digitali e non sanno da dove partire</li><li>Aziende che cercano nuovi clienti, fornitori o partner, anche all&#x27;estero</li><li>Aziende estere interessate a fornitori o partner italiani</li></ul></div>
+<div><h2>Chi è Shaya-Tech</h2><p>Shaya-Tech è l&#x27;attività professionale di Shaya Ahmadi, consulente in servizi tecnici e digitali con partita IVA in Italia.</p><p>Lavoro come consulente indipendente. Non rappresento un unico fornitore: per ogni progetto cerco la soluzione o il partner più adatto, e il mio ruolo è indicato chiaramente.</p><p><a href="https://www.linkedin.com/in/shaya-ahmadi" rel="me noopener">Profilo LinkedIn</a></p></div>
+</div></section>
 
-            <div class="hero-right">
-                <div class="hero-card">
-                    <div class="hero-grid">
-                        <div class="metric">
-                            <div class="metric-label">Market Strategies Deployed</div>
-                            <div class="metric-value">+120</div>
-                            <div class="metric-pill">Crypto & DeFi optimization</div>
-                        </div>
-                        <div class="metric">
+<section aria-labelledby="ins-h"><div class="wrap">
+<div class="section-head"><h2 id="ins-h">Insights</h2><p class="lede">Note pratiche su tecnologia, digitale e sviluppo commerciale per le imprese.</p></div>
+<ul class="posts"><li><a href="/insights/brief-sito-aziendale-preventivi.html">Come scrivere un brief per il sito aziendale e confrontare i preventivi</a><span class="meta">12 dicembre 2026</span></li><li><a href="/insights/tre-segnali-sito-aziendale.html">Tre segnali che il sito aziendale non porta contatti</a><span class="meta">12 dicembre 2026</span></li></ul>
+<p style="margin-top:20px"><a href="/insights/">Tutti gli articoli</a></p>
+</div></section>
 
-<div class="metric-label">Digital Growth</div>
-                            <div class="metric-value">3–7×</div>
-                            <div class="metric-pill">Average client improvement</div>
-                        </div>
-                        <div class="metric">
-                            <div class="metric-label">Technical Focus</div>
-                            <div class="metric-value">Crypto · Web · Data</div>
-                            <div class="metric-pill">From strategy to deployment</div>
-                        </div>
-                        <div class="metric">
-                            <div class="metric-label">Engagement Style</div>
-                            <div class="metric-value">One-to-One</div>
-                            <div class="metric-pill">Tailored to your goals</div>
-                        </div>
-                    </div>
-                    <div class="hero-orb"></div>
-                </div>
-            </div>
-        </section>
-
-        <!-- SERVICES -->
-        <section id="services">
-            <div class="section-header">
-                <p class="tagline">SERVICES</p>
-                <h2>What Shaya Tech Delivers</h2>
-                <p>
-                    From advanced crypto strategies to full digital overhaul, we help you
-                    see the market and your business with absolute clarity — then act
-                    with precision.
-                </p>
-            </div>
-
-            <div class="cards">
-                <div class="card">
-                    <div class="card-icon">📊</div>
-                    <div class="card-title">Crypto Technical Consulting</div>
-                    <div class="card-text">
-                        Deep technical analysis for crypto markets, key levels, market
-                        structure and scenario planning. Structured strategies instead of
-                        emotional entries and exits.
-                    </div>
-                </div>
-
-                <div class="card">
-                    <div class="card-icon">🧠</div>
-                    <div class="card-title">Risk & Portfolio Structure</div>
-                    <div class="card-text">
-                        Designing risk-controlled setups, portfolio allocation models
-                        and rules that match your profile — from active traders
-                        to long-term holders.
-                    </div>
-                </div>
-
-                <div class="card">
-                    <div class="card-icon">🌐</div>
-                    <div class="card-title">Digital Presence & Web</div>
-                    <div class="card-text">
-                        Clean, high-trust digital presence: landing pages, funnels, and
-                        content structure built to convert visitors into serious clients
-                        and long-term community.
-                    </div>
-                </div>
-
-                <div class="card">
-                    <div class="card-icon">⚙️</div>
-                    <div class="card-title">Automation & Tools</div>
-                    <div class="card-text">
-                        From dashboards to workflow automation, we help you track what
-                        matters, remove friction, and make decisions powered by data
-                        instead of noise.
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- WHY US -->
-        <section id="why">
-            <div class="section-header">
-                <p class="tagline">WHY SHAYA TECH</p>
-                <h2>Signal Over Noise.</h2>
-                <p>
-                    The digital space is full of noise, shortcuts and empty promises.
-                    Shaya Tech was built to be the opposite: focused, analytical and
-                    execution-driven.
-                </p>
-            </div>
-
-            <div class="cards">
-                <div class="card">
-                    <div class="card-icon">🎯</div>
-
-<div class="card-title">Clarity in Complexity</div>
-                    <div class="card-text">
-                        Translating complex technical structures, macro context and on-chain
-                        data into clear action steps you can follow with confidence.
-                    </div>
-                </div>
-                <div class="card">
-                    <div class="card-icon">🤝</div>
-                    <div class="card-title">Partner, Not Just Provider</div>
-                    <div class="card-text">
-                        We work alongside you — refining your framework, stress-testing
-                        ideas and aligning strategy with what actually fits you.
-                    </div>
-                </div>
-                <div class="card">
-                    <div class="card-icon">📈</div>
-                    <div class="card-title">Performance Mindset</div>
-                    <div class="card-text">
-                        Every recommendation is tied to measurable outcomes: capital
-                        protection, controlled growth and sustainable digital brand value.
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- PROCESS -->
-        <section id="process">
-            <div class="section-header">
-                <p class="tagline">PROCESS</p>
-                <h2>How Collaboration Works</h2>
-                <p>
-                    Structured, transparent and focused on building an edge — not just
-                    giving you another PDF full of theory.
-                </p>
-            </div>
-
-            <div class="process">
-                <div class="step">
-                    <div class="step-number">1</div>
-                    <div class="step-title">Discovery Call</div>
-                    <div class="step-text">
-                        We discuss your objectives, capital size, time horizon and current
-                        digital presence. You get an honest view of what’s realistic.
-                    </div>
-                </div>
-
-                <div class="step">
-                    <div class="step-number">2</div>
-                    <div class="step-title">Audit & Mapping</div>
-                    <div class="step-text">
-                        Review of your current strategy, behaviour patterns and systems.
-                        We identify blind spots and hidden risk.
-                    </div>
-                </div>
-
-                <div class="step">
-                    <div class="step-number">3</div>
-                    <div class="step-title">Strategy Build</div>
-                    <div class="step-text">
-                        Clear frameworks for market entries, exits, portfolio allocation,
-                        and digital positioning — written in simple language.
-                    </div>
-                </div>
-
-                <div class="step">
-                    <div class="step-number">4</div>
-                    <div class="step-title">Ongoing Refinement</div>
-                    <div class="step-text">
-                        Regular check-ins to adjust strategy as markets and your goals
-                        evolve. No “set and forget” — real partnership.
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- TESTIMONIALS -->
-        <section id="testimonials">
-            <div class="testimonials">
-                <div>
-                    <span class="quote-mark">“</span>
-                    <p class="quote">
-                        Working with Shaya Tech feels like switching from random trades
-                        to an actual playbook. The biggest difference is calm — clarity
-                        on what to do and when to do it.
-                    </p>
-                    <div class="quote-meta">
-                        Professional Client
-                        <span>Crypto & Digital Strategy</span>
-                    </div>
-                </div>
-
-                <div class="testimonial-cards">
-
-<div class="t-card">
-                        <div class="t-label">High Conviction</div>
-                        Clear scenarios, predefined invalidation levels and risk per
-                        trade. No more chasing every candle or headline.
-                    </div>
-                    <div class="t-card">
-                        <div class="t-label">Structured Decisions</div>
-                        Every move is tied to a plan, not mood. Playbook-driven entries,
-                        scaling, and exits.
-                    </div>
-                    <div class="t-card">
-                        <div class="t-label">Digital Authority</div>
-                        Strong online presence that actually reflects the quality of
-                        your work, not just another generic profile.
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- CONTACT -->
-        <section id="contact">
-            <div class="section-header">
-                <p class="tagline">CONTACT</p>
-                <h2>Ready to Upgrade Your Edge?</h2>
-                <p>
-                    If you’re serious about elevating your crypto, trading or digital
-                    presence, let’s talk. No spam, no pressure — just a direct,
-                    professional conversation.
-                </p>
-            </div>
-
-            <div class="contact-wrapper">
-                <div>
-                    <p class="contact-highlights">
-                        Shaya Tech works best with people who think long-term:
-                        traders who want structure, investors who want risk
-                        discipline, and digital brands that want positioning
-                        beyond clichés.
-                    </p>
-                    <div class="pill-row">
-                        <div class="pill">Crypto & Market Structure</div>
-                        <div class="pill">Digital Strategy</div>
-                        <div class="pill">One-to-One Consulting</div>
-                        <div class="pill">Execution-Focused</div>
-                    </div>
-                </div>
-                <div class="contact-box">
-                    <div class="contact-row">
-                        <div class="contact-label">Phone</div>
-                        <div class="contact-value">+39 351 558 1732</div>
-                    </div>
-                    <div class="contact-row">
-                        <div class="contact-label">Email</div>
-                        <div class="contact-value">info@shaya-tech.com</div>
-                    </div>
-                    <div class="contact-row">
-                        <div class="contact-label">Location</div>
-                        <div class="contact-value">
-                            Remote • Working with clients across Europe & beyond
-                        </div>
-                    </div>
-                    <div class="contact-note">
-                        Send a short message with a brief description of your
-                        situation and goals. You’ll receive a direct reply with
-                        next steps for collaboration.
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <footer>
-            © <span id="year"></span> Shaya Tech — Crypto & Digital Consulting.
-            All rights reserved.
-        </footer>
-    </main>
-
-    <script>
-        document.getElementById("year").textContent = new Date().getFullYear();
-    </script>
+<section id="contatti" aria-labelledby="con-h"><div class="wrap contact">
+<div><h2 id="con-h">Descrivi la tua esigenza</h2><p class="lede">Bastano poche righe: cosa vuoi ottenere, entro quando e cosa hai già.</p>
+<ul class="direct-lines">
+<li><span class="k">Email</span><a href="mailto:info@shaya-tech.com">info@shaya-tech.com</a></li>
+<li><span class="k">Telefono</span><a href="tel:+393515581732">+39 351 558 1732</a></li>
+<li><span class="k">LinkedIn</span><a href="https://www.linkedin.com/in/shaya-ahmadi" rel="me noopener">linkedin.com/in/shaya-ahmadi</a></li>
+</ul></div>
+<form class="inquiry" novalidate data-fs="" data-to="info@shaya-tech.com" data-subject="Richiesta dal sito" data-msg-ok="Richiesta inviata. Riceverai una risposta all&#x27;indirizzo indicato." data-msg-mail="Si è aperto il tuo programma di posta con il messaggio già compilato: premi Invia per completare." data-msg-err="L&#x27;invio non è riuscito. Scrivi direttamente a info@shaya-tech.com." data-msg-sending="Invio in corso…">
+<div class="row2">
+<div class="field"><label for="f-name">Nome e cognome</label><input id="f-name" name="name" data-label="Nome e cognome" autocomplete="name" required></div>
+<div class="field"><label for="f-company">Azienda</label><input id="f-company" name="company" data-label="Azienda" autocomplete="organization" required></div>
+</div>
+<div class="row2">
+<div class="field"><label for="f-email">Email</label><input id="f-email" name="email" data-label="Email" type="email" autocomplete="email" required></div>
+<div class="field"><label for="f-phone">Telefono <span class="opt">(facoltativo)</span></label><input id="f-phone" name="phone" data-label="Telefono" type="tel" autocomplete="tel"></div>
+</div>
+<div class="field"><label for="f-topic">Argomento</label><select id="f-topic" name="topic" data-label="Argomento"><option>Consulenza tecnica o digitale</option><option>Sito web o progetto digitale</option><option>Nuovi clienti o mercati</option><option>Fornitori o acquisti internazionali</option><option>Altro</option></select></div>
+<div class="field"><label for="f-msg">Messaggio</label><textarea id="f-msg" name="message" required></textarea></div>
+<div class="hp" aria-hidden="true"><label>Non compilare questo campo<input name="_gotcha" tabindex="-1" autocomplete="off"></label></div>
+<label class="check"><input type="checkbox" name="privacy" required><span>Ho letto l'<a href="/privacy.html">informativa privacy</a>.</span></label>
+<button class="btn" type="submit">Invia richiesta</button>
+<p class="muted" style="font-size:.95rem;margin:10px 0 0">Premendo il pulsante si apre il tuo programma di posta con il messaggio già compilato.</p>
+<p class="form-status" role="status" aria-live="polite"></p>
+</form>
+</div></section>
+</main>
+<footer class="site-foot"><div class="wrap">
+<div class="foot-grid">
+<div><a class="brand" href="/"><svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path d="M47 14H23a9 9 0 0 0-9 9v0a9 9 0 0 0 9 9h18a9 9 0 0 1 9 9v0a9 9 0 0 1-9 9H17" fill="none" stroke="#3FB8A8" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="48" cy="14" r="6.5" fill="#E9B92E"/><rect x="9" y="43" width="14" height="14" rx="2" fill="#F4F6F5"/></svg><span>Shaya-Tech</span></a><p>Consulenza tecnica e digitale per le imprese.</p></div>
+<div><p><strong>Sito</strong></p><ul class="foot-list"><li><a href="/#servizi">Servizi</a></li><li><a href="/#metodo">Come lavoro</a></li><li><a href="/insights/">Insights</a></li><li><a href="/#contatti">Contatti</a></li><li><a href="/privacy.html">Privacy</a></li></ul></div>
+<div><p><strong>Contatti</strong></p><ul class="foot-list"><li><a href="mailto:info@shaya-tech.com">info@shaya-tech.com</a></li><li><a href="tel:+393515581732">+39 351 558 1732</a></li><li><a href="https://www.linkedin.com/in/shaya-ahmadi" rel="me noopener">LinkedIn</a></li></ul></div>
+</div>
+<div class="legal"><p>Shaya-Tech di Shaya Ahmadi, libero professionista. Consulente in servizi tecnici e digitali. Partita IVA 03323170609.</p><p>© 2026 Shaya-Tech</p></div>
+</div></footer>
+<script src="/assets/js/site.js" defer></script>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "366bf67247f04cb5ac6368e2b049fa11"}'></script>
 </body>
 </html>

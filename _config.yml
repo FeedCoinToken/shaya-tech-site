@@ -1,0 +1,5 @@
+# GitHub Pages (Jekyll): publish only the site files
+exclude:
+  - README.md
+  - _tools
+  - _docs

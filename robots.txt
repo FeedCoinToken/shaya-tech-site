@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://shaya-tech.com/sitemap.xml
