@@ -12,6 +12,10 @@ CONFIG = {
     "phone": "+39 351 558 1732",
     "phone_href": "+393515581732",
     "linkedin": "https://www.linkedin.com/in/shaya-ahmadi",
+    "linkedin_company": "https://www.linkedin.com/company/shaya-tech-consulting/",
+    "youtube": "https://www.youtube.com/@shaya-tech",
+    "x": "https://x.com/ShayaTechIT",
+    "tiktok": "https://www.tiktok.com/@shayatech.it",
     "owner": "Shaya Ahmadi",
     "vat": "03323170609",
     "vat_eu": "IT03323170609",
@@ -420,7 +424,7 @@ def footer(L):
 <div class="foot-grid">
 <div><a class="brand" href="{L["prefix"]}/">{MARK.format(route="#3FB8A8", ink="#F4F6F5")}<span>Shaya-Tech</span></a><p>{E(L["foot_tag"])}</p></div>
 <div><p><strong>{E(L["foot_nav"])}</strong></p><ul class="foot-list">{nav}<li><a href="{L["prefix"]}/privacy.html">{E(L["privacy_label"])}</a></li></ul></div>
-<div><p><strong>{E(L["foot_con"])}</strong></p><ul class="foot-list"><li><a href="mailto:{c["email"]}">{c["email"]}</a></li>{phone}<li><a href="{c["linkedin"]}" rel="me noopener">LinkedIn</a></li></ul></div>
+<div><p><strong>{E(L["foot_con"])}</strong></p><ul class="foot-list"><li><a href="mailto:{c["email"]}">{c["email"]}</a></li>{phone}<li><a href="{c["linkedin"]}" rel="me noopener">LinkedIn</a></li><li><a href="{c["linkedin_company"]}" rel="me noopener">LinkedIn (Shaya-Tech)</a></li><li><a href="{c["youtube"]}" rel="me noopener">YouTube</a></li><li><a href="{c["x"]}" rel="me noopener">X</a></li><li><a href="{c["tiktok"]}" rel="me noopener">TikTok</a></li></ul></div>
 </div>
 <div class="legal"><p>{E(legal)}</p><p>© {c["year"]} Shaya-Tech</p></div>
 </div></footer>
@@ -449,7 +453,7 @@ def jsonld(L):
          "url": c["domain"] + L["prefix"] + "/", "email": c["email"], **({"telephone": c["phone"]} if c["show_phone"] else {}), "vatID": c["vat_eu"],
          "logo": c["domain"] + "/assets/img/apple-touch-icon.png", "image": c["domain"] + "/assets/img/og-image.png",
          "description": L["home_desc"], "areaServed": ["IT", "EU"],
-         "founder": {"@type": "Person", "name": c["owner"], "sameAs": [c["linkedin"]]}, "sameAs": [c["linkedin"]]}
+         "founder": {"@type": "Person", "name": c["owner"], "sameAs": [c["linkedin"]]}, "sameAs": [c["linkedin_company"], c["youtube"], c["x"], c["tiktok"]]}
     return f'\n<script type="application/ld+json">{json.dumps(d, ensure_ascii=False)}</script>'
 
 def home(L):
