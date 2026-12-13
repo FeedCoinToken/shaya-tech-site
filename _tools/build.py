@@ -61,6 +61,16 @@ IT = {
         ("Sviluppo internazionale", "Supporto alle aziende che cercano fornitori, acquirenti o partner in altri paesi, e alle aziende estere interessate al mercato italiano."),
         ("Coordinamento con professionisti", "Quando servono competenze specialistiche, Shaya-Tech individua professionisti adatti e, se concordato, resta il punto di riferimento durante l'avvio."),
     ],
+    "pkg_h": "Servizi a pacchetto", "pkg_lede": "Interventi con contenuto e tempi definiti, svolti direttamente da Shaya-Tech. I prezzi sono indicativi «a partire da» e vengono confermati in una proposta scritta dopo aver capito il caso. Prezzi IVA esclusa se dovuta.",
+    "pkgs": [
+        ("Check-up del sito e delle richieste di preventivo", "Analisi del sito (mobile, velocità, SEO di base) e del percorso con cui arrivano contatti e richieste. Report con 10 interventi prioritari.", "3 giorni lavorativi", "da 290 €"),
+        ("Brief di progetto e confronto preventivi", "Il brief scritto del nuovo sito, e-commerce o gestionale, più una griglia per confrontare fino a 3 preventivi sulla stessa base.", "3 giorni lavorativi", "da 390 €"),
+        ("Ricerca fornitori", "Shortlist di 5–10 fornitori italiani o europei per un prodotto o un componente, con fonti pubbliche e criteri di confronto.", "5 giorni lavorativi", "da 490 €"),
+        ("Ricerca distributori e partner esteri", "Elenco motivato di 10–15 potenziali distributori o partner in un paese obiettivo, con fonti verificabili.", "5 giorni lavorativi", "da 590 €"),
+        ("Piccole automazioni con AI", "Per esempio smistamento delle richieste, bozze di risposta o estrazione dati da PDF e ordini, con gli strumenti che l'azienda già usa.", "da 5 giorni lavorativi", "da 490 €"),
+        ("Contenuti B2B per LinkedIn", "8 post in italiano e inglese e 2 brevi video al mese sui temi del settore dell'azienda.", "mensile", "da 450 €/mese"),
+    ],
+    "pkg_cta": "Chiedi una proposta",
     "partner_t": "Svolti da partner indipendenti", "partner_n": "Professionisti e agenzie scelti per il singolo progetto.",
     "partner": [
         ("Siti web ed e-commerce", "Progettazione, sviluppo e manutenzione."),
@@ -129,6 +139,16 @@ EN = {
         ("International business development", "Support for companies looking for suppliers, buyers or partners in other countries, and for foreign companies interested in the Italian market."),
         ("Coordination with professionals", "When specialist skills are needed, Shaya-Tech finds suitable professionals and, if agreed, remains the point of contact while the work starts."),
     ],
+    "pkg_h": "Fixed-scope services", "pkg_lede": "Defined scope and timing, delivered directly by Shaya-Tech. Prices are indicative starting prices and are confirmed in a written proposal once the case is clear. VAT excluded where applicable.",
+    "pkgs": [
+        ("Website and quote-request check-up", "Review of the website (mobile, speed, basic SEO) and of the path that brings contacts and quote requests. Report with 10 priority actions.", "3 working days", "from €290"),
+        ("Project brief and quote comparison", "A written brief for the new website, e-shop or business system, plus a grid to compare up to 3 quotes on the same basis.", "3 working days", "from €390"),
+        ("Supplier sourcing", "Shortlist of 5–10 Italian or European suppliers for a product or component, with public sources and comparison criteria.", "5 working days", "from €490"),
+        ("Foreign distributor and partner research", "Reasoned list of 10–15 potential distributors or partners in a target country, with verifiable sources.", "5 working days", "from €590"),
+        ("Small AI automations", "For example sorting incoming requests, draft replies or extracting data from PDFs and orders, using the tools the company already has.", "from 5 working days", "from €490"),
+        ("B2B content for LinkedIn", "8 posts in Italian and English and 2 short videos per month on the company's industry topics.", "monthly", "from €450/month"),
+    ],
+    "pkg_cta": "Ask for a proposal",
     "partner_t": "Delivered by independent partners", "partner_n": "Professionals and agencies chosen for each project.",
     "partner": [
         ("Websites and e-commerce", "Design, development and maintenance."),
@@ -459,6 +479,7 @@ def jsonld(L):
 def home(L):
     a = ANCHORS[L["lang"]]; c = CONFIG; f = L["f"]
     direct = "".join(f"<li><h3>{E(t)}</h3><p>{E(d)}</p></li>" for t, d in L["direct"])
+    pkgs = "".join(f'<li class="pkg"><h3>{E(t)}</h3><p>{E(d)}</p><p class="pkg-meta"><span>{E(tm)}</span><strong>{E(pr)}</strong></p></li>' for t, d, tm, pr in L["pkgs"])
     partner = "".join(f"<li><h3>{E(t)}</h3><p>{E(d)}</p></li>" for t, d in L["partner"])
     steps = "".join(f"<li><h3>{E(t)}</h3><p>{E(d)}</p></li>" for t, d in L["steps"])
     who = "".join(f"<li>{E(x)}</li>" for x in L["who"])
@@ -480,6 +501,11 @@ def home(L):
 <div class="panel direct"><p class="panel-title">{E(L["direct_t"])}</p><p class="panel-note">{E(L["direct_n"])}</p><ul class="svc">{direct}</ul></div>
 <div class="panel partner"><p class="panel-title">{E(L["partner_t"])}</p><p class="panel-note">{E(L["partner_n"])}</p><ul class="svc">{partner}</ul><p class="disclosure">{E(L["disclosure"])}</p></div>
 </div></div></section>
+<section class="pkgs-sec" aria-labelledby="pkg-h"><div class="wrap">
+<div class="section-head"><h2 id="pkg-h">{E(L["pkg_h"])}</h2><p class="lede">{E(L["pkg_lede"])}</p></div>
+<ul class="pkgs">{pkgs}</ul>
+<p><a class="btn" href="#{a["con"]}">{E(L["pkg_cta"])}</a></p>
+</div></section>
 
 <section id="{a["proc"]}" aria-labelledby="proc-h"><div class="wrap">
 <div class="section-head"><h2 id="proc-h">{E(L["proc_h"])}</h2><p class="lede">{E(L["proc_lede"])}</p></div>
