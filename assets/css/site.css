@@ -175,3 +175,13 @@ form.inquiry{background:#fff;border:1px solid var(--rule);border-radius:10px;pad
 .doc table{border-collapse:collapse;width:100%;margin:0 0 1em;font-size:.98rem}
 .doc th,.doc td{text-align:left;border-top:1px solid var(--rule);padding:10px 8px;vertical-align:top}
 @media print{.site-head,.site-foot,.hero .schematic{display:none}}
+
+/* fixed-scope packages */
+.pkgs-sec{padding:3.5rem 0;border-top:1px solid var(--line,#d9dee5)}
+.pkgs{list-style:none;padding:0;margin:1.5rem 0;display:grid;gap:1rem;grid-template-columns:repeat(auto-fill,minmax(17rem,1fr))}
+.pkg{border:1px solid var(--line,#d9dee5);border-radius:6px;padding:1.1rem 1.2rem;display:flex;flex-direction:column}
+.pkg h3{margin:0 0 .5rem;font-size:1.05rem}
+.pkg p{margin:0 0 .75rem}
+.pkg-meta{margin-top:auto!important;display:flex;justify-content:space-between;gap:1rem;font-size:.95rem}
+.pkg-meta strong{white-space:nowrap}
+.pkgs-sec .btn{display:inline-block;padding:.7rem 1.2rem;text-decoration:none}
