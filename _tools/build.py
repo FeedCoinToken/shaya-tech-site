@@ -4,7 +4,9 @@
 Edit CONFIG and the content dicts below, then run:  python3 _tools/build.py
 Pages are written next to this file (GitHub Pages serves the repo root).
 """
-import html, json, os
+import html, json, os, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from services_content import SERVICES, SVC_UI
 
 CONFIG = {
     "domain": "https://shaya-tech.com",
@@ -28,7 +30,7 @@ CONFIG = {
     "cf_analytics_token": "366bf67247f04cb5ac6368e2b049fa11",
     # Google Search Console HTML-tag verification code. Empty = no tag.
     "gsc_verification": "",
-    "updated": "2026-12-12",
+    "updated": "2026-12-14",
     "year": "2026",
 }
 E = html.escape
@@ -479,7 +481,8 @@ def jsonld(L):
 def home(L):
     a = ANCHORS[L["lang"]]; c = CONFIG; f = L["f"]
     direct = "".join(f"<li><h3>{E(t)}</h3><p>{E(d)}</p></li>" for t, d in L["direct"])
-    pkgs = "".join(f'<li class="pkg"><h3>{E(t)}</h3><p>{E(d)}</p><p class="pkg-meta"><span>{E(tm)}</span><strong>{E(pr)}</strong></p></li>' for t, d, tm, pr in L["pkgs"])
+    U = SVC_UI[L["lang"]]
+    pkgs = "".join(f'<li class="pkg"><h3><a href="{L["prefix"]}/{U["dir"]}/{S[L["lang"]]["slug"]}.html">{E(t)}</a></h3><p>{E(d)}</p><p class="pkg-meta"><span>{E(tm)}</span><strong>{E(pr)}</strong></p></li>' for (t, d, tm, pr), S in zip(L["pkgs"], SERVICES))
     partner = "".join(f"<li><h3>{E(t)}</h3><p>{E(d)}</p></li>" for t, d in L["partner"])
     steps = "".join(f"<li><h3>{E(t)}</h3><p>{E(d)}</p></li>" for t, d in L["steps"])
     who = "".join(f"<li>{E(x)}</li>" for x in L["who"])
@@ -504,7 +507,7 @@ def home(L):
 <section class="pkgs-sec" aria-labelledby="pkg-h"><div class="wrap">
 <div class="section-head"><h2 id="pkg-h">{E(L["pkg_h"])}</h2><p class="lede">{E(L["pkg_lede"])}</p></div>
 <ul class="pkgs">{pkgs}</ul>
-<p><a class="btn" href="#{a["con"]}">{E(L["pkg_cta"])}</a></p>
+<p><a class="btn" href="#{a["con"]}">{E(L["pkg_cta"])}</a> <a class="btn ghost" href="{L["prefix"]}/{U["dir"]}/">{E(U["all"])}</a></p>
 </div></section>
 
 <section id="{a["proc"]}" aria-labelledby="proc-h"><div class="wrap">
@@ -572,6 +575,42 @@ def privacy(L):
                                     analytics_processor=x["an_proc"] if c["cf_analytics_token"] else "")
     return f'<section><div class="wrap doc">{txt}</div></section>'
 
+def svc_index(L):
+    U = SVC_UI[L["lang"]]
+    items = "".join(f'<li class="pkg"><h2 style="font-size:1.15rem;margin:0 0 8px"><a href="{L["prefix"]}/{U["dir"]}/{S[L["lang"]]["slug"]}.html">{E(S[L["lang"]]["title"])}</a></h2><p>{E(S[L["lang"]]["desc"])}</p><p class="pkg-meta"><span>{E(S[L["lang"]]["time"])}</span><strong>{E(S[L["lang"]]["price"])}</strong></p></li>' for S in SERVICES)
+    return f'<section><div class="wrap"><div class="section-head"><h1>{E(U["idx_h"])}</h1><p class="lede">{E(L["pkg_lede"])}</p></div><ul class="pkgs">{items}</ul><p><a class="btn" href="{L["prefix"]}/#{ANCHORS[L["lang"]]["con"]}">{E(U["cta"])}</a></p></div></section>'
+
+def svc_page(L, S):
+    U = SVC_UI[L["lang"]]; s = S[L["lang"]]; c = CONFIG
+    url = c["domain"] + f'{L["prefix"]}/{U["dir"]}/{s["slug"]}.html'
+    lst = lambda xs: "".join(f"<li>{E(x)}</li>" for x in xs)
+    faq = "".join(f"<h3>{E(q)}</h3><p>{E(a)}</p>" for q, a in s["faq"])
+    others = "".join(f'<li><a href="{L["prefix"]}/{U["dir"]}/{o[L["lang"]]["slug"]}.html">{E(o[L["lang"]]["title"])}</a></li>' for o in SERVICES if o is not S)
+    ld = [{"@context": "https://schema.org", "@type": "Service", "name": s["title"], "description": s["desc"], "url": url, "inLanguage": L["lang"],
+           "serviceType": s["title"], "areaServed": ["IT", "EU"],
+           "provider": {"@type": "ProfessionalService", "name": "Shaya-Tech", "url": c["domain"] + L["prefix"] + "/"},
+           "offers": {"@type": "Offer", "priceCurrency": "EUR", "priceSpecification": {"@type": "PriceSpecification", "minPrice": S["offer"], "priceCurrency": "EUR", "valueAddedTaxIncluded": False}}},
+          {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in s["faq"]]},
+          {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+              {"@type": "ListItem", "position": 1, "name": "Shaya-Tech", "item": c["domain"] + L["prefix"] + "/"},
+              {"@type": "ListItem", "position": 2, "name": U["idx_h"], "item": c["domain"] + f'{L["prefix"]}/{U["dir"]}/'},
+              {"@type": "ListItem", "position": 3, "name": s["title"], "item": url}]}]
+    body = f'''<section><div class="wrap"><article class="post">
+<p class="crumbs"><a href="{L["prefix"]}/{U["dir"]}/">{E(U["all"])}</a></p>
+<h1>{E(s["title"])}</h1>
+<p class="lede">{E(s["intro"])}</p>
+<p class="pkg-meta"><span>{E(U["time"])}: {E(s["time"])}</span><strong>{E(U["price"])}: {E(s["price"])}</strong></p>
+<h2>{E(U["who"])}</h2><ul class="ticks">{lst(s["who"])}</ul>
+<h2>{E(U["gets"])}</h2><ul class="ticks">{lst(s["gets"])}</ul>
+<h2>{E(U["steps"])}</h2><ol>{lst(s["steps"])}</ol>
+<h2>{E(U["need"])}</h2><ul>{lst(s["need"])}</ul>
+<p class="muted">{E(U["note"])}</p>
+<p><a class="btn" href="{L["prefix"]}/#{ANCHORS[L["lang"]]["con"]}">{E(U["cta"])}</a></p>
+<h2>{E(U["faq"])}</h2>{faq}
+<h2>{E(U["other"])}</h2><ul>{others}</ul>
+</article></div></section>'''
+    return body, "".join(f'\n<script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>' for x in ld)
+
 def write(rel, s):
     p = os.path.join(ROOT, rel.lstrip("/"))
     os.makedirs(os.path.dirname(p), exist_ok=True)
@@ -585,6 +624,14 @@ def build():
         write(f"{pre}/privacy.html", page(L, L["privacy_title"], L["privacy_desc"], f"{pre}/privacy.html", f"{opre}/privacy.html", privacy(L)))
         write(f"{pre}/insights/index.html", page(L, L["ins_title"], L["ins_desc"], f"{pre}/insights/", f"{opre}/insights/", insights_index(L), current=f"{pre}/insights/"))
         urls += [f"{pre}/", f"{pre}/privacy.html", f"{pre}/insights/"]
+        U, OU = SVC_UI[L["lang"]], SVC_UI[O["lang"]]
+        write(f"{pre}/{U['dir']}/index.html", page(L, U["idx_title"], U["idx_desc"], f"{pre}/{U['dir']}/", f"{opre}/{OU['dir']}/", svc_index(L)))
+        urls.append(f"{pre}/{U['dir']}/")
+        for S in SERVICES:
+            path = f"{pre}/{U['dir']}/{S[L['lang']]['slug']}.html"
+            body, ld = svc_page(L, S)
+            write(path, page(L, S[L["lang"]]["seo"] + " | Shaya-Tech", S[L["lang"]]["desc"], path, f"{opre}/{OU['dir']}/{S[O['lang']]['slug']}.html", body, extra_head=ld))
+            urls.append(path)
         for p in POSTS:
             me, other = p[L["lang"]], p[O["lang"]]
             body, ld = post_page(L, me)

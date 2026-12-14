@@ -185,3 +185,7 @@ form.inquiry{background:#fff;border:1px solid var(--rule);border-radius:10px;pad
 .pkg-meta{margin-top:auto!important;display:flex;justify-content:space-between;gap:1rem;font-size:.95rem}
 .pkg-meta strong{white-space:nowrap}
 .pkgs-sec .btn{display:inline-block;padding:.7rem 1.2rem;text-decoration:none}
+
+/* service detail links (SEO pages) */
+.pkg h3 a{display:block;padding:3px 0;color:inherit;text-decoration-thickness:1px;text-underline-offset:3px}
+article.post ul li a{display:inline-block;padding:3px 0}
