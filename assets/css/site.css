@@ -389,6 +389,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--teal);outline:2px sol
   .facts div:nth-child(4),.facts div:nth-child(5){grid-column:span 3}
 }
 @media (max-width:960px){
+  .hero-route{display:none}
   .hero-grid,.ai-grid,.pt-grid,.markets,.bg-grid,.contact,.tool,.svc-page{grid-template-columns:minmax(0,1fr)}
   .sec-head.split{grid-template-columns:minmax(0,1fr);gap:16px}
   .pgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
