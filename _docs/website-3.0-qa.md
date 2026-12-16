@@ -20,3 +20,9 @@ Branch `redesign/website-3.0` (from `redesign/website-2.0`). `main` and the publ
 ## Known limits
 - No real photography (no licensed photos available offline); art is generated SVG.
 - Live domain cannot be tested from the workspace proxy; tests run on the identical local build.
+
+## Rebuild "Night route" (16 Dec 2026, 19:40) — after Shaya's feedback that the visual change was too small
+- New structure: full-bleed 3D route hero (canvas 2D perspective, glow passes, spiralling strands, particles, perspective floor grid, pointer + scroll camera, poster first, starts on idle, pauses off-screen, static under reduced motion), oversized h1 with one live word cycling the five practices (two rounds then rest; linked to the glowing node), scroll-lit statement, sticky practice stage with 3D tilt and light grid + five chapters, AI lab console, outlined-number method pipeline, filterable price index, amber-lit partnerships, giant footer wordmark. Dark/paper rhythm.
+- Type: Bricolage Grotesque (display, 500) + Figtree; two font files (98 KB). DESIGN-3.0.md documents the system (Awesome DESIGN.md format; Taste Skill layout and type rules applied).
+- Tests: 27 pages axe 0 violations; 78 internal links 0 broken; no page overflow at 1440/834/390; Lighthouse mobile home IT 98/100/100/100, EN 95/100/100/100, service pages 99/100/100/100; CLS 0; hero 59–60 fps desktop/mobile; live word causes no layout shift.
+- Before/after full-page comparisons produced (desktop and mobile).
