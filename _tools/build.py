@@ -102,10 +102,10 @@ IT = {
     "ins_title": "Insights | Shaya-Tech", "ins_desc": "Articoli pratici di Shaya-Tech su tecnologia, digitale e sviluppo commerciale per le imprese.",
     "ins_empty": "Nuovi articoli in preparazione.",
     "con_h": "Descrivi la tua esigenza",
-    "con_lede": "Bastano poche righe: cosa vuoi ottenere, entro quando e cosa hai già.",
+    "con_lede": "Bastano poche righe: cosa vuoi ottenere, entro quando e cosa hai già. Il primo confronto (20 minuti, in call o via email) è gratuito e senza impegno.",
     "k_email": "Email", "k_phone": "Telefono", "k_li": "LinkedIn",
     "f": {"name": "Nome e cognome", "company": "Azienda", "email": "Email", "phone": "Telefono", "opt": "(facoltativo)",
-          "topic": "Argomento", "topics": ["Consulenza tecnica o digitale", "Sito web o progetto digitale", "Nuovi clienti o mercati", "Fornitori o acquisti internazionali", "Altro"],
+          "topic": "Argomento", "topics": ["Primo confronto gratuito (20 minuti)", "Ricerca fornitori o confronto offerte", "Consulenza tecnica o digitale", "Sito web o progetto digitale", "Nuovi clienti o mercati", "Fornitori o acquisti internazionali", "Altro"],
           "message": "Messaggio", "consent": "Ho letto l'<a href=\"/privacy.html\">informativa privacy</a>.", "submit": "Invia richiesta",
           "subject": "Richiesta dal sito", "ok": "Richiesta inviata. Riceverai una risposta all'indirizzo indicato.",
           "mail": "Si è aperto il tuo programma di posta con il messaggio già compilato: premi Invia per completare.",
@@ -181,10 +181,10 @@ EN = {
     "ins_title": "Insights | Shaya-Tech", "ins_desc": "Practical articles from Shaya-Tech on technology, digital and business development for companies.",
     "ins_empty": "New articles are in preparation.",
     "con_h": "Describe your project",
-    "con_lede": "A few lines are enough: what you want to achieve, by when, and what you already have.",
+    "con_lede": "A few lines are enough: what you want to achieve, by when, and what you already have. The first conversation (20 minutes, by call or email) is free and without obligation.",
     "k_email": "Email", "k_phone": "Phone", "k_li": "LinkedIn",
     "f": {"name": "Full name", "company": "Company", "email": "Email", "phone": "Phone", "opt": "(optional)",
-          "topic": "Topic", "topics": ["Technical or digital consulting", "Website or digital project", "New customers or markets", "International suppliers or sourcing", "Other"],
+          "topic": "Topic", "topics": ["Free first conversation (20 minutes)", "Supplier sourcing or quote comparison", "Technical or digital consulting", "Website or digital project", "New customers or markets", "International suppliers or sourcing", "Other"],
           "message": "Message", "consent": "I have read the <a href=\"/en/privacy.html\">privacy notice</a>.", "submit": "Send request",
           "subject": "Website enquiry", "ok": "Request sent. You will receive a reply at the address you gave.",
           "mail": "Your email app has opened with the message filled in: press Send to finish.",
@@ -655,6 +655,12 @@ def svc_page(L, S):
               {"@type": "ListItem", "position": 1, "name": "Shaya-Tech", "item": c["domain"] + L["prefix"] + "/"},
               {"@type": "ListItem", "position": 2, "name": U["idx_h"], "item": c["domain"] + f'{L["prefix"]}/{U["dir"]}/'},
               {"@type": "ListItem", "position": 3, "name": s["title"], "item": url}]}]
+    ex = s.get("example")
+    ex_html = ""
+    if ex:
+        th = "".join(f"<th scope=\"col\">{E(h)}</th>" for h in ex["cols"])
+        trs = "".join("<tr>" + "".join(f"<td>{E(v)}</td>" for v in r) + "</tr>" for r in ex["rows"])
+        ex_html = f'<h2>{E(ex["h"])}</h2><p class="muted">{E(ex["note"])}</p><div class="table-wrap"><table class="example"><thead><tr>{th}</tr></thead><tbody>{trs}</tbody></table></div>'
     body = f'''<section><div class="wrap"><article class="post">
 <p class="crumbs"><a href="{L["prefix"]}/{U["dir"]}/">{E(U["all"])}</a></p>
 <h1>{E(s["title"])}</h1>
@@ -662,7 +668,7 @@ def svc_page(L, S):
 <p class="pkg-meta"><span>{E(U["time"])}: {E(s["time"])}</span><strong>{E(U["price"])}: {E(s["price"])}</strong></p>
 <h2>{E(U["who"])}</h2><ul class="ticks">{lst(s["who"])}</ul>
 <h2>{E(U["gets"])}</h2><ul class="ticks">{lst(s["gets"])}</ul>
-<h2>{E(U["steps"])}</h2><ol>{lst(s["steps"])}</ol>
+{ex_html}<h2>{E(U["steps"])}</h2><ol>{lst(s["steps"])}</ol>
 <h2>{E(U["need"])}</h2><ul>{lst(s["need"])}</ul>
 <p class="muted">{E(U["note"])}</p>
 <p><a class="btn" href="{L["prefix"]}/#{ANCHORS[L["lang"]]["con"]}">{E(U["cta"])}</a></p>
