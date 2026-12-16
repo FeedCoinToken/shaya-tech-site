@@ -425,42 +425,214 @@ PRIV_EXTRA = {
            "an_off": "The site uses no statistics tools.", "upd": "12 December 2026"},
 }
 
-# ---------------------------------------------------------------- templates
-def schematic(L):
-    s = L["schem"]
-    m = MARK.format(route="#0B7A6E", ink="#13243A").replace('<svg viewBox="0 0 64 64" aria-hidden="true" focusable="false">', '').replace('</svg>', '')
-    h = f'''<svg class="h-only" viewBox="-30 50 590 280" role="img" aria-label="{E(s['aria'])}">
-<path class="route draw" style="--len:170" d="M58 190H218"/>
-<path class="route draw d2" style="--len:330" d="M296 190H312a22 22 0 0 0 22-22V112a22 22 0 0 1 22-22H526"/>
-<path class="route ext pop p2" d="M296 190H526"/>
-<path class="route draw d4" style="--len:330" d="M296 190H312a22 22 0 0 1 22 22V268a22 22 0 0 0 22 22H526"/>
-<rect x="32" y="177" width="26" height="26" rx="3" fill="#13243A"/>
-<text class="lbl" x="45" y="232" text-anchor="middle">{E(s['you'])}</text><text class="sub" x="45" y="250" text-anchor="middle">{E(s['you_s'])}</text>
-<g transform="translate(222 160) scale(.95)">{m}</g>
-<text class="lbl" x="252" y="246" text-anchor="middle">Shaya-Tech</text><text class="sub" x="252" y="264" text-anchor="middle">{E(s['me_s'])}</text>
-<circle class="pop p1" cx="532" cy="90" r="8" fill="#E9B92E"/><circle class="pop p2" cx="532" cy="190" r="8" fill="#E9B92E"/><circle class="pop p3" cx="532" cy="290" r="8" fill="#E9B92E"/>
-<text class="lbl pop p1" x="540" y="72" text-anchor="end">{E(s['a'])}</text>
-<text class="lbl pop p2" x="540" y="172" text-anchor="end">{E(s['b'])}</text>
-<text class="lbl pop p3" x="540" y="272" text-anchor="end">{E(s['c'])}</text>
-</svg>'''
-    def two(t, x, y):
-        w = t.split(' ')
-        if len(t) <= 14: return f'<text class="lbl" x="{x}" y="{y}" text-anchor="middle">{E(t)}</text>'
-        k = (len(w) + 1) // 2
-        return f'<text class="lbl" x="{x}" y="{y}" text-anchor="middle"><tspan x="{x}">{E(" ".join(w[:k]))}</tspan><tspan x="{x}" dy="18">{E(" ".join(w[k:]))}</tspan></text>'
-    v = f'''<svg class="v-only" viewBox="0 0 340 440" role="img" aria-label="{E(s['aria'])}">
-<path class="route" d="M170 58V118"/>
-<path class="route" d="M170 196V250a20 20 0 0 1-20 20H76a20 20 0 0 0-20 20V340"/>
-<path class="route ext" d="M170 196V340"/>
-<path class="route" d="M170 196V250a20 20 0 0 0 20 20H264a20 20 0 0 1 20 20V340"/>
-<rect x="157" y="20" width="26" height="26" rx="3" fill="#13243A"/>
-<text class="lbl" x="196" y="32">{E(s['you'])}</text><text class="sub" x="196" y="48">{E(s['you_s'])}</text>
-<g transform="translate(140 122) scale(.9)">{m}</g>
-<text class="lbl" x="206" y="152">Shaya-Tech</text><text class="sub" x="206" y="170">{E(s['me_s'])}</text>
-<circle cx="56" cy="348" r="8" fill="#E9B92E"/><circle cx="170" cy="348" r="8" fill="#E9B92E"/><circle cx="284" cy="348" r="8" fill="#E9B92E"/>
-{two(s['a'],56,382)}{two(s['b'],170,382)}{two(s['c'],284,382)}
-</svg>'''
-    return f'<figure class="schematic" style="margin:0">{h}{v}</figure>'
+# ---------------------------------------------------------------- templates (Website 2.0, see _docs/DESIGN.md)
+ICO = {
+    "ok": '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 6.2 5 8.6l4.5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    "chk": '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M6 2.6v4.2M6 9.1v.1" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>',
+    "no": '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3.2 3.2l5.6 5.6M8.8 3.2 3.2 8.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>',
+    "arrow": '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11m-4-4.5L15.5 10 11 14.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    "tick": '<svg viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="8" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M5.5 9.2 8 11.6l4.5-5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+}
+
+H = {
+"it": {
+    "home_title": "Shaya-Tech | Ricerca fornitori industriali e valutazione tecnica",
+    "home_desc": "Ricerca e valutazione di fornitori industriali, revisione di documentazione tecnica e sviluppo commerciale B2B in Italia, in Europa e all'estero. Ingegnere meccanico con 8 anni in controllo qualità e produzione.",
+    "h1": "Fornitori industriali scelti con il metodo del controllo qualità.",
+    "lede": "Shaya-Tech trova, confronta e verifica fornitori e partner per imprese manifatturiere, in Italia, in Europa e sui mercati esteri. Lavoro su disegni, certificati e offerte reali e consegno documenti che l'ufficio acquisti può usare subito.",
+    "cta2": "Guarda un esempio di report",
+    "proof": ["Ingegnere meccanico", "8 anni tra qualità, ispezione e produzione", "Italiano, inglese, persiano"],
+    "sheet": {"doc": "Valutazione fornitori", "rev": "Revisione", "rev_v": "B", "scope": "Pezzo", "scope_v": "Flangia S355, lotto 500",
+              "cols": ["Fornitore", "Disegno rev. C", "Materiale", "Cert. 3.1", "Rapporto dim.", "Eccezioni"],
+              "rows": [("A", ["ok", "ok", "chk", "ok", "chk"], ["confermato", "S355JR", "da chiedere", "6/6 quote", "1 tolleranza"]),
+                       ("B", ["ok", "ok", "ok", "ok", "ok"], ["confermato", "S355JR", "incluso", "6/6 quote", "nessuna"]),
+                       ("C", ["chk", "no", "no", "chk", "no"], ["rev. B", "S275", "non incluso", "4/6 quote", "3 tolleranze"])],
+              "sum_k": "Indicazione", "sum": "B per l'ordine di prova; A dopo conferma del certificato.",
+              "note": "Esempio con dati inventati, per mostrare il formato di lavoro.",
+              "lbl": {"ok": "conforme", "chk": "da verificare", "no": "non conforme"}},
+    "bg_h": "Otto anni in fabbrica, prima della consulenza.",
+    "bg_p": "Ho imparato a leggere un fornitore dal lato di chi riceve i pezzi: misure, certificati, non conformità, tempi di consegna. Oggi uso la stessa disciplina per scegliere fornitori e partner per altre aziende.",
+    "bg_more": "Profilo LinkedIn",
+    "tl": [("2011–2016", "Laurea in ingegneria meccanica", "Formazione di base in progettazione, materiali e processi produttivi."),
+           ("2016–2019", "Ingegnere meccanico, controllo qualità", "Controllo qualità, ispezione dei pezzi in ingresso e progettazione meccanica in un'azienda manifatturiera."),
+           ("2019–2022", "Responsabile di produzione", "Promozione interna: pianificazione, fornitori, consegne e qualità del reparto."),
+           ("2022–2023", "Ispettore controllo qualità", "Ispezione e documentazione di qualità per componenti meccanici."),
+           ("Oggi", "Shaya-Tech, Cassino", "Consulente indipendente con partita IVA in Italia, attività avviata di recente.")],
+    "svc_h": "Servizi con contenuto, tempi e prezzo chiari.",
+    "svc_lede": "Svolti direttamente da Shaya-Tech. I prezzi sono «a partire da», IVA esclusa se dovuta, e vengono confermati in una proposta scritta dopo aver capito il caso.",
+    "groups": [("Acquisti e qualità", "Per uffici acquisti, qualità e tecnici.", [2, 6, 1]),
+               ("Mercati esteri", "Per produttori che cercano distributori, buyer o partner.", [3]),
+               ("Digitale", "Per il sito e il lavoro d'ufficio, come supporto alle vendite.", [0, 4, 5])],
+    "intro_h": "Presentazioni commerciali per produttori",
+    "intro_p": "Presento buyer e distributori qualificati con un accordo scritto, non esclusivo: compenso solo sulle vendite effettivamente incassate, nessun costo fisso. Prezzi, contratto e consegne restano al produttore.",
+    "intro_cta": "Parliamone",
+    "partner_note": "Per lavori specialistici (siti, marketing, software) presento professionisti indipendenti: firmano il contratto con il cliente e sono responsabili del proprio lavoro.",
+    "all": "Tutti i servizi",
+    "smp_h": "Il lavoro consegnato, prima di comprarlo.",
+    "smp_lede": "Quattro formati reali di consegna. I dati sono inventati; struttura, colonne e livello di dettaglio sono quelli che ricevi.",
+    "smp_flag": "Dati inventati",
+    "smp_more": "Dettagli del servizio",
+    "tool_h": "Confronto offerte: lo strumento gratuito.",
+    "tool_lede": "Inserisci fino a tre offerte per lo stesso pezzo. Lo strumento mette in evidenza le righe mancanti e il costo reale del lotto. Funziona nel browser: nessun dato viene inviato.",
+    "steps_h": "Come si lavora insieme.",
+    "steps": [("Descrivi il caso", "Poche righe, un disegno o un'offerta. Rispondo con le domande utili, entro un giorno lavorativo."),
+              ("Proposta scritta", "Contenuto, tempi e prezzo confermati per iscritto prima di iniziare."),
+              ("Consegna", "Report, tabella o shortlist nei tempi indicati, con le fonti verificabili."),
+              ("Revisione", "Una chiamata per discutere i risultati e i passi successivi.")],
+    "mk_h": "Italia ed Europa come base, i mercati esteri come obiettivo.",
+    "mk_lede": "Fornitori e partner in Italia e in Europa; buyer, distributori e partner anche fuori dall'Europa.",
+    "mk": [("Italia", "Ricerca e verifica di fornitori, documentazione in italiano."),
+           ("Europa", "Fornitori alternativi, distributori e partner nei paesi UE."),
+           ("Golfo e Turchia", "Buyer e distributori per macchinari e prodotti italiani, in inglese e persiano."),
+           ("Altri mercati", "Su richiesta, quando il caso è concreto e le fonti sono verificabili.")],
+    "ins_h": "Note dal lavoro",
+    "con_h": "Descrivi la tua esigenza.",
+    "con_lede": "Cosa ti serve, entro quando e cosa hai già (disegno, offerta, elenco fornitori). Il primo confronto, 20 minuti in call o via email, è gratuito e senza impegno.",
+    "foot_tag": "Ricerca fornitori industriali, valutazione tecnica e sviluppo commerciale B2B. Cassino, Italia.",
+    "svc_idx_lede": "Sette servizi svolti direttamente da Shaya-Tech, con contenuto e tempi definiti.",
+    "spec_k": {"time": "Consegna", "price": "Prezzo", "lang": "Lingue", "how": "Modalità"},
+    "spec_v": {"lang": "Italiano, inglese", "how": "A distanza"},
+    "spec_note": "Prezzo indicativo, IVA esclusa se dovuta; confermato in proposta scritta.",
+    "read_time": "min di lettura",
+    "tool": {"q": "Offerta", "name": "Fornitore", "price": "Prezzo unitario (€)", "qty": "Quantità del lotto", "tooling": "Attrezzature / programmazione (€)",
+             "lead": "Consegna primo lotto (settimane)", "mat": "Materiale come da disegno", "cert": "Certificato 3.1 incluso", "dim": "Rapporto dimensionale incluso",
+             "exc": "Eccezioni al disegno (numero)", "inc": "Resa (Incoterms)", "pay": "Pagamento",
+             "yes": "Sì", "no": "No", "unk": "Non indicato", "inc_ph": "es. EXW, FCA, DAP…", "pay_ph": "es. 30 gg fine mese…",
+             "h_row": "Riga", "total": "Costo del lotto", "per": "Costo reale al pezzo", "gaps": "Righe da chiarire", "none": "Nessuna riga mancante.",
+             "sum_h": "Cosa chiedere prima di scegliere", "empty": "Compila almeno il prezzo di due offerte per vedere il confronto.",
+             "print": "Stampa o salva in PDF", "demo": "Valori di esempio: sostituiscili con le tue offerte.", "reset": "Azzera", "help": "Vuoi un confronto completo, con la verifica dei documenti?",
+             "gap_msg": {"mat": "conferma scritta del materiale", "cert": "il certificato 3.1", "dim": "il rapporto dimensionale", "exc": "le eccezioni al disegno", "inc": "la resa (Incoterms)", "pay": "le condizioni di pagamento", "lead": "i tempi del primo lotto"}},
+},
+"en": {
+    "home_title": "Shaya-Tech | Industrial supplier sourcing and technical evaluation",
+    "home_desc": "Industrial supplier sourcing and evaluation, technical document review and B2B business development in Italy, Europe and international markets. Mechanical engineer with 8 years in quality control and production.",
+    "h1": "Industrial suppliers, checked the way a quality engineer would.",
+    "lede": "Shaya-Tech finds, compares and checks suppliers and partners for manufacturers in Italy, across Europe and in international markets. I work from real drawings, certificates and quotes, and deliver documents your purchasing team can use straight away.",
+    "cta2": "See a sample report",
+    "proof": ["Mechanical engineer", "8 years in quality, inspection and production", "English, Italian, Persian"],
+    "sheet": {"doc": "Supplier evaluation", "rev": "Revision", "rev_v": "B", "scope": "Part", "scope_v": "S355 flange, batch 500",
+              "cols": ["Supplier", "Drawing rev. C", "Material", "3.1 cert.", "Dim. report", "Exceptions"],
+              "rows": [("A", ["ok", "ok", "chk", "ok", "chk"], ["confirmed", "S355JR", "to request", "6/6 dims", "1 tolerance"]),
+                       ("B", ["ok", "ok", "ok", "ok", "ok"], ["confirmed", "S355JR", "included", "6/6 dims", "none"]),
+                       ("C", ["chk", "no", "no", "chk", "no"], ["rev. B", "S275", "not included", "4/6 dims", "3 tolerances"])],
+              "sum_k": "Recommendation", "sum": "B for the trial order; A once the certificate is confirmed.",
+              "note": "Example with invented data, to show the working format.",
+              "lbl": {"ok": "compliant", "chk": "to check", "no": "non-compliant"}},
+    "bg_h": "Eight years on the factory floor before consulting.",
+    "bg_p": "I learned to read a supplier from the side of the person receiving the parts: measurements, certificates, non-conformities, lead times. Today I apply the same discipline to choosing suppliers and partners for other companies.",
+    "bg_more": "LinkedIn profile",
+    "tl": [("2011–2016", "Degree in mechanical engineering", "Grounding in design, materials and production processes."),
+           ("2016–2019", "Mechanical engineer, quality control", "Quality control, incoming inspection and mechanical design at a manufacturer."),
+           ("2019–2022", "Production manager", "Internal promotion: planning, suppliers, deliveries and quality for the department."),
+           ("2022–2023", "Quality control inspector", "Inspection and quality documentation for mechanical components."),
+           ("Today", "Shaya-Tech, Cassino", "Independent consultant registered for VAT in Italy; a recently started practice.")],
+    "svc_h": "Services with clear scope, timing and price.",
+    "svc_lede": "Delivered directly by Shaya-Tech. Prices are starting prices, VAT excluded where applicable, and are confirmed in a written proposal once the case is clear.",
+    "groups": [("Purchasing and quality", "For purchasing, quality and engineering teams.", [2, 6, 1]),
+               ("International markets", "For manufacturers looking for distributors, buyers or partners.", [3]),
+               ("Digital", "For your website and office work, in support of sales.", [0, 4, 5])],
+    "intro_h": "Business introductions for manufacturers",
+    "intro_p": "I introduce qualified buyers and distributors under a written, non-exclusive agreement: commission only on sales actually collected, no fixed fee. Pricing, contracts and delivery stay with the manufacturer.",
+    "intro_cta": "Let's talk",
+    "partner_note": "For specialist work (websites, marketing, software) I introduce independent professionals: they sign the contract with the client and are responsible for their own work.",
+    "all": "All services",
+    "smp_h": "See the deliverable before you buy it.",
+    "smp_lede": "Four real delivery formats. The data is invented; the structure, columns and level of detail are what you receive.",
+    "smp_flag": "Invented data",
+    "smp_more": "Service details",
+    "tool_h": "Quote comparison: the free tool.",
+    "tool_lede": "Enter up to three quotes for the same part. The tool highlights missing rows and the real cost of the batch. It runs in your browser: nothing is sent.",
+    "steps_h": "How we work together.",
+    "steps": [("Describe the case", "A few lines, a drawing or a quote. I reply with the questions that matter within one working day."),
+              ("Written proposal", "Scope, timing and price confirmed in writing before work starts."),
+              ("Delivery", "Report, table or shortlist on time, with verifiable sources."),
+              ("Review", "A call to discuss the results and the next steps.")],
+    "mk_h": "Italy and Europe as the base, international markets as the goal.",
+    "mk_lede": "Suppliers and partners in Italy and Europe; buyers, distributors and partners beyond Europe too.",
+    "mk": [("Italy", "Supplier search and checks, documents in Italian."),
+           ("Europe", "Alternative suppliers, distributors and partners across the EU."),
+           ("Gulf and Turkey", "Buyers and distributors for Italian machinery and products, in English and Persian."),
+           ("Other markets", "On request, when the case is concrete and sources are verifiable.")],
+    "ins_h": "Notes from the work",
+    "con_h": "Describe your need.",
+    "con_lede": "What you need, by when, and what you already have (drawing, quote, supplier list). The first conversation, 20 minutes by call or email, is free and without obligation.",
+    "foot_tag": "Industrial supplier sourcing, technical evaluation and B2B business development. Cassino, Italy.",
+    "svc_idx_lede": "Seven services delivered directly by Shaya-Tech, with defined scope and timing.",
+    "spec_k": {"time": "Delivery", "price": "Price", "lang": "Languages", "how": "Format"},
+    "spec_v": {"lang": "English, Italian", "how": "Remote"},
+    "spec_note": "Indicative price, VAT excluded where applicable; confirmed in a written proposal.",
+    "read_time": "min read",
+    "tool": {"q": "Quote", "name": "Supplier", "price": "Unit price (€)", "qty": "Batch quantity", "tooling": "Tooling / programming (€)",
+             "lead": "First batch lead time (weeks)", "mat": "Material as per drawing", "cert": "3.1 certificate included", "dim": "Dimensional report included",
+             "exc": "Exceptions to the drawing (number)", "inc": "Delivery terms (Incoterms)", "pay": "Payment terms",
+             "yes": "Yes", "no": "No", "unk": "Not stated", "inc_ph": "e.g. EXW, FCA, DAP…", "pay_ph": "e.g. 30 days end of month…",
+             "h_row": "Row", "total": "Batch cost", "per": "Real cost per part", "gaps": "Rows to clarify", "none": "No missing rows.",
+             "sum_h": "What to ask before choosing", "empty": "Fill in the price of at least two quotes to see the comparison.",
+             "print": "Print or save as PDF", "demo": "Example values: replace them with your own quotes.", "reset": "Reset", "help": "Want a full comparison, with the documents checked?",
+             "gap_msg": {"mat": "written confirmation of the material", "cert": "the 3.1 certificate", "dim": "the dimensional report", "exc": "the exceptions to the drawing", "inc": "the delivery terms (Incoterms)", "pay": "the payment terms", "lead": "the first-batch lead time"}},
+},
+}
+ANCHORS = {"it": {"svc": "servizi", "proc": "metodo", "con": "contatti", "smp": "esempi", "tool": "confronto-offerte", "bg": "profilo"},
+           "en": {"svc": "services", "proc": "process", "con": "contact", "smp": "samples", "tool": "quote-comparison", "bg": "background"}}
+
+# sample deliverables (S3, S7, S2, S4) — invented data, labelled as such
+SAMPLES = {
+"it": [
+    ("s3", "Shortlist fornitori", 2, "Ricerca fornitori · formato della consegna", ["Fornitore", "Lavorazione interna", "Certificazioni dichiarate", "Lotto minimo", "Fonte", "Note per la RFQ"],
+     [["Fornitore A", "Stampaggio e mescole interne", "ISO 9001", "1.000 pz", "Catalogo fiera", "Chiedere certificato 3.1 e tempi campionatura"],
+      ["Fornitore B", "Lavorazione principale affidata a terzi", "ISO 9001, IATF 16949", "5.000 pz", "Sito ufficiale", "Verificare chi esegue il trattamento superficiale"],
+      ["Fornitore C", "Tornitura e fresatura CNC interne", "ISO 9001, ISO 14001", "200 pz", "Registro imprese, sito", "Capacità adatta a lotti piccoli; chiedere strumenti di misura"]],
+     "5–10 fornitori per shortlist, con fonti verificabili."),
+    ("s7", "Report di revisione documenti", 6, "Revisione documentazione tecnica · formato del report", ["Documento", "Controllo", "Esito", "Azione suggerita"],
+     [["Certificato materiale", "Norma e grado rispetto al disegno", "no|Grado diverso dal disegno", "Chiedere conferma scritta o certificato corretto"],
+      ["Rapporto dimensionale", "Quote critiche misurate", "chk|2 di 6 quote critiche mancanti", "Richiedere le misure mancanti prima della spedizione"],
+      ["Offerta tecnica", "Eccezioni al disegno", "chk|Planarità più ampia proposta", "Valutare con l'ufficio tecnico prima di accettare"],
+      ["Dichiarazione di conformità", "Riferimenti e firma", "ok|Completa", "Nessuna"]],
+     "Non è un'ispezione ufficiale né una certificazione."),
+    ("s2", "Confronto preventivi", 1, "Brief e confronto preventivi · formato della griglia", ["Voce", "Offerta 1", "Offerta 2", "Offerta 3"],
+     [["Ambito (pagine, funzioni)", "12 pagine, 2 lingue", "8 pagine, 1 lingua", "12 pagine, 2 lingue + catalogo"],
+      ["Costo di realizzazione", "4.800 €", "2.900 €", "7.200 €"],
+      ["Costi annuali", "360 €", "non indicati", "540 €"],
+      ["Tempi", "8 settimane", "5 settimane", "12 settimane"],
+      ["Proprietà di dominio e accessi", "cliente", "non indicata", "cliente"]],
+     "Le righe sono le stesse per tutti: così i prezzi diventano confrontabili."),
+    ("s4", "Distributori esteri", 3, "Ricerca distributori · formato dell'elenco", ["Azienda", "Paese", "Linee trattate", "Clienti tipo", "Assistenza tecnica", "Fonte"],
+     [["Distributore 1", "Germania", "Pompe e valvole, marchi complementari", "Impianti industriali", "Sì, 4 tecnici", "Sito, registro imprese"],
+      ["Distributore 2", "Spagna", "Componenti oleodinamici", "Costruttori di macchine", "Solo vendita", "Catalogo fiera"],
+      ["Distributore 3", "Emirati Arabi", "Macchine per l'alimentare", "Industria alimentare", "Sì, officina propria", "Sito, elenco camera di commercio"]],
+     "10–15 aziende per paese, con le ragioni della scelta.")],
+"en": [
+    ("s3", "Supplier shortlist", 2, "Supplier sourcing · delivery format", ["Supplier", "In-house process", "Stated certifications", "Minimum batch", "Source", "Notes for the RFQ"],
+     [["Supplier A", "In-house moulding and compounds", "ISO 9001", "1,000 pcs", "Trade-fair catalogue", "Ask for 3.1 certificate and sampling lead time"],
+      ["Supplier B", "Main operation subcontracted", "ISO 9001, IATF 16949", "5,000 pcs", "Official website", "Check who does the surface treatment"],
+      ["Supplier C", "In-house CNC turning and milling", "ISO 9001, ISO 14001", "200 pcs", "Business register, website", "Capacity suits small batches; ask about measuring equipment"]],
+     "5–10 suppliers per shortlist, with verifiable sources."),
+    ("s7", "Document review report", 6, "Technical document review · report format", ["Document", "Check", "Finding", "Suggested action"],
+     [["Material certificate", "Standard and grade vs drawing", "no|Grade differs from the drawing", "Ask for written confirmation or a corrected certificate"],
+      ["Dimensional report", "Critical dimensions measured", "chk|2 of 6 critical dimensions missing", "Request the missing measurements before shipment"],
+      ["Technical quote", "Exceptions to the drawing", "chk|Wider flatness tolerance proposed", "Review with engineering before accepting"],
+      ["Declaration of conformity", "References and signature", "ok|Complete", "None"]],
+     "Not an official inspection or certification."),
+    ("s2", "Quote comparison", 1, "Brief and quote comparison · grid format", ["Item", "Quote 1", "Quote 2", "Quote 3"],
+     [["Scope (pages, features)", "12 pages, 2 languages", "8 pages, 1 language", "12 pages, 2 languages + catalogue"],
+      ["Build cost", "€4,800", "€2,900", "€7,200"],
+      ["Yearly costs", "€360", "not stated", "€540"],
+      ["Timing", "8 weeks", "5 weeks", "12 weeks"],
+      ["Domain and access ownership", "client", "not stated", "client"]],
+     "The same rows for everyone: that is what makes prices comparable."),
+    ("s4", "Foreign distributors", 3, "Distributor research · list format", ["Company", "Country", "Lines carried", "Typical customers", "Technical service", "Source"],
+     [["Distributor 1", "Germany", "Pumps and valves, complementary brands", "Process plants", "Yes, 4 technicians", "Website, business register"],
+      ["Distributor 2", "Spain", "Hydraulic components", "Machine builders", "Sales only", "Trade-fair catalogue"],
+      ["Distributor 3", "United Arab Emirates", "Food-processing machinery", "Food industry", "Yes, own workshop", "Website, chamber of commerce list"]],
+     "10–15 companies per country, with the reasons for each choice.")],
+}
+
+def svc_url(L, S):
+    U = SVC_UI[L["lang"]]
+    return f'{L["prefix"]}/{U["dir"]}/{S[L["lang"]]["slug"]}.html'
+
+def mk(kind, text, lbl):
+    return f'<span class="mk {kind}"><i>{ICO[kind]}</i><span><span class="sr">{E(lbl[kind])}: </span>{E(text)}</span></span>'
 
 def head(L, title, desc, path, alt_path, extra=""):
     c = CONFIG
@@ -473,9 +645,10 @@ def head(L, title, desc, path, alt_path, extra=""):
         f'<link rel="alternate" hreflang="it" href="{c["domain"]}{it_path}">', f'<link rel="alternate" hreflang="en" href="{c["domain"]}{en_path}">',
         f'<link rel="alternate" hreflang="x-default" href="{c["domain"]}{it_path}">',
         '<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">', '<link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">',
-        '<meta name="theme-color" content="#13243A">',
+        '<meta name="theme-color" content="#F2F4F5">',
         '<link rel="preload" href="/assets/fonts/archivo-wdth.woff2" as="font" type="font/woff2" crossorigin>',
-        '<link rel="stylesheet" href="/assets/css/site.css">',
+        '<link rel="stylesheet" href="/assets/css/site.css?v=2">',
+        '<script>document.documentElement.classList.add("js")</script>',
         f'<meta property="og:type" content="website"><meta property="og:site_name" content="Shaya-Tech"><meta property="og:locale" content="{L["locale"]}">',
         f'<meta property="og:title" content="{E(title)}"><meta property="og:description" content="{E(desc)}"><meta property="og:url" content="{url}">',
         f'<meta property="og:image" content="{c["domain"]}/assets/img/og-image.png"><meta name="twitter:card" content="summary_large_image">',
@@ -485,34 +658,38 @@ def head(L, title, desc, path, alt_path, extra=""):
     return "\n".join(tags) + extra
 
 def header(L, current=None, alt_path="/"):
-    links = "".join(f'<a href="{h}"{" aria-current=\"page\"" if current == h else ""}>{E(t)}</a>' for t, h in L["nav"])
-    home = L["prefix"] + "/"
+    a = ANCHORS[L["lang"]]; pre = L["prefix"]
+    U = SVC_UI[L["lang"]]
+    nav = [(L["nav"][0][0], f"{pre}/{U['dir']}/"), (("Esempi" if L["lang"] == "it" else "Samples"), f"{pre}/#{a['smp']}"),
+           (L["nav"][1][0], f"{pre}/#{a['proc']}"), (L["nav"][2][0], f"{pre}/insights/")]
+    links = "".join(f'<a href="{h}"{" aria-current=\"page\"" if current == h else ""}>{E(t)}</a>' for t, h in nav)
     return f'''<a class="skip" href="#main">{E(L["skip"])}</a>
 <header class="site-head"><div class="wrap">
-<a class="brand" href="{home}" aria-label="Shaya-Tech">{MARK.format(route="#0B7A6E", ink="#13243A")}<span>Shaya-Tech</span></a>
-<button class="menu-btn" aria-expanded="false" aria-controls="nav">{E(L["menu"])}</button>
-<nav class="nav" id="nav" aria-label="Main">{links}<a class="lang" href="{alt_path}" hreflang="{L["other_lang"]}" lang="{L["other_lang"]}">{E(L["other_label"])}</a><a class="btn" href="{L["prefix"]}/#{ANCHORS[L["lang"]]["con"]}">{E(L["cta"])}</a></nav>
+<a class="brand" href="{pre}/" aria-label="Shaya-Tech, home">{MARK.format(route="#0B7A6E", ink="#10233F")}<span translate="no">Shaya-Tech</span></a>
+<button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav">{E(L["menu"])}</button>
+<nav class="nav" id="nav" aria-label="{"Principale" if L["lang"] == "it" else "Main"}">{links}<a class="lang" href="{alt_path}" hreflang="{L["other_lang"]}" lang="{L["other_lang"]}">{E(L["other_label"])}</a><a class="btn" href="{pre}/#{a["con"]}">{E(L["cta"])}</a></nav>
 </div></header>'''
 
 def cf_beacon():
-    # Cloudflare Web Analytics: cookieless, no DNS change (JS snippet). Empty token = nothing loaded.
     t = CONFIG["cf_analytics_token"]
     return (f'<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon=\'{{"token": "{E(t)}"}}\'></script>') if t else ""
 
 def footer(L):
-    c = CONFIG
-    nav = "".join(f'<li><a href="{h}">{E(t)}</a></li>' for t, h in L["nav"])
+    c = CONFIG; h = H[L["lang"]]; pre = L["prefix"]; U = SVC_UI[L["lang"]]
     legal = L["legal"].format(vat=c["vat"], vat_eu=c["vat_eu"])
     phone = f'<li><a href="tel:{c["phone_href"]}">{c["phone"]}</a></li>' if c["show_phone"] else ""
+    svcs = "".join(f'<li><a href="{svc_url(L, SERVICES[i])}">{E(SERVICES[i][L["lang"]]["title"])}</a></li>' for i in (2, 6, 1, 3))
+    it = L["lang"] == "it"
     return f'''<footer class="site-foot"><div class="wrap">
-<div class="foot-grid">
-<div><a class="brand" href="{L["prefix"]}/">{MARK.format(route="#3FB8A8", ink="#F4F6F5")}<span>Shaya-Tech</span></a><p>{E(L["foot_tag"])}</p></div>
-<div><p><strong>{E(L["foot_nav"])}</strong></p><ul class="foot-list">{nav}<li><a href="{L["prefix"]}/privacy.html">{E(L["privacy_label"])}</a></li></ul></div>
-<div><p><strong>{E(L["foot_con"])}</strong></p><ul class="foot-list"><li><a href="mailto:{c["email"]}">{c["email"]}</a></li>{phone}<li><a href="{c["linkedin"]}" rel="me noopener">LinkedIn</a></li><li><a href="{c["linkedin_company"]}" rel="me noopener">LinkedIn (Shaya-Tech)</a></li><li><a href="{c["youtube"]}" rel="me noopener">YouTube</a></li><li><a href="{c["x"]}" rel="me noopener">X</a></li><li><a href="{c["tiktok"]}" rel="me noopener">TikTok</a></li></ul></div>
+<div class="foot-top">
+<div><a class="brand" href="{pre}/">{MARK.format(route="#3FB8A8", ink="#F2F4F5")}<span translate="no">Shaya-Tech</span></a><p>{E(h["foot_tag"])}</p></div>
+<div><h2>{E(L["nav"][0][0])}</h2><ul>{svcs}<li><a href="{pre}/{U["dir"]}/">{E(h["all"])}</a></li></ul></div>
+<div><h2>{"Sito" if it else "Site"}</h2><ul><li><a href="{pre}/#{ANCHORS[L["lang"]]["smp"]}">{"Esempi di consegna" if it else "Sample deliverables"}</a></li><li><a href="{pre}/#{ANCHORS[L["lang"]]["tool"]}">{"Confronto offerte" if it else "Quote comparison"}</a></li><li><a href="{pre}/insights/">Insights</a></li><li><a href="{pre}/privacy.html">{E(L["privacy_label"])}</a></li><li><a href="{L["other_prefix"]}/" lang="{L["other_lang"]}">{E(L["other_label"])}</a></li></ul></div>
+<div><h2>{E(L["foot_con"])}</h2><ul><li><a href="mailto:{c["email"]}">{c["email"]}</a></li>{phone}<li><a href="{c["linkedin"]}" rel="me noopener">LinkedIn</a></li><li><a href="{c["youtube"]}" rel="me noopener">YouTube</a></li><li><a href="{c["x"]}" rel="me noopener">X</a></li><li><a href="{c["tiktok"]}" rel="me noopener">TikTok</a></li></ul></div>
 </div>
 <div class="legal"><p>{E(legal)}</p><p>© {c["year"]} Shaya-Tech</p></div>
 </div></footer>
-<script src="/assets/js/site.js" defer></script>
+<script src="/assets/js/site.js?v=2" defer></script>
 {cf_beacon()}'''
 
 def page(L, title, desc, path, alt_path, body, current=None, extra_head=""):
@@ -536,61 +713,155 @@ def jsonld(L):
     d = {"@context": "https://schema.org", "@type": "ProfessionalService", "name": "Shaya-Tech",
          "url": c["domain"] + L["prefix"] + "/", "email": c["email"], **({"telephone": c["phone"]} if c["show_phone"] else {}), "vatID": c["vat_eu"],
          "logo": c["domain"] + "/assets/img/apple-touch-icon.png", "image": c["domain"] + "/assets/img/og-image.png",
-         "description": L["home_desc"], "areaServed": ["IT", "EU"],
-         "founder": {"@type": "Person", "name": c["owner"], "sameAs": [c["linkedin"]]}, "sameAs": [c["linkedin_company"], c["youtube"], c["x"], c["tiktok"]]}
+         "description": H[L["lang"]]["home_desc"], "areaServed": ["IT", "EU", "AE", "SA", "TR"],
+         "address": {"@type": "PostalAddress", "addressLocality": "Cassino", "addressCountry": "IT"},
+         "knowsLanguage": ["it", "en", "fa"],
+         "founder": {"@type": "Person", "name": c["owner"], "jobTitle": "Mechanical engineer", "sameAs": [c["linkedin"]]},
+         "sameAs": [c["linkedin_company"], c["youtube"], c["x"], c["tiktok"]]}
     return f'\n<script type="application/ld+json">{json.dumps(d, ensure_ascii=False)}</script>'
 
+def eval_sheet(L):
+    s = H[L["lang"]]["sheet"]; lbl = s["lbl"]
+    th = "".join(f'<th scope="col"{" class=\"hide-s\"" if j in (3, 4) else (" class=\"hide-m\"" if j == 5 else "")}>{E(t)}</th>' for j, t in enumerate(s["cols"]))
+    rows = ""; i = 0
+    for name, kinds, vals in s["rows"]:
+        cells = ""
+        for j, (k, v) in enumerate(zip(kinds, vals)):
+            i += 1
+            cells += f'<td{" class=\"hide-s\"" if j + 1 in (3, 4) else (" class=\"hide-m\"" if j == 4 else "")}><span class="fill" style="--i:{i}">{mk(k, v, lbl)}</span></td>'
+        rows += f'<tr><th scope="row">{E(name)}</th>{cells}</tr>'
+    return f'''<figure style="margin:0">
+<div class="sheet" data-sheet>
+<div class="sheet-tb"><div><span class="k">{"Documento" if L["lang"] == "it" else "Document"}</span><span class="v">{E(s["doc"])}</span></div><div><span class="k">{E(s["scope"])}</span><span class="v">{E(s["scope_v"])}</span></div><div><span class="k">{E(s["rev"])}</span><span class="v num">{E(s["rev_v"])}</span></div></div>
+<table><caption class="sr">{E(s["doc"])}: {E(s["note"])}</caption><thead><tr>{th}</tr></thead><tbody>{rows}</tbody></table>
+<div class="sheet-foot"><span class="muted">{E(s["sum_k"])}</span><strong class="fill" style="--i:{i + 2}">{E(s["sum"])}</strong></div>
+</div>
+<figcaption class="sheet-note">{E(s["note"])}</figcaption></figure>'''
+
+def routes_svg(L):
+    m = H[L["lang"]]["mk"]
+    return f'''<div class="routes"><svg viewBox="0 0 560 300" role="img" aria-label="{E(", ".join(x[0] for x in m))}">
+<path class="ln" d="M120 150 C 200 150, 220 70, 300 70"/><path class="ln" d="M120 150 C 220 150, 260 150, 420 150"/><path class="ln" d="M120 150 C 200 150, 230 230, 330 230"/><path class="ln d" d="M420 150 C 470 150, 480 90, 520 90"/>
+<circle cx="120" cy="150" r="10" fill="#10233F"/><circle cx="300" cy="70" r="7" fill="#0B7A6E"/><circle cx="420" cy="150" r="7" fill="#0B7A6E"/><circle cx="330" cy="230" r="7" fill="#0B7A6E"/><circle cx="520" cy="90" r="6" fill="#E9B92E"/>
+<text x="120" y="190" text-anchor="middle">{E(m[0][0])}</text><text class="sub" x="120" y="208" text-anchor="middle">Cassino</text>
+<text x="300" y="50" text-anchor="middle">{E(m[1][0])}</text><text x="420" y="185" text-anchor="middle">{E(m[2][0])}</text><text x="330" y="266" text-anchor="middle">{E(m[3][0])}</text>
+</svg></div>'''
+
+def tool_html(L):
+    t = H[L["lang"]]["tool"]; a = ANCHORS[L["lang"]]
+    def yn(name):
+        return f'<select name="{name}"><option value="u">{E(t["unk"])}</option><option value="y">{E(t["yes"])}</option><option value="n">{E(t["no"])}</option></select>'
+    tabs = "".join(f'<button type="button" aria-pressed="{"true" if k == 0 else "false"}" data-q="{k}">{E(t["q"])} {k + 1}</button>' for k in range(3))
+    data = json.dumps(t, ensure_ascii=False)
+    return f'''<div class="tool" data-tool>
+<form class="tool-form" autocomplete="off" onsubmit="return false">
+<div class="field"><label for="t-qty">{E(t["qty"])}</label><input id="t-qty" name="qty" type="number" inputmode="numeric" min="1" value="500"></div>
+<div class="q-tabs" role="group" aria-label="{E(t["q"])}">{tabs}</div>
+<fieldset><legend><span data-qlabel>{E(t["q"])} 1</span></legend>
+<div class="field"><label for="t-name">{E(t["name"])}</label><input id="t-name" name="name" maxlength="40" placeholder="{"es. Fornitore A…" if L["lang"] == "it" else "e.g. Supplier A…"}"></div>
+<div class="row2"><div class="field"><label for="t-price">{E(t["price"])}</label><input id="t-price" name="price" type="number" inputmode="decimal" min="0" step="0.01"></div>
+<div class="field"><label for="t-tool">{E(t["tooling"])}</label><input id="t-tool" name="tooling" type="number" inputmode="decimal" min="0" step="1"></div></div>
+<div class="row2"><div class="field"><label for="t-lead">{E(t["lead"])}</label><input id="t-lead" name="lead" type="number" inputmode="numeric" min="0"></div>
+<div class="field"><label for="t-exc">{E(t["exc"])}</label><input id="t-exc" name="exc" type="number" inputmode="numeric" min="0" placeholder="0"></div></div>
+<div class="row3"><div class="field"><label for="t-mat">{E(t["mat"])}</label>{yn("mat").replace('<select', '<select id="t-mat"')}</div>
+<div class="field"><label for="t-cert">{E(t["cert"])}</label>{yn("cert").replace('<select', '<select id="t-cert"')}</div>
+<div class="field"><label for="t-dim">{E(t["dim"])}</label>{yn("dim").replace('<select', '<select id="t-dim"')}</div></div>
+<div class="row2"><div class="field"><label for="t-inc">{E(t["inc"])}</label><input id="t-inc" name="inc" maxlength="30" placeholder="{E(t["inc_ph"])}"></div>
+<div class="field"><label for="t-pay">{E(t["pay"])}</label><input id="t-pay" name="pay" maxlength="40" placeholder="{E(t["pay_ph"])}"></div></div>
+</fieldset>
+<button type="button" class="btn ghost" data-reset>{E(t["reset"])}</button>
+</form>
+<div class="tool-out" aria-live="polite"><p class="demo-note" data-demo>{E(t["demo"])}</p><div data-out><p class="muted">{E(t["empty"])}</p></div>
+<div class="actions" style="margin-top:16px"><button type="button" class="btn ghost" data-print>{E(t["print"])}</button><a class="btn" href="#{a["con"]}">{E(t["help"])}</a></div></div>
+<script type="application/json" data-i18n>{data}</script>
+</div>'''
+
 def home(L):
-    a = ANCHORS[L["lang"]]; c = CONFIG; f = L["f"]
-    direct = "".join(f"<li><h3>{E(t)}</h3><p>{E(d)}</p></li>" for t, d in L["direct"])
-    U = SVC_UI[L["lang"]]
-    pkgs = "".join(f'<li class="pkg"><h3><a href="{L["prefix"]}/{U["dir"]}/{S[L["lang"]]["slug"]}.html">{E(t)}</a></h3><p>{E(d)}</p><p class="pkg-meta"><span>{E(tm)}</span><strong>{E(pr)}</strong></p></li>' for (t, d, tm, pr), S in zip(L["pkgs"], SERVICES))
-    partner = "".join(f"<li><h3>{E(t)}</h3><p>{E(d)}</p></li>" for t, d in L["partner"])
-    steps = "".join(f"<li><h3>{E(t)}</h3><p>{E(d)}</p></li>" for t, d in L["steps"])
-    who = "".join(f"<li>{E(x)}</li>" for x in L["who"])
-    about = "".join(f"<p>{E(x)}</p>" for x in L["about"])
-    p = POSTS[0][L["lang"]]
-    post_link = f'{L["prefix"]}/insights/{p["slug"]}.html'
+    a = ANCHORS[L["lang"]]; c = CONFIG; f = L["f"]; h = H[L["lang"]]; lang = L["lang"]
+    proof = "".join(f'<li>{ICO["tick"]}{E(x)}</li>' for x in h["proof"])
+    tl = "".join(f'<li{" class=\"now\"" if k == len(h["tl"]) - 1 else ""}><span class="yr">{E(y)}</span><h3>{E(t)}</h3><p>{E(d)}</p></li>' for k, (y, t, d) in enumerate(h["tl"]))
+    groups = ""
+    for gt, gd, idx in h["groups"]:
+        items = ""
+        for i in idx:
+            s = SERVICES[i][lang]
+            items += f'<li><a href="{svc_url(L, SERVICES[i])}"><span class="nm">{E(s["title"])}</span><span class="ds">{E(L["pkgs"][i][1])}</span><span class="tm">{E(s["time"])}</span><span class="pr num">{E(s["price"])}</span><span class="go">{ICO["arrow"]}</span></a></li>'
+        groups += f'<div class="svc-group"><h3>{E(gt)}</h3><p>{E(gd)}</p><ul class="svc-list">{items}</ul></div>'
+    U = SVC_UI[lang]
+    # samples
+    tabs = ""; panels = ""
+    for k, (sid, nm, si, sub, cols, rows, foot) in enumerate(SAMPLES[lang]):
+        sel = k == 0
+        tabs += f'<button role="tab" id="tab-{sid}" aria-controls="pan-{sid}" aria-selected="{"true" if sel else "false"}" tabindex="{"0" if sel else "-1"}" data-hash="{sid}">{E(nm)}</button>'
+        thr = "".join(f'<th scope="col">{E(x)}</th>' for x in cols)
+        trs = ""
+        for r in rows:
+            cells = f'<th scope="row">{E(r[0])}</th>'
+            for v in r[1:]:
+                if "|" in v and v.split("|")[0] in ("ok", "chk", "no"):
+                    kk, vv = v.split("|", 1); cells += f'<td>{mk(kk, vv, h["sheet"]["lbl"])}</td>'
+                else:
+                    cells += f'<td>{E(v)}</td>'
+            trs += f"<tr>{cells}</tr>"
+        panels += f'''<div class="panel-doc" role="tabpanel" id="pan-{sid}" aria-labelledby="tab-{sid}" tabindex="0"{"" if sel else " hidden"}>
+<div class="doc-head"><div><h3>{E(nm)}</h3><p>{E(sub)}</p></div><span class="pill">{E(h["smp_flag"])}</span></div>
+<div class="table-wrap" tabindex="0" role="region" aria-label="{E(nm)}"><table class="data"><thead><tr>{thr}</tr></thead><tbody>{trs}</tbody></table></div>
+<div class="doc-foot"><p class="muted">{E(foot)}</p><a class="link" href="{svc_url(L, SERVICES[si])}">{E(h["smp_more"])}: {E(SERVICES[si][lang]["title"])}</a></div></div>'''
+    steps = "".join(f"<li><h3>{E(t)}</h3><p>{E(d)}</p></li>" for t, d in h["steps"])
+    mlist = "".join(f"<li><strong>{E(t)}</strong><span class=\"muted\">{E(d)}</span></li>" for t, d in h["mk"])
+    posts = "".join(f'<li><a href="{L["prefix"]}/insights/{q[lang]["slug"]}.html"><span>{E(q[lang]["title"])}</span><span class="meta">{E(q[lang]["date_h"])}</span></a></li>' for q in POSTS[:3])
     topics = "".join(f"<option>{E(t)}</option>" for t in f["topics"])
     phone_li = f'<li><span class="k">{E(L["k_phone"])}</span><a href="tel:{c["phone_href"]}">{c["phone"]}</a></li>' if c["show_phone"] else ""
-    body = f'''
-<section class="hero" aria-labelledby="h1" style="padding:0"><div class="wrap">
-<div><h1 id="h1">{E(L["h1"])}</h1><p class="lede">{E(L["lede"])}</p>
-<div class="actions"><a class="btn" href="#{a["con"]}">{E(L["cta"])}</a><a class="btn ghost" href="#{a["proc"]}">{E(L["cta2"])}</a></div></div>
-{schematic(L)}
+    return f'''
+<section class="hero" aria-labelledby="h1"><div class="wrap">
+<h1 id="h1">{E(h["h1"])}</h1>
+<div><p class="lede">{E(h["lede"])}</p>
+<div class="actions"><a class="btn" href="#{a["con"]}">{E(L["cta"])}</a><a class="btn ghost" href="#{a["smp"]}">{E(h["cta2"])}</a></div>
+<ul class="proofline">{proof}</ul></div>
+{eval_sheet(L)}
 </div></section>
 
-<section id="{a["svc"]}" aria-labelledby="svc-h"><div class="wrap">
-<div class="section-head"><h2 id="svc-h">{E(L["svc_h"])}</h2><p class="lede">{E(L["svc_lede"])}</p></div>
-<div class="services">
-<div class="panel direct"><p class="panel-title">{E(L["direct_t"])}</p><p class="panel-note">{E(L["direct_n"])}</p><ul class="svc">{direct}</ul></div>
-<div class="panel partner"><p class="panel-title">{E(L["partner_t"])}</p><p class="panel-note">{E(L["partner_n"])}</p><ul class="svc">{partner}</ul><p class="disclosure">{E(L["disclosure"])}</p></div>
-</div></div></section>
-<section class="pkgs-sec" aria-labelledby="pkg-h"><div class="wrap">
-<div class="section-head"><h2 id="pkg-h">{E(L["pkg_h"])}</h2><p class="lede">{E(L["pkg_lede"])}</p></div>
-<ul class="pkgs">{pkgs}</ul>
-<p><a class="btn" href="#{a["con"]}">{E(L["pkg_cta"])}</a> <a class="btn ghost" href="{L["prefix"]}/{U["dir"]}/">{E(U["all"])}</a></p>
+<section id="{a["svc"]}" class="band" aria-labelledby="svc-h"><div class="wrap">
+<div class="sec-head"><h2 id="svc-h">{E(h["svc_h"])}</h2><p class="lede">{E(h["svc_lede"])}</p></div>
+<div class="svc-groups">{groups}</div>
+<div class="intro-card"><div><h3>{E(h["intro_h"])}</h3><p>{E(h["intro_p"])}</p></div><a class="btn signal" href="#{a["con"]}">{E(h["intro_cta"])}</a></div>
+<div class="svc-foot"><p>{E(h["partner_note"])}</p><a class="link" href="{L["prefix"]}/{U["dir"]}/">{E(h["all"])}</a></div>
 </div></section>
 
-<section id="{a["proc"]}" aria-labelledby="proc-h"><div class="wrap">
-<div class="section-head"><h2 id="proc-h">{E(L["proc_h"])}</h2><p class="lede">{E(L["proc_lede"])}</p></div>
+<section id="{a["smp"]}" aria-labelledby="smp-h"><div class="wrap">
+<div class="sec-head"><h2 id="smp-h">{E(h["smp_h"])}</h2><p class="lede">{E(h["smp_lede"])}</p></div>
+<div data-tabs><div class="tabs" role="tablist" aria-label="{E(h["smp_h"])}">{tabs}</div>{panels}</div>
+</div></section>
+
+<section id="{a["bg"]}" class="band" aria-labelledby="bg-h"><div class="wrap bg-grid">
+<div><h2 id="bg-h">{E(h["bg_h"])}</h2><p class="lede">{E(h["bg_p"])}</p><p><a class="link" href="{c["linkedin"]}" rel="me noopener">{E(h["bg_more"])}</a></p></div>
+<ol class="timeline">{tl}</ol>
+</div></section>
+
+<section id="{a["tool"]}" aria-labelledby="tool-h"><div class="wrap">
+<div class="sec-head"><h2 id="tool-h">{E(h["tool_h"])}</h2><p class="lede">{E(h["tool_lede"])}</p></div>
+{tool_html(L)}
+</div></section>
+
+<section id="{a["proc"]}" class="band" aria-labelledby="proc-h"><div class="wrap">
+<div class="sec-head"><h2 id="proc-h">{E(h["steps_h"])}</h2></div>
 <ol class="steps">{steps}</ol>
 </div></section>
 
-<section aria-labelledby="who-h"><div class="wrap two">
-<div><h2 id="who-h">{E(L["who_h"])}</h2><ul class="ticks">{who}</ul></div>
-<div><h2>{E(L["about_h"])}</h2>{about}<p><a href="{c["linkedin"]}" rel="me noopener">{E(L["about_link"])}</a></p></div>
+<section aria-labelledby="mk-h"><div class="wrap markets">
+<div><h2 id="mk-h">{E(h["mk_h"])}</h2><p class="lede">{E(h["mk_lede"])}</p><ul class="mlist">{mlist}</ul></div>
+{routes_svg(L)}
 </div></section>
 
-<section aria-labelledby="ins-h"><div class="wrap">
-<div class="section-head"><h2 id="ins-h">{E(L["ins_h"])}</h2><p class="lede">{E(L["ins_lede"])}</p></div>
-<ul class="posts">{"".join(f'<li><a href="{L["prefix"]}/insights/{q[L["lang"]]["slug"]}.html">{E(q[L["lang"]]["title"])}</a><span class="meta">{E(q[L["lang"]]["date_h"])}</span></li>' for q in POSTS[:3])}</ul>
-<p style="margin-top:20px"><a href="{L["prefix"]}/insights/">{E(L["ins_all"])}</a></p>
+<section class="band" aria-labelledby="ins-h"><div class="wrap">
+<div class="sec-head"><h2 id="ins-h">{E(h["ins_h"])}</h2></div>
+<ul class="posts">{posts}</ul>
+<p style="margin-top:24px"><a class="link" href="{L["prefix"]}/insights/">{E(L["ins_all"])}</a></p>
 </div></section>
 
 <section id="{a["con"]}" aria-labelledby="con-h"><div class="wrap contact">
-<div><h2 id="con-h">{E(L["con_h"])}</h2><p class="lede">{E(L["con_lede"])}</p>
-<ul class="direct-lines">
+<div><h2 id="con-h">{E(h["con_h"])}</h2><p class="lede">{E(h["con_lede"])}</p>
+<ul class="lines">
 <li><span class="k">{E(L["k_email"])}</span><a href="mailto:{c["email"]}">{c["email"]}</a></li>
 {phone_li}
 <li><span class="k">{E(L["k_li"])}</span><a href="{c["linkedin"]}" rel="me noopener">linkedin.com/in/shaya-ahmadi</a></li>
@@ -601,7 +872,7 @@ def home(L):
 <div class="field"><label for="f-company">{E(f["company"])}</label><input id="f-company" name="company" data-label="{E(f["company"])}" autocomplete="organization" required></div>
 </div>
 <div class="row2">
-<div class="field"><label for="f-email">{E(f["email"])}</label><input id="f-email" name="email" data-label="{E(f["email"])}" type="email" autocomplete="email" required></div>
+<div class="field"><label for="f-email">{E(f["email"])}</label><input id="f-email" name="email" data-label="{E(f["email"])}" type="email" autocomplete="email" spellcheck="false" required></div>
 <div class="field"><label for="f-phone">{E(f["phone"])} <span class="opt">{E(f["opt"])}</span></label><input id="f-phone" name="phone" data-label="{E(f["phone"])}" type="tel" autocomplete="tel"></div>
 </div>
 <div class="field"><label for="f-topic">{E(f["topic"])}</label><select id="f-topic" name="topic" data-label="{E(f["topic"])}">{topics}</select></div>
@@ -609,22 +880,22 @@ def home(L):
 <div class="hp" aria-hidden="true"><label>{E(f["hp"])}<input name="_gotcha" tabindex="-1" autocomplete="off"></label></div>
 <label class="check"><input type="checkbox" name="privacy" required><span>{f["consent"]}</span></label>
 <button class="btn" type="submit">{E(f["submit"])}</button>
-{"" if c["formspree_id"] else f'<p class="muted" style="font-size:.95rem;margin:10px 0 0">{E(f["note_mail"])}</p>'}
+{"" if c["formspree_id"] else f'<p class="muted" style="font-size:.9rem;margin:12px 0 0">{E(f["note_mail"])}</p>'}
 <p class="form-status" role="status" aria-live="polite"></p>
 </form>
 </div></section>'''
-    return body
 
 def insights_index(L):
-    items = "".join(f'<li><a href="{L["prefix"]}/insights/{p[L["lang"]]["slug"]}.html">{E(p[L["lang"]]["title"])}</a><span class="meta">{E(p[L["lang"]]["date_h"])}</span></li>' for p in POSTS)
-    return f'<section><div class="wrap"><div class="section-head"><h1>{E(L["ins_h"])}</h1><p class="lede">{E(L["ins_lede"])}</p></div><ul class="posts">{items}</ul></div></section>'
+    items = "".join(f'<li><a href="{L["prefix"]}/insights/{p[L["lang"]]["slug"]}.html"><span>{E(p[L["lang"]]["title"])}</span><span class="meta">{E(p[L["lang"]]["date_h"])}</span></a></li>' for p in POSTS)
+    return f'<section class="page-head"><div class="wrap"><div class="sec-head" style="margin:0"><h1>{E(L["ins_h"])}</h1><p class="lede">{E(H[L["lang"]]["ins_h"])}.</p></div></div></section><section style="padding-top:0"><div class="wrap"><ul class="posts">{items}</ul></div></section>'
 
 def post_page(L, p):
+    words = len(p["body"].split()); mins = max(2, round(words / 200))
     ld = {"@context": "https://schema.org", "@type": "Article", "headline": p["title"], "datePublished": p["date"], "inLanguage": L["lang"],
           "author": {"@type": "Person", "name": CONFIG["owner"]}, "publisher": {"@type": "Organization", "name": "Shaya-Tech"}}
-    body = f'''<section><div class="wrap"><article class="post">
+    body = f'''<section class="page-head"><div class="wrap"><article class="doc">
 <p class="crumbs"><a href="{L["prefix"]}/insights/">{E(L["back"])}</a></p>
-<h1>{E(p["title"])}</h1><p class="muted">{E(L["published"])} {E(p["date_h"])} · Shaya Ahmadi</p>
+<h1>{E(p["title"])}</h1><p class="muted">{E(L["published"])} {E(p["date_h"])}, Shaya Ahmadi. {mins} {E(H[L["lang"]]["read_time"])}.</p>
 {p["body"]}
 </article></div></section>'''
     return body, f'\n<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>'
@@ -635,19 +906,23 @@ def privacy(L):
                                     form_processor=x["form"] if c["formspree_id"] else x["form_off"],
                                     analytics_note=x["an_on"] if c["cf_analytics_token"] else x["an_off"],
                                     analytics_processor=x["an_proc"] if c["cf_analytics_token"] else "")
-    return f'<section><div class="wrap doc">{txt}</div></section>'
+    return f'<section class="page-head"><div class="wrap doc">{txt}</div></section>'
 
 def svc_index(L):
-    U = SVC_UI[L["lang"]]
-    items = "".join(f'<li class="pkg"><h2 style="font-size:1.15rem;margin:0 0 8px"><a href="{L["prefix"]}/{U["dir"]}/{S[L["lang"]]["slug"]}.html">{E(S[L["lang"]]["title"])}</a></h2><p>{E(S[L["lang"]]["desc"])}</p><p class="pkg-meta"><span>{E(S[L["lang"]]["time"])}</span><strong>{E(S[L["lang"]]["price"])}</strong></p></li>' for S in SERVICES)
-    return f'<section><div class="wrap"><div class="section-head"><h1>{E(U["idx_h"])}</h1><p class="lede">{E(L["pkg_lede"])}</p></div><ul class="pkgs">{items}</ul><p><a class="btn" href="{L["prefix"]}/#{ANCHORS[L["lang"]]["con"]}">{E(U["cta"])}</a></p></div></section>'
+    U = SVC_UI[L["lang"]]; h = H[L["lang"]]
+    order = [i for _, _, idx in h["groups"] for i in idx]
+    items = "".join(f'<li><a href="{svc_url(L, SERVICES[i])}"><span class="nm">{E(SERVICES[i][L["lang"]]["title"])}</span><span class="ds">{E(SERVICES[i][L["lang"]]["desc"])}</span><span class="mt"><span>{E(SERVICES[i][L["lang"]]["time"])}</span><strong class="num">{E(SERVICES[i][L["lang"]]["price"])}</strong></span></a></li>' for i in order)
+    return f'''<section class="page-head"><div class="wrap"><div class="sec-head"><h1>{E(U["idx_h"])}</h1><p class="lede">{E(h["svc_idx_lede"])} {E(L["pkg_lede"].split(". ", 1)[-1])}</p></div>
+<ul class="svc-cards">{items}</ul>
+<div class="intro-card"><div><h2 class="h3">{E(h["intro_h"])}</h2><p>{E(h["intro_p"])}</p></div><a class="btn signal" href="{L["prefix"]}/#{ANCHORS[L["lang"]]["con"]}">{E(h["intro_cta"])}</a></div>
+</div></section>'''
 
 def svc_page(L, S):
-    U = SVC_UI[L["lang"]]; s = S[L["lang"]]; c = CONFIG
-    url = c["domain"] + f'{L["prefix"]}/{U["dir"]}/{s["slug"]}.html'
+    U = SVC_UI[L["lang"]]; s = S[L["lang"]]; c = CONFIG; h = H[L["lang"]]
+    url = c["domain"] + svc_url(L, S)
     lst = lambda xs: "".join(f"<li>{E(x)}</li>" for x in xs)
-    faq = "".join(f"<h3>{E(q)}</h3><p>{E(a)}</p>" for q, a in s["faq"])
-    others = "".join(f'<li><a href="{L["prefix"]}/{U["dir"]}/{o[L["lang"]]["slug"]}.html">{E(o[L["lang"]]["title"])}</a></li>' for o in SERVICES if o is not S)
+    faq = "".join(f"<details><summary>{E(q)}</summary><p>{E(a)}</p></details>" for q, a in s["faq"])
+    others = "".join(f'<li><a href="{svc_url(L, o)}">{E(o[L["lang"]]["title"])}</a></li>' for o in SERVICES if o is not S)
     ld = [{"@context": "https://schema.org", "@type": "Service", "name": s["title"], "description": s["desc"], "url": url, "inLanguage": L["lang"],
            "serviceType": s["title"], "areaServed": ["IT", "EU"],
            "provider": {"@type": "ProfessionalService", "name": "Shaya-Tech", "url": c["domain"] + L["prefix"] + "/"},
@@ -660,24 +935,33 @@ def svc_page(L, S):
     ex = s.get("example")
     ex_html = ""
     if ex:
-        th = "".join(f"<th scope=\"col\">{E(h)}</th>" for h in ex["cols"])
+        th = "".join(f'<th scope="col">{E(x)}</th>' for x in ex["cols"])
         trs = "".join("<tr>" + "".join(f"<td>{E(v)}</td>" for v in r) + "</tr>" for r in ex["rows"])
-        ex_html = f'<h2>{E(ex["h"])}</h2><p class="muted">{E(ex["note"])}</p><div class="table-wrap"><table class="example"><thead><tr>{th}</tr></thead><tbody>{trs}</tbody></table></div>'
-    body = f'''<section><div class="wrap"><article class="post">
+        ex_html = f'<h2>{E(ex["h"])}</h2><div class="panel-doc"><div class="doc-head"><p>{E(ex["note"])}</p><span class="pill">{E(h["smp_flag"])}</span></div><div class="table-wrap" tabindex="0" role="region" aria-label="{E(ex["h"])}"><table class="data"><thead><tr>{th}</tr></thead><tbody>{trs}</tbody></table></div></div>'
+    con = f'{L["prefix"]}/#{ANCHORS[L["lang"]]["con"]}'
+    k = h["spec_k"]; v = h["spec_v"]
+    body = f'''<section class="page-head"><div class="wrap">
 <p class="crumbs"><a href="{L["prefix"]}/{U["dir"]}/">{E(U["all"])}</a></p>
+<div class="svc-page"><article class="doc" style="max-width:none">
 <h1>{E(s["title"])}</h1>
 <p class="lede">{E(s["intro"])}</p>
-<p class="pkg-meta"><span>{E(U["time"])}: {E(s["time"])}</span><strong>{E(U["price"])}: {E(s["price"])}</strong></p>
 <h2>{E(U["who"])}</h2><ul class="ticks">{lst(s["who"])}</ul>
 <h2>{E(U["gets"])}</h2><ul class="ticks">{lst(s["gets"])}</ul>
-{ex_html}<h2>{E(U["steps"])}</h2><ol>{lst(s["steps"])}</ol>
+{ex_html}<h2>{E(U["steps"])}</h2><ol class="steps" style="grid-template-columns:repeat(auto-fit,minmax(170px,1fr))">{"".join(f"<li><p>{E(x)}</p></li>" for x in s["steps"])}</ol>
 <h2>{E(U["need"])}</h2><ul>{lst(s["need"])}</ul>
 <p class="muted">{E(U["note"])}</p>
-<p><a class="btn" href="{L["prefix"]}/#{ANCHORS[L["lang"]]["con"]}">{E(U["cta"])}</a></p>
-<h2>{E(U["faq"])}</h2>{faq}
-<h2>{E(U["other"])}</h2><ul>{others}</ul>
-</article></div></section>'''
+<h2>{E(U["faq"])}</h2><div class="faq">{faq}</div>
+<h2>{E(U["other"])}</h2><ul class="chips">{others}</ul>
+</article>
+<aside class="spec" aria-label="{E(s["title"])}"><dl>
+<div class="r"><dt>{E(k["time"])}</dt><dd>{E(s["time"])}</dd></div>
+<div class="r"><dt>{E(k["price"])}</dt><dd class="num">{E(s["price"])}</dd></div>
+<div class="r"><dt>{E(k["lang"])}</dt><dd>{E(v["lang"])}</dd></div>
+<div class="r"><dt>{E(k["how"])}</dt><dd>{E(v["how"])}</dd></div>
+</dl><div class="cta"><a class="btn" href="{con}">{E(U["cta"])}</a><p>{E(h["spec_note"])}</p></div></aside>
+</div></div></section>'''
     return body, "".join(f'\n<script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>' for x in ld)
+
 
 def write(rel, s):
     p = os.path.join(ROOT, rel.lstrip("/"))
@@ -688,7 +972,7 @@ def build():
     urls = []
     for L, O in ((IT, EN), (EN, IT)):
         pre, opre = L["prefix"], O["prefix"]
-        write(f"{pre}/index.html", page(L, L["home_title"], L["home_desc"], f"{pre}/", f"{opre}/", home(L), extra_head=jsonld(L)))
+        write(f"{pre}/index.html", page(L, H[L["lang"]]["home_title"], H[L["lang"]]["home_desc"], f"{pre}/", f"{opre}/", home(L), extra_head=jsonld(L)))
         write(f"{pre}/privacy.html", page(L, L["privacy_title"], L["privacy_desc"], f"{pre}/privacy.html", f"{opre}/privacy.html", privacy(L)))
         write(f"{pre}/insights/index.html", page(L, L["ins_title"], L["ins_desc"], f"{pre}/insights/", f"{opre}/insights/", insights_index(L), current=f"{pre}/insights/"))
         urls += [f"{pre}/", f"{pre}/privacy.html", f"{pre}/insights/"]
@@ -706,7 +990,7 @@ def build():
             path = f"{pre}/insights/{me['slug']}.html"
             write(path, page(L, me.get("seo_title", me["title"]) + " | Shaya-Tech", me["desc"], path, f"{opre}/insights/{other['slug']}.html", body, current=f"{pre}/insights/", extra_head=ld))
             urls.append(path)
-    nf = f'<section><div class="wrap"><h1>{E(IT["nf_h"])}</h1><p>{E(IT["nf_p"])}</p><p><a class="btn" href="/">{E(IT["nf_home"])}</a></p><p lang="en"><a href="/en/">{E(EN["nf_home"])} (English)</a></p></div></section>'
+    nf = f'<section class="page-head"><div class="wrap"><h1>{E(IT["nf_h"])}</h1><p>{E(IT["nf_p"])}</p><p><a class="btn" href="/">{E(IT["nf_home"])}</a></p><p lang="en"><a href="/en/">{E(EN["nf_home"])} (English)</a></p></div></section>'
     write("/404.html", page(IT, IT["nf_title"], IT["nf_p"], "/404.html", "/en/", nf).replace('<link rel="canonical"', '<meta name="robots" content="noindex">\n<link rel="canonical"'))
     write("/portfolio.html", '<!doctype html><html lang="it"><head><meta charset="utf-8"><meta http-equiv="refresh" content="0; url=/"><link rel="canonical" href="https://shaya-tech.com/"><meta name="robots" content="noindex"><title>Shaya-Tech</title></head><body><a href="/">Shaya-Tech</a></body></html>\n')
     sm = "".join(f"<url><loc>{CONFIG['domain']}{u}</loc><lastmod>{CONFIG['updated']}</lastmod></url>" for u in urls)
