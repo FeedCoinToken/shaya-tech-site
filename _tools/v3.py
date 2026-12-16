@@ -1,7 +1,7 @@
 # Shaya-Tech Website 3.0 — "Technology & Global Business" (concept D approved 16 Dec 2026; "Night route" visual rebuild).
 # Applied on top of build.py: same URLs, services, prices, samples, tools and legal texts; new identity,
 # home structure and practice architecture. Run: python3 _tools/build.py
-import json, random, html
+import json, random, html, os
 
 E = html.escape
 
@@ -30,9 +30,10 @@ V3 = {
 "it": {
     "home_title": "Shaya-Tech | Tecnologia, intelligenza artificiale e sviluppo commerciale internazionale",
     "home_desc": "Automazioni con intelligenza artificiale, soluzioni digitali, sviluppo commerciale internazionale, sourcing globale e consulenza tecnica per le imprese. Con il metodo di un ingegnere meccanico.",
-    "h1a": "Metodo da ingegnere per",
-    "words": ["l'intelligenza artificiale", "l'automazione digitale", "i mercati esteri", "il sourcing globale", "le decisioni tecniche"],
-    "lede": "Shaya-Tech porta intelligenza artificiale, automazione e sviluppo commerciale internazionale nelle imprese, con la disciplina di otto anni tra qualità e produzione. Un referente, consegne scritte, prezzi chiari.",
+    "h1": "Tecnologia, automazione e crescita internazionale.",
+    "lede": "Aiutiamo le imprese ad automatizzare i processi, trovare partner commerciali e sviluppare nuovi mercati attraverso soluzioni digitali e intelligenza artificiale.",
+    "trust": "Con il metodo di un ingegnere meccanico: 8 anni tra controllo qualità e produzione.",
+    "cta1": "Primo confronto gratuito",
     "cta2": "Servizi e prezzi",
     "stations": "Cinque aree",
     "st_h": "Otto anni in fabbrica, tra controllo qualità e direzione di produzione. Oggi lo stesso metodo guida progetti di intelligenza artificiale, digitale e sviluppo internazionale.",
@@ -53,11 +54,11 @@ V3 = {
              "out_h": "Ore all'anno", "out_v": "Valore indicativo", "out_w": "Settimane equivalenti",
              "note": "Stima indicativa su 46 settimane lavorative, non una promessa di risultato. La valutazione reale arriva dopo l'analisi del processo.",
              "cta": "Valutiamo il vostro processo"},
-    "m_h": "L'IA fa il lavoro pesante. Un ingegnere firma il risultato.",
+    "m_h": "L'IA accelera il lavoro. Ogni risultato viene verificato prima della consegna.",
     "m_steps": [("Brief", "Ci descrivete l'obiettivo: un processo da automatizzare, un mercato, un fornitore o una domanda tecnica."),
                 ("Proposta a prezzo fisso", "Contenuto, consegna, tempi e prezzo per iscritto, prima di iniziare."),
                 ("Lavoro assistito dall'IA", "Ricerca, raccolta dati e bozze, con ogni fonte conservata e verificabile."),
-                ("Revisione dell'ingegnere", "Affermazioni verificate, rischi segnalati, raccomandazione scritta.")],
+                ("Verifica e consegna", "Fonti controllate, rischi segnalati, raccomandazione scritta e chiara.")],
     "svc_h": "Servizi e prezzi di partenza.",
     "svc_lede": "Svolti direttamente da Shaya-Tech. Prezzi «a partire da», IVA esclusa se dovuta, confermati in una proposta scritta dopo aver capito il caso.",
     "filter_all": "Tutti",
@@ -80,19 +81,26 @@ V3 = {
     "foot_tag": "Tecnologia, intelligenza artificiale, sviluppo commerciale internazionale, sourcing e consulenza tecnica. Cassino, Italia.",
     "nav": [("Aree", "aree"), ("IA", "ia"), ("Servizi", None), ("Partnership", "partnership"), ("Esempi", "esempi"), ("Insights", "ins")],
     "eval_tab": "Valutazione fornitori",
+    "go_h": "Come iniziare.",
+    "go": [("Primo confronto gratuito", "20 minuti in call o via email, senza impegno. Ci dite cosa vi serve, vi diciamo se e come possiamo aiutarvi.", "Prenota il confronto", "free"),
+           ("Acquista un servizio", "Scegliete tra S1 e S7 con prezzo di partenza chiaro. Ricevete una proposta scritta prima di iniziare.", "Vedi servizi e prezzi", "buy"),
+           ("Proponi una partnership", "Per aziende tecnologiche, produttori e partner internazionali: provvigione solo sull'incassato, accordo scritto prima.", "Scrivi una proposta", "partner")],
+    "bar": ["Servizi", "Prezzi", "Contatto"],
+    "tool_open": "Apri lo strumento",
     "scroll": "Scorri",
 },
 "en": {
     "home_title": "Shaya-Tech | Technology, artificial intelligence and international business development",
     "home_desc": "AI automation, digital solutions, international business development, global sourcing and technical consulting for companies. With a mechanical engineer's method.",
-    "h1a": "An engineer's method for",
-    "words": ["artificial intelligence", "digital automation", "foreign markets", "global sourcing", "technical decisions"],
-    "lede": "Shaya-Tech brings artificial intelligence, automation and international business development into companies, with the discipline of eight years in quality and production. One lead, written deliverables, clear prices.",
+    "h1": "Technology, automation and international growth.",
+    "lede": "We help companies automate processes, find commercial partners and develop new markets through digital solutions and artificial intelligence.",
+    "trust": "With a mechanical engineer's method: 8 years in quality control and production.",
+    "cta1": "Free first call",
     "cta2": "Services and prices",
     "stations": "Five practices",
     "st_h": "Eight years on the factory floor, in quality control and production management. Today the same method drives artificial-intelligence, digital and international-growth projects.",
     "facts": [("Background", "Mechanical engineer"), ("Experience", "8 years, quality and production"), ("Based in", "Italy, working remotely"), ("Languages", "English, Italian, Persian"), ("Markets", "EU, Gulf, Turkey")],
-    "pr_h": "Five practices, one accountable lead.",
+    "pr_h": "Five practices, one point of contact.",
     "pr_lede": "Each practice lists only the services available today. New offers appear here once they are ready, never before.",
     "pr_avail": "Available now",
     "pr_more": "Need something you don't see listed? Describe it: we'll tell you honestly whether we can help.",
@@ -108,11 +116,11 @@ V3 = {
              "out_h": "Hours per year", "out_v": "Indicative value", "out_w": "Equivalent weeks",
              "note": "Indicative estimate over 46 working weeks, not a promise of results. The real assessment follows an analysis of the process.",
              "cta": "Assess your process"},
-    "m_h": "AI does the heavy lifting. An engineer signs the result.",
+    "m_h": "AI speeds up the work. Every result is checked before delivery.",
     "m_steps": [("Brief", "You describe the goal: a process to automate, a market, a supplier or a technical question."),
                 ("Fixed-price proposal", "Scope, deliverable, timeline and price in writing before work starts."),
                 ("AI-assisted work", "Research, data collection and drafts, with every source kept and traceable."),
-                ("Engineer review", "Claims checked, risks flagged, a written recommendation.")],
+                ("Check and delivery", "Sources checked, risks flagged, a clear written recommendation.")],
     "svc_h": "Services and starting prices.",
     "svc_lede": "Delivered directly by Shaya-Tech. Starting prices, VAT excluded where applicable, confirmed in a written proposal once the case is clear.",
     "filter_all": "All",
@@ -135,6 +143,12 @@ V3 = {
     "foot_tag": "Technology, artificial intelligence, international business development, sourcing and technical consulting. Cassino, Italy.",
     "nav": [("Practices", "practices"), ("AI", "ai"), ("Services", None), ("Partnerships", "partnerships"), ("Samples", "samples"), ("Insights", "ins")],
     "eval_tab": "Supplier evaluation",
+    "go_h": "How to start.",
+    "go": [("Free first call", "20 minutes by call or email, no obligation. Tell us what you need; we tell you whether and how we can help.", "Book the call", "free"),
+           ("Buy a service", "Choose from S1 to S7 with a clear starting price. You get a written proposal before work starts.", "See services and prices", "buy"),
+           ("Propose a partnership", "For technology companies, manufacturers and international partners: commission on collected revenue only, written agreement first.", "Send a proposal", "partner")],
+    "bar": ["Services", "Prices", "Contact"],
+    "tool_open": "Open the tool",
     "scroll": "Scroll",
 },
 }
@@ -197,6 +211,7 @@ def art(kind, dark=True):
 def apply(g):
     """Patch build.py's namespace (g = build.globals())."""
     SERVICES, SVC_UI, ICO, H, MARK, CONFIG = g["SERVICES"], g["SVC_UI"], g["ICO"], g["H"], g["MARK"], g["CONFIG"]
+    ROOT = g["ROOT"]
     svc_url, mk, eval_sheet, tool_html, routes_svg = g["svc_url"], g["mk"], g["eval_sheet"], g["tool_html"], g["routes_svg"]
     IT, EN, SAMPLES, POSTS = g["IT"], g["EN"], g["SAMPLES"], g["POSTS"]
 
@@ -301,7 +316,6 @@ def apply(g):
 
     def home(L):
         lang = L["lang"]; a = A[lang]; c = CONFIG; f = L["f"]; h = H[lang]; v = V3[lang]; U = SVC_UI[lang]
-        words = json.dumps(v["words"], ensure_ascii=False)
         stations = "".join(f'<li><a href="#{a["pr"]}-{p["id"]}"><span class="sd" aria-hidden="true"></span>{E(p[lang][1])}</a></li>' for p in PRACTICES)
         facts = "".join(f'<div><dt>{E(k)}</dt><dd>{E(x)}</dd></div>' for k, x in v["facts"])
         st_words = " ".join(f'<span class="w">{E(w)}</span>' for w in v["st_h"].split())
@@ -352,14 +366,20 @@ def apply(g):
         topics = "".join(f"<option>{E(t)}</option>" for t in f["topics"])
         phone_li = f'<li><span class="k">{E(L["k_phone"])}</span><a href="tel:{c["phone_href"]}">{c["phone"]}</a></li>' if c["show_phone"] else ""
         pt_mail = f'mailto:{c["email"]}?subject={E(v["pt_subject"]).replace(" ", "%20")}'
+        go_href = {"free": f'#{a["con"]}" data-topic="0', "buy": f'#{a["svc"]}', "partner": pt_mail}
+        go = "".join(f'<li class="go-{k}"><h3>{E(t)}</h3><p>{E(d)}</p><a class="btn{" amber" if k == "partner" else (" ghost" if k == "buy" else "")}" href="{go_href[k]}">{E(b)}</a></li>' for t, d, b, k in v["go"])
+        photo = os.path.exists(os.path.join(ROOT, "assets", "img", "founder.jpg"))
+        founder_img = f'<figure class="founder-photo"><img src="/assets/img/founder.jpg" width="800" height="1000" loading="lazy" alt="Shaya Ahmadi"></figure>' if photo else ""
+        bar = v["bar"]
+        actionbar = f'<nav class="actionbar" aria-label="{E(v["stations"])}"><a href="{L["prefix"]}/{U["dir"]}/">{E(bar[0])}</a><a href="#{a["svc"]}">{E(bar[1])}</a><a class="btn sm" href="#{a["con"]}" data-topic="0">{E(bar[2])}</a></nav>'
         return f'''
 <section class="hero" aria-labelledby="h1">
 <div class="hero-bg" aria-hidden="true">{poster()}<canvas class="route3d" data-route3d></canvas><div class="hero-vignette"></div></div>
 <div class="wrap hero-in">
-<h1 id="h1"><span class="h1a">{E(v["h1a"])}</span> <span class="live-word" data-words='{E(words)}'>{E(v["words"][0])}</span></h1>
+<h1 id="h1">{E(v["h1"])}</h1>
 <div class="hero-foot">
-<p class="lede">{E(v["lede"])}</p>
-<div class="actions"><a class="btn" href="#{a["con"]}">{E(L["cta"])}</a><a class="btn ghost" href="#{a["svc"]}">{E(v["cta2"])}</a></div>
+<div><p class="lede">{E(v["lede"])}</p><p class="trust"><span class="sd" aria-hidden="true"></span>{E(v["trust"])}</p></div>
+<div class="actions"><a class="btn" href="#{a["con"]}" data-topic="0">{E(v["cta1"])}</a><a class="btn ghost" href="#{a["svc"]}">{E(v["cta2"])}</a></div>
 </div>
 <nav class="stations" aria-label="{E(v["stations"])}"><ul>{stations}</ul></nav>
 </div>
@@ -414,7 +434,7 @@ def apply(g):
 <div class="win" data-tabs><div class="win-bar"><span></span><span></span><span></span><div class="tabs" role="tablist" aria-label="{E(h["smp_h"])}">{tabs}</div></div>{panels}</div>
 </div></section>
 
-<section id="{a["tool"]}" class="tools" aria-labelledby="tool-h"><div class="wrap">
+<section id="{a["tool"]}" class="tools" aria-labelledby="tool-h" data-collapse="{E(v["tool_open"])}"><div class="wrap">
 <div class="sec-head"><h2 id="tool-h">{E(h["tool_h"])}</h2><p class="lede">{E(h["tool_lede"])}</p></div>
 {tool_html(L)}
 </div></section>
@@ -426,13 +446,18 @@ def apply(g):
 
 <section id="{a["bg"]}" class="founder" aria-labelledby="bg-h"><div class="wrap">
 <p class="kicker">{E(v["bg_k"])}</p>
-<div class="bg-grid"><h2 id="bg-h">{E(v["bg_h"])}</h2><div><p class="lede">{E(v["bg_p"])}</p><p><a class="link" href="{c["linkedin"]}" rel="me noopener">{E(h["bg_more"])}</a></p></div></div>
+<div class="bg-grid{" has-photo" if photo else ""}">{founder_img}<h2 id="bg-h">{E(v["bg_h"])}</h2><div><p class="lede">{E(v["bg_p"])}</p><p><a class="link" href="{c["linkedin"]}" rel="me noopener">{E(h["bg_more"])}</a></p></div></div>
 <ol class="timeline">{tl}</ol>
 </div></section>
 
 <section class="insights" aria-labelledby="ins-h"><div class="wrap">
 <div class="sec-head split"><h2 id="ins-h">{E(h["ins_h"])}</h2><p><a class="link" href="{L["prefix"]}/insights/">{E(L["ins_all"])}</a></p></div>
 <ul class="posts">{posts}</ul>
+</div></section>
+
+<section class="start" aria-labelledby="go-h"><div class="wrap">
+<h2 id="go-h">{E(v["go_h"])}</h2>
+<ol class="go">{go}</ol>
 </div></section>
 
 <section id="{a["con"]}" class="contact-sec dark" aria-labelledby="con-h"><div class="wrap contact">
@@ -459,7 +484,8 @@ def apply(g):
 {"" if c["formspree_id"] else f'<p class="form-note">{E(f["note_mail"])}</p>'}
 <p class="form-status" role="status" aria-live="polite"></p>
 </form>
-</div></section>'''
+</div></section>
+{actionbar}'''
 
     def svc_index(L):
         lang = L["lang"]; U = SVC_UI[lang]; h = H[lang]; v = V3[lang]; a = A[lang]

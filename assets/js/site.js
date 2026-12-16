@@ -54,7 +54,7 @@
       var x1 = x * cy + z * sy, z1 = -x * sy + z * cy;
       var y1 = y * cx - z1 * sx, z2 = y * sx + z1 * cx;
       var d = 3.4 + z2, f = (small ? 1.25 : 0.9) * W / d;
-      var ox = W * (small ? 0.5 : 0.52), oy = H * (small ? 0.26 : 0.31);
+      var ox = W * (small ? 0.5 : 0.52), oy = H * (small ? 0.24 : 0.25);
       return [ox + x1 * f, oy + y1 * f, d];
     }
     function mix(a, b, k) { return Math.round(a + (b - a) * k); }
@@ -136,6 +136,35 @@
     var go = function () { setTimeout(function () { idle(boot, { timeout: 2500 }); }, 900); };
     document.readyState === 'complete' ? go() : window.addEventListener('load', go);
     window.__routeNode = function (i) { activeNode = i; if (booted && !running) frame(0); };
+  }
+
+  // ---------- hero nodes: the five practices light up in turn, two rounds then rest ----------
+  if (window.__routeNode && !reduce) {
+    var ni = 0, nt = 0;
+    var ntick = setInterval(function () { ni = (ni + 1) % 5; if (ni === 0) nt++; window.__routeNode(ni); if (nt >= 2 && ni === 0) clearInterval(ntick); }, 2600);
+  }
+
+  // ---------- contact topic preset from 'free first call' links ----------
+  document.querySelectorAll('[data-topic]').forEach(function (a) {
+    a.addEventListener('click', function () {
+      var sel = document.getElementById('f-topic'); if (sel) sel.selectedIndex = +a.getAttribute('data-topic') || 0;
+    });
+  });
+
+  // ---------- mobile action bar: appears after the hero ----------
+  var bar = document.querySelector('.actionbar'), heroEl = document.querySelector('.hero');
+  if (bar && heroEl && 'IntersectionObserver' in window) {
+    new IntersectionObserver(function (es) { bar.classList.toggle('on', !es[0].isIntersecting); }, { threshold: 0.15 }).observe(heroEl);
+  }
+
+  // ---------- mobile: the quote tool opens on demand to keep the page short ----------
+  var tsec = document.querySelector('[data-collapse]');
+  if (tsec && window.matchMedia('(max-width: 640px)').matches && location.hash.indexOf('quote') < 0 && location.hash.indexOf('confronto') < 0) {
+    tsec.classList.add('collapsed');
+    var ob = document.createElement('button'); ob.type = 'button'; ob.className = 'btn tool-open'; ob.textContent = tsec.getAttribute('data-collapse');
+    ob.setAttribute('aria-expanded', 'false');
+    ob.addEventListener('click', function () { tsec.classList.remove('collapsed'); ob.setAttribute('aria-expanded', 'true'); });
+    tsec.querySelector('.sec-head').appendChild(ob);
   }
 
   // ---------- live word: the five practices, two rounds then rest ----------
