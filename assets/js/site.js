@@ -1,4 +1,4 @@
-// Shaya-Tech 2.0 — dependency-free behaviour: header, menu, hero sheet, sample tabs, quote tool, inquiry form.
+// Shaya-Tech 3.0 — dependency-free behaviour: header, menu, practice router, AI estimate, sample tabs, quote tool, inquiry form.
 (function () {
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -23,6 +23,60 @@
   var sheet = document.querySelector('[data-sheet]');
   if (sheet) {
     setTimeout(function () { sheet.classList.add('go'); }, reduce ? 0 : 300);
+  }
+
+
+  // practice router (hero): WAI-ARIA tabs + highlighted node on the route
+  document.querySelectorAll('[data-router]').forEach(function (root) {
+    var tabs = Array.prototype.slice.call(root.querySelectorAll('[role=tab]'));
+    var nodes = root.querySelectorAll('.nd');
+    function pick(tab, focus) {
+      tabs.forEach(function (t) {
+        var on = t === tab;
+        t.setAttribute('aria-selected', on ? 'true' : 'false');
+        t.tabIndex = on ? 0 : -1;
+        document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
+      });
+      nodes.forEach(function (n) { n.classList.toggle('on', n.getAttribute('data-n') === tab.getAttribute('data-node')); });
+      if (focus) tab.focus();
+    }
+    tabs.forEach(function (t, i) {
+      t.addEventListener('click', function () { pick(t, false); });
+      t.addEventListener('keydown', function (e) {
+        var n = null;
+        if (e.key === 'ArrowRight') n = tabs[(i + 1) % tabs.length];
+        else if (e.key === 'ArrowLeft') n = tabs[(i - 1 + tabs.length) % tabs.length];
+        else if (e.key === 'Home') n = tabs[0];
+        else if (e.key === 'End') n = tabs[tabs.length - 1];
+        if (n) { e.preventDefault(); pick(n, true); }
+      });
+    });
+    nodes.forEach(function (n) {
+      n.style.cursor = 'pointer';
+      n.addEventListener('click', function () { pick(tabs[+n.getAttribute('data-n')], false); });
+    });
+    pick(tabs[0], false);
+  });
+
+  // AI time-saving estimate (local only, indicative)
+  var calc = document.querySelector('[data-calc]');
+  if (calc) {
+    var cl = document.documentElement.lang === 'en' ? 'en-GB' : 'it-IT';
+    var eur = new Intl.NumberFormat(cl, { style: 'currency', currency: 'EUR', maximumFractionDigits: 0, useGrouping: 'always' });
+    var n0 = new Intl.NumberFormat(cl, { maximumFractionDigits: 0, useGrouping: 'always' });
+    var n1 = new Intl.NumberFormat(cl, { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+    var inp = {}; calc.querySelectorAll('[data-i]').forEach(function (el) { inp[el.getAttribute('data-i')] = el; });
+    var out = function (k) { return calc.querySelector('[data-o="' + k + '"]'); };
+    var res = function (k) { return calc.querySelector('[data-r="' + k + '"]'); };
+    var upd = function () {
+      var h = +inp.h.value, p = +inp.p.value, sh = +inp.s.value / 100, r = +inp.r.value;
+      out('h').textContent = h; out('p').textContent = p; out('s').textContent = Math.round(sh * 100) + '%'; out('r').textContent = r;
+      var hours = h * p * sh * 46;
+      res('hours').textContent = n0.format(hours);
+      res('value').textContent = eur.format(hours * r);
+      res('weeks').textContent = n1.format(hours / 40);
+    };
+    calc.addEventListener('input', upd); upd();
   }
 
   // sample tabs (WAI-ARIA tabs, URL hash reflects the open tab)

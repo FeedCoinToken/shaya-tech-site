@@ -4,7 +4,7 @@
 Edit CONFIG and the content dicts below, then run:  python3 _tools/build.py
 Pages are written next to this file (GitHub Pages serves the repo root).
 """
-import html, json, os, sys
+import sys, html, json, os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from services_content import SERVICES, SVC_UI
 
@@ -999,4 +999,7 @@ def build():
     print("built", len(urls), "pages")
 
 if __name__ == "__main__":
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import v3
+    v3.apply(globals())
     build()
