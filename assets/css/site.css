@@ -189,3 +189,7 @@ form.inquiry{background:#fff;border:1px solid var(--rule);border-radius:10px;pad
 /* service detail links (SEO pages) */
 .pkg h3 a{display:block;padding:3px 0;color:inherit;text-decoration-thickness:1px;text-underline-offset:3px}
 article.post ul li a{display:inline-block;padding:3px 0}
+.table-wrap{overflow-x:auto;margin:0 0 24px;-webkit-overflow-scrolling:touch}
+table.example{border-collapse:collapse;width:100%;min-width:640px;font-size:.92rem}
+table.example th,table.example td{border:1px solid #d9e0dc;padding:8px 10px;text-align:left;vertical-align:top}
+table.example th{background:#eef2f0;font-weight:600}
