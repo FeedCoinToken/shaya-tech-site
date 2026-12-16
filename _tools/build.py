@@ -440,7 +440,7 @@ H = {
     "home_desc": "Ricerca e valutazione di fornitori industriali, revisione di documentazione tecnica e sviluppo commerciale B2B in Italia, in Europa e all'estero. Ingegnere meccanico con 8 anni in controllo qualità e produzione.",
     "h1": "Fornitori industriali scelti con il metodo del controllo qualità.",
     "lede": "Shaya-Tech trova, confronta e verifica fornitori e partner per imprese manifatturiere, in Italia, in Europa e sui mercati esteri. Lavoro su disegni, certificati e offerte reali e consegno documenti che l'ufficio acquisti può usare subito.",
-    "cta2": "Guarda un esempio di report",
+    "cta2": "Esempi di consegna",
     "proof": ["Ingegnere meccanico", "8 anni tra qualità, ispezione e produzione", "Italiano, inglese, persiano"],
     "sheet": {"doc": "Valutazione fornitori", "rev": "Revisione", "rev_v": "B", "scope": "Pezzo", "scope_v": "Flangia S355, lotto 500",
               "cols": ["Fornitore", "Disegno rev. C", "Materiale", "Cert. 3.1", "Rapporto dim.", "Eccezioni"],
