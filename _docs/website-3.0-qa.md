@@ -26,3 +26,10 @@ Branch `redesign/website-3.0` (from `redesign/website-2.0`). `main` and the publ
 - Type: Bricolage Grotesque (display, 500) + Figtree; two font files (98 KB). DESIGN-3.0.md documents the system (Awesome DESIGN.md format; Taste Skill layout and type rules applied).
 - Tests: 27 pages axe 0 violations; 78 internal links 0 broken; no page overflow at 1440/834/390; Lighthouse mobile home IT 98/100/100/100, EN 95/100/100/100, service pages 99/100/100/100; CLS 0; hero 59–60 fps desktop/mobile; live word causes no layout shift.
 - Before/after full-page comparisons produced (desktop and mobile).
+
+## Final pre-approval round (16 Dec 2026, 21:30) — Shaya 21:08
+- Headline/lede per Shaya; engineering background as trust line; no signature/approval/guarantee wording (grep checked IT/EN home).
+- Conversion: "Come iniziare" (free call → form with topic preset, buy a service → prices, partnership → mailto); hero primary CTA = free first call; mobile action bar (services, prices, contact) after the hero.
+- Mobile: home 24,230 → 17,083 px at 390 wide (−30%): repeated practice art, map, long descriptions and timeline details hidden on phones; quote tool opens on demand.
+- Founder photo: rendered only when assets/img/founder.jpg exists; nothing visible until then.
+- Tests: axe 0 on 27 pages, 0 broken links, no overflow at 1440/834/390, Lighthouse mobile home IT 97/100/100/100, EN 98/100/100/100, CLS 0.
