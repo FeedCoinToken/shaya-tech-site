@@ -30,7 +30,7 @@ CONFIG = {
     "cf_analytics_token": "366bf67247f04cb5ac6368e2b049fa11",
     # Google Search Console HTML-tag verification code. Empty = no tag.
     "gsc_verification": "",
-    "updated": "2026-12-14",
+    "updated": "2026-12-16",
     "year": "2026",
 }
 E = html.escape
@@ -49,7 +49,7 @@ IT = {
     "home_title": "Shaya-Tech | Consulenza tecnica e digitale per le imprese",
     "home_desc": "Consulenza tecnica e digitale, sviluppo commerciale B2B e supporto allo sviluppo internazionale per piccole e medie imprese.",
     "h1": "Consulenza tecnica e digitale per imprese che vogliono crescere.",
-    "lede": "Shaya-Tech aiuta le aziende a chiarire di cosa hanno bisogno, a scegliere soluzioni tecnologiche adatte e a trovare nuove opportunità commerciali, in Italia e all'estero. Un solo referente, dal primo confronto all'avvio del lavoro.",
+    "lede": "Shaya-Tech aiuta le aziende a chiarire di cosa hanno bisogno, a scegliere soluzioni tecnologiche adatte, a trovare e confrontare fornitori e a cercare nuove opportunità commerciali, in Italia e all'estero. Un solo referente, dal primo confronto all'avvio del lavoro.",
     "cta2": "Come lavoro",
     "schem": {"you": "La tua azienda", "you_s": "esigenza o obiettivo", "me_s": "analisi e coordinamento",
               "a": "Soluzione tecnica", "b": "Professionista partner", "c": "Nuovo cliente o mercato",
@@ -94,7 +94,8 @@ IT = {
             "Aziende che cercano nuovi clienti, fornitori o partner, anche all'estero",
             "Aziende estere interessate a fornitori o partner italiani"],
     "about_h": "Chi è Shaya-Tech",
-    "about": ["Shaya-Tech è l'attività professionale di Shaya Ahmadi, consulente in servizi tecnici e digitali con partita IVA in Italia.",
+    "about": ["Shaya-Tech è l'attività professionale di Shaya Ahmadi, consulente in servizi tecnici e digitali con partita IVA in Italia. L'attività è stata avviata di recente.",
+              "Sono ingegnere meccanico e ho lavorato 8 anni nell'industria manifatturiera: controllo qualità e ispezione, progettazione meccanica e, per tre anni, responsabile di produzione. È l'esperienza che porto nella ricerca e nel confronto dei fornitori.",
               "Lavoro come consulente indipendente. Non rappresento un unico fornitore: per ogni progetto cerco la soluzione o il partner più adatto, e il mio ruolo è indicato chiaramente."],
     "about_link": "Profilo LinkedIn",
     "ins_h": "Insights", "ins_lede": "Note pratiche su tecnologia, digitale e sviluppo commerciale per le imprese.", "ins_all": "Tutti gli articoli",
@@ -127,7 +128,7 @@ EN = {
     "home_title": "Shaya-Tech | Technical and digital consulting for businesses",
     "home_desc": "Technical and digital consulting, B2B business development and international business support for small and mid-sized companies.",
     "h1": "Technical and digital consulting for companies that want to grow.",
-    "lede": "Shaya-Tech helps companies clarify what they need, choose suitable technology and find new business opportunities, in Italy and abroad. One point of contact from the first conversation to the start of work.",
+    "lede": "Shaya-Tech helps companies clarify what they need, choose suitable technology, find and compare suppliers, and look for new business opportunities, in Italy and abroad. One point of contact from the first conversation to the start of work.",
     "cta2": "How I work",
     "schem": {"you": "Your company", "you_s": "need or goal", "me_s": "analysis and coordination",
               "a": "Technical solution", "b": "Partner professional", "c": "New customer or market",
@@ -172,7 +173,8 @@ EN = {
             "Companies looking for new customers, suppliers or partners, including abroad",
             "Foreign companies interested in Italian suppliers or partners"],
     "about_h": "About Shaya-Tech",
-    "about": ["Shaya-Tech is the professional practice of Shaya Ahmadi, a consultant in technical and digital services registered for VAT in Italy.",
+    "about": ["Shaya-Tech is the professional practice of Shaya Ahmadi, a consultant in technical and digital services registered for VAT in Italy. The practice was set up recently.",
+              "I am a mechanical engineer with 8 years in manufacturing: quality control and inspection, mechanical design and, for three years, production management. That is the experience I bring to finding and comparing suppliers.",
               "I work as an independent consultant. I don't represent a single supplier: for each project I look for the most suitable solution or partner, and my role is clearly stated."],
     "about_link": "LinkedIn profile",
     "ins_h": "Insights", "ins_lede": "Practical notes on technology, digital and business development for companies.", "ins_all": "All articles",
@@ -200,6 +202,64 @@ EN = {
 ANCHORS = {"it": {"svc": "servizi", "proc": "metodo", "con": "contatti"}, "en": {"svc": "services", "proc": "process", "con": "contact"}}
 
 POSTS = [
+    {
+        "it": {"slug": "valutare-fornitore-industriale-rfq", "date": "2026-12-16", "date_h": "16 dicembre 2026",
+               "title": "Come valutare un fornitore industriale e confrontare le offerte tecniche",
+               "seo_title": "Valutare un fornitore industriale e confrontare le offerte",
+               "desc": "Una richiesta d'offerta tecnica chiara, cinque controlli sul fornitore e una griglia di confronto: come scegliere un fornitore di componenti prima del primo ordine.",
+               "body": """
+<p>Trovare un fornitore di componenti o lavorazioni in Italia è relativamente facile. Capire quale offerta è davvero migliore è più difficile: prezzi diversi spesso nascondono tolleranze, materiali, controlli o tempi diversi. Questa nota raccoglie i passaggi che, nella pratica di produzione e controllo qualità, evitano la maggior parte delle sorprese.</p>
+<h2>1. Una richiesta d'offerta che tutti leggono allo stesso modo</h2>
+<p>Prima di cercare fornitori, prepara una richiesta d'offerta (RFQ) completa. Deve contenere:</p>
+<ul>
+<li>disegno con revisione, tolleranze e quote critiche indicate chiaramente;</li>
+<li>materiale e norma di riferimento (per esempio EN 10025, EN 573), trattamenti termici e superficiali;</li>
+<li>quantità per lotto, quantità annua stimata e frequenza degli ordini;</li>
+<li>documenti richiesti alla consegna: certificato materiale 3.1 secondo EN 10204, rapporto dimensionale, eventuale primo campione;</li>
+<li>imballo, resa (Incoterms) e data entro cui serve il primo lotto.</li>
+</ul>
+<p>Se un'informazione non è ancora decisa, scrivilo. Un fornitore serio preferisce una domanda aperta a un'ipotesi sbagliata.</p>
+<h2>2. Cinque controlli sul fornitore</h2>
+<p><strong>Processo e macchine.</strong> Il fornitore fa internamente la lavorazione principale o la affida a terzi? Chiedilo esplicitamente: cambia tempi, costi e responsabilità.</p>
+<p><strong>Controllo qualità.</strong> Quali strumenti di misura usa, chi firma i rapporti, come gestisce una non conformità. Una certificazione ISO 9001 è utile, ma non sostituisce queste risposte.</p>
+<p><strong>Capacità.</strong> Il volume che chiedi è una parte ragionevole della sua produzione? Un fornitore troppo piccolo o troppo grande rispetto all'ordine è un rischio per i tempi.</p>
+<p><strong>Dati aziendali.</strong> Verifica ragione sociale, sede e attività su fonti pubbliche, per esempio la visura camerale. Bastano pochi minuti.</p>
+<p><strong>Comunicazione.</strong> Tempi e qualità delle risposte durante l'offerta sono un buon indicatore di come andrà la fornitura.</p>
+<h2>3. Una griglia di confronto, non solo il prezzo</h2>
+<p>Metti le offerte in una tabella con le stesse righe per tutti: prezzo unitario per lotto, costo di attrezzature o programmazione, tempi del primo lotto e dei successivi, materiale e trattamenti offerti, documenti inclusi, resa e pagamento, eccezioni rispetto al disegno. Le eccezioni sono spesso la riga più importante.</p>
+<h2>4. Prima dell'ordine di serie</h2>
+<p>Per un componente nuovo conviene un primo lotto o un campione misurato rispetto alle quote critiche. Concorda prima i criteri di accettazione: chi misura, con quali strumenti, cosa succede se un pezzo è fuori tolleranza.</p>
+<p>La ricerca e il confronto dei fornitori sono uno dei servizi che Shaya-Tech svolge direttamente: <a href="/servizi/ricerca-fornitori.html">ricerca fornitori</a>, oppure <a href="/#contatti">descrivi la tua esigenza</a>.</p>
+"""},
+        "en": {"slug": "evaluate-industrial-supplier-rfq", "date": "2026-12-16", "date_h": "16 December 2026",
+               "title": "How to evaluate an industrial supplier and compare technical quotes",
+               "seo_title": "Evaluate an industrial supplier and compare quotes",
+               "desc": "A clear technical RFQ, five checks on the supplier and a comparison grid: how to choose a parts supplier in Italy before the first order.",
+               "body": """
+<p>Finding a supplier for parts or machining in Italy is relatively easy. Knowing which quote is actually better is harder: different prices often hide different tolerances, materials, inspection or lead times. This note collects the steps that, in production and quality-control practice, prevent most surprises.</p>
+<h2>1. An RFQ everyone reads the same way</h2>
+<p>Before looking for suppliers, prepare a complete request for quotation (RFQ). It should include:</p>
+<ul>
+<li>a drawing with its revision, tolerances and critical dimensions clearly marked;</li>
+<li>material and reference standard (for example EN 10025, EN 573), heat and surface treatments;</li>
+<li>batch quantity, estimated annual volume and order frequency;</li>
+<li>documents required on delivery: EN 10204 3.1 material certificate, dimensional report, first article if needed;</li>
+<li>packaging, delivery terms (Incoterms) and the date you need the first batch.</li>
+</ul>
+<p>If something is not decided yet, say so. A serious supplier prefers an open question to a wrong assumption.</p>
+<h2>2. Five checks on the supplier</h2>
+<p><strong>Process and machines.</strong> Does the supplier do the main operation in-house or subcontract it? Ask explicitly: it changes lead time, cost and responsibility.</p>
+<p><strong>Quality control.</strong> Which measuring equipment they use, who signs the reports, how they handle a non-conformity. ISO 9001 helps, but does not replace these answers.</p>
+<p><strong>Capacity.</strong> Is your volume a reasonable share of their output? A supplier much too small or too large for the order is a delivery risk.</p>
+<p><strong>Company data.</strong> Check the legal name, address and activity on public sources, such as the Italian business register. It takes a few minutes.</p>
+<p><strong>Communication.</strong> How quickly and clearly they answer during the quote is a good indicator of how supply will go.</p>
+<h2>3. A comparison grid, not just price</h2>
+<p>Put the quotes in a table with the same rows for everyone: unit price per batch, tooling or programming cost, lead time for the first and later batches, material and treatments offered, documents included, delivery and payment terms, exceptions to the drawing. Exceptions are often the most important row.</p>
+<h2>4. Before series orders</h2>
+<p>For a new part, a first batch or sample measured against the critical dimensions is worth it. Agree acceptance criteria first: who measures, with which equipment, and what happens if a part is out of tolerance.</p>
+<p>Finding and comparing suppliers is one of the services Shaya-Tech delivers directly: <a href="/en/services/supplier-sourcing.html">supplier sourcing</a>, or <a href="/en/#contact">describe your need</a>.</p>
+"""},
+    },
     {
         "it": {"slug": "brief-sito-aziendale-preventivi", "date": "2026-12-12", "date_h": "12 dicembre 2026",
                "title": "Come scrivere un brief per il sito aziendale e confrontare i preventivi",
