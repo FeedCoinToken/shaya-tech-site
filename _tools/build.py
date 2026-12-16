@@ -23,7 +23,7 @@ CONFIG = {
     "vat_eu": "IT03323170609",
     # Contact form relay: Formspree form id (the part after formspree.io/f/). Empty = the form
     # opens the visitor's mail app instead. Activate only with Shaya's approval.
-    "formspree_id": "",  # Formspree form xgayajak exists but is disabled until its DPA is resolved
+    "formspree_id": "xgayajak",  # free plan; archive off; Formshield on. Activated only after Shaya decides the DPA point
     # Public phone number on the site: pending Shaya's final confirmation.
     "show_phone": True,
     # Cookieless statistics (Cloudflare Web Analytics token). Empty = no analytics script.
@@ -411,12 +411,12 @@ PRIVACY = {
 """,
 }
 PRIV_EXTRA = {
-    "it": {"form": "<li>Formspree, Inc. (Stati Uniti), che riceve i messaggi del modulo di contatto e li inoltra all'email di Shaya-Tech. L'archivio dei messaggi presso Formspree è disattivato; il servizio può conservare registri tecnici (per esempio l'indirizzo IP) per sicurezza e prevenzione dello spam;</li>",
+    "it": {"form": "<li>Formspree, Inc. (Stati Uniti), che riceve i messaggi del modulo di contatto e li inoltra all'email di Shaya-Tech. L'archivio dei messaggi presso Formspree è disattivato; il servizio può conservare registri tecnici (per esempio l'indirizzo IP) per sicurezza e prevenzione dello spam. Per il trasferimento dei dati verso gli Stati Uniti Formspree dichiara di applicare le clausole contrattuali standard della Commissione europea; non inserire nel modulo documenti d'identità o dati sensibili;</li>",
            "form_off": "<li>il tuo fornitore di posta elettronica, perché il modulo prepara un messaggio che invii dal tuo programma di posta;</li>",
            "an_proc": "<li>Cloudflare, Inc. (Stati Uniti), per le statistiche di visita aggregate, senza cookie;</li>",
            "an_on": "Le statistiche di visita sono raccolte con Cloudflare Web Analytics, che non usa cookie e non identifica i singoli visitatori.",
            "an_off": "Il sito non usa strumenti di statistica.", "upd": "12 dicembre 2026"},
-    "en": {"form": "<li>Formspree, Inc. (United States), which receives contact form messages and forwards them to Shaya-Tech's email. Message archiving at Formspree is switched off; the service may keep technical logs (for example the IP address) for security and spam prevention;</li>",
+    "en": {"form": "<li>Formspree, Inc. (United States), which receives contact form messages and forwards them to Shaya-Tech's email. Message archiving at Formspree is switched off; the service may keep technical logs (for example the IP address) for security and spam prevention. For the transfer of data to the United States, Formspree states that it relies on the European Commission's Standard Contractual Clauses; please do not include identity documents or sensitive data in the form;</li>",
            "form_off": "<li>your own email provider, because the form prepares a message that you send from your email app;</li>",
            "an_proc": "<li>Cloudflare, Inc. (United States), for aggregate visit statistics, without cookies;</li>",
            "an_on": "Visit statistics are collected with Cloudflare Web Analytics, which uses no cookies and does not identify individual visitors.",
