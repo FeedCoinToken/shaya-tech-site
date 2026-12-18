@@ -10,8 +10,8 @@ E = html.escape
 # To add a future service: add it to services_content.SERVICES, then list its index here.
 PRACTICES = [
     {"id": "ai", "svc": [4, 0], "art": "ai",
-     "it": ("Tecnologia e intelligenza artificiale", "IA", "Automazioni e assistenti con l'intelligenza artificiale che tolgono ore di lavoro ripetitivo ogni settimana, installati sugli strumenti che usate già e documentati."),
-     "en": ("Technology & artificial intelligence", "AI", "AI automations and assistants that remove hours of repetitive work every week, set up on the tools you already use and fully documented.")},
+     "it": ("Tecnologia e intelligenza artificiale", "IA", "Automazioni e assistenti con l'intelligenza artificiale pensati per ridurre il lavoro ripetitivo, installati sugli strumenti che usate già e documentati."),
+     "en": ("Technology & artificial intelligence", "AI", "AI automations and assistants designed to reduce repetitive work, set up on the tools you already use and fully documented.")},
     {"id": "dig", "svc": [0, 5], "art": "dig",
      "it": ("Soluzioni digitali e automazione", "Digitale", "Siti che generano richieste qualificate, contenuti per buyer B2B e flussi digitali che collegano sito, email e ufficio."),
      "en": ("Digital solutions & automation", "Digital", "Websites that generate qualified enquiries, content for B2B buyers and digital flows that connect website, email and office.")},
@@ -83,7 +83,7 @@ V3 = {
     "eval_tab": "Valutazione fornitori",
     "go_h": "Come iniziare.",
     "go": [("Primo confronto gratuito", "20 minuti in call o via email, senza impegno. Ci dite cosa vi serve, vi diciamo se e come possiamo aiutarvi.", "Prenota il confronto", "free"),
-           ("Acquista un servizio", "Scegliete tra S1 e S7 con prezzo di partenza chiaro. Ricevete una proposta scritta prima di iniziare.", "Vedi servizi e prezzi", "buy"),
+           ("Acquista un servizio", "Scegliete un servizio con prezzo di partenza chiaro. Ricevete una proposta scritta prima di iniziare.", "Vedi servizi e prezzi", "buy"),
            ("Proponi una partnership", "Per aziende tecnologiche, produttori e partner internazionali: provvigione solo sull'incassato, accordo scritto prima.", "Scrivi una proposta", "partner")],
     "bar": ["Servizi", "Prezzi", "Contatto"],
     "tool_open": "Apri lo strumento",
@@ -145,7 +145,7 @@ V3 = {
     "eval_tab": "Supplier evaluation",
     "go_h": "How to start.",
     "go": [("Free first call", "20 minutes by call or email, no obligation. Tell us what you need; we tell you whether and how we can help.", "Book the call", "free"),
-           ("Buy a service", "Choose from S1 to S7 with a clear starting price. You get a written proposal before work starts.", "See services and prices", "buy"),
+           ("Buy a service", "Choose a service with a clear starting price. You get a written proposal before work starts.", "See services and prices", "buy"),
            ("Propose a partnership", "For technology companies, manufacturers and international partners: commission on collected revenue only, written agreement first.", "Send a proposal", "partner")],
     "bar": ["Services", "Prices", "Contact"],
     "tool_open": "Open the tool",
@@ -157,7 +157,7 @@ V3 = {
 # ---------------------------------------------------------------- home v4 (conversion structure, Shaya 18 Dec 08:27)
 V4 = {
 "it": {
-    "lede": "Automatizziamo il lavoro ripetitivo con l'intelligenza artificiale, rendiamo più efficaci gli strumenti digitali e vi aiutiamo a crescere su nuovi mercati.",
+    "lede": "Aiutiamo le imprese ad automatizzare i processi, sfruttare l'intelligenza artificiale e sviluppare nuove opportunità commerciali in Italia e all'estero.",
     "trust": "Proposta scritta a prezzo fisso prima di iniziare. Primo confronto gratuito e senza impegno.",
     "cta2": "Quali problemi risolviamo",
     "prob_k": "Problemi che risolviamo",
@@ -187,7 +187,7 @@ V4 = {
     "bar": ["Problemi", "Servizi", "Contatto"],
 },
 "en": {
-    "lede": "We automate repetitive work with artificial intelligence, make your digital tools work harder and help you grow in new markets.",
+    "lede": "We help companies automate their processes, put artificial intelligence to work and develop new business opportunities in Italy and abroad.",
     "trust": "A written fixed-price proposal before any work starts. The first call is free, with no obligation.",
     "cta2": "Problems we solve",
     "prob_k": "Business problems we solve",
@@ -349,7 +349,7 @@ def apply(g):
 <p class="wordmark" aria-hidden="true" translate="no">Shaya-Tech</p>
 <div class="legal"><p>{E(legal)}</p><p>© {c["year"]} Shaya-Tech</p></div>
 </div></footer>
-<script src="/assets/js/site.js?v=31" defer></script>
+<script src="/assets/js/site.js?v=32" defer></script>
 {g["cf_beacon"]()}'''
 
     def poster():
@@ -384,12 +384,12 @@ def apply(g):
         pa = "problemi" if lang == "it" else "problems"; ta = "strumenti" if lang == "it" else "tools"
         stations = "".join(f'<li><a href="#{a["pr"]}-{p["id"]}"><span class="sd" aria-hidden="true"></span>{E(p[lang][1])}</a></li>' for p in PRACTICES)
         facts = "".join(f'<div><dt>{E(k)}</dt><dd>{E(x)}</dd></div>' for k, x in v["facts"])
-        probs = "".join(f'<li><h3>{E(t)}</h3><p>{E(d)}</p><a class="link" href="{svc_url(L, SERVICES[i])}">S{i + 1} · {E(SERVICES[i][lang]["title"])} · {E(SERVICES[i][lang]["price"])}</a></li>' for t, d, i in w["probs"])
+        probs = "".join(f'<li><h3>{E(t)}</h3><p>{E(d)}</p><a class="link" href="{svc_url(L, SERVICES[i])}">{E(SERVICES[i][lang]["title"])} · {E(SERVICES[i][lang]["price"])}</a></li>' for t, d, i in w["probs"])
         stage = "".join(f'<div class="stage-art" data-art="{k}"{"" if k == 0 else " hidden"}>{art(p["art"])}</div>' for k, p in enumerate(PRACTICES))
         chapters = ""
         for k, p in enumerate(PRACTICES):
             name, short, blurb = p[lang]
-            links = "".join(f'<li><a href="{svc_url(L, SERVICES[i])}"><span><b>S{i + 1}</b>{E(SERVICES[i][lang]["title"])}</span><strong class="num">{E(SERVICES[i][lang]["price"])}</strong></a></li>' for i in p["svc"])
+            links = "".join(f'<li><a href="{svc_url(L, SERVICES[i])}"><span>{E(SERVICES[i][lang]["title"])}</span><strong class="num">{E(SERVICES[i][lang]["price"])}</strong></a></li>' for i in p["svc"])
             chapters += (f'<article class="chapter" id="{a["pr"]}-{p["id"]}" data-ch="{k}">\n<div class="ch-art">{art(p["art"])}</div>\n'
                          f'<p class="ch-k"><span class="sd" aria-hidden="true"></span>{E(short)}</p>\n<h3>{E(name)}</h3><p class="ch-p">{E(blurb)}</p>\n'
                          f'<p class="ch-av">{E(v["pr_avail"])}</p><ul class="ch-svc">{links}</ul></article>')
@@ -503,7 +503,7 @@ def apply(g):
         lang = L["lang"]; U = SVC_UI[lang]; h = H[lang]; v = V3[lang]; a = A[lang]
         blocks = ""
         for p in PRACTICES:
-            items = "".join(f'<li><a href="{svc_url(L, SERVICES[i])}"><span class="code">S{i + 1}</span><span class="nm">{E(SERVICES[i][lang]["title"])}</span><span class="ds">{E(SERVICES[i][lang]["desc"])}</span><span class="mt"><span>{E(SERVICES[i][lang]["time"])}</span><strong class="num">{E(SERVICES[i][lang]["price"])}</strong></span></a></li>'
+            items = "".join(f'<li><a href="{svc_url(L, SERVICES[i])}"><span class="nm">{E(SERVICES[i][lang]["title"])}</span><span class="ds">{E(SERVICES[i][lang]["desc"])}</span><span class="mt"><span>{E(SERVICES[i][lang]["time"])}</span><strong class="num">{E(SERVICES[i][lang]["price"])}</strong></span></a></li>'
                             for i in p["svc"] if practice_of(i) is p)
             if items:
                 blocks += f'<div class="idx-block"><div class="idx-head"><div class="idx-art">{art(p["art"])}</div><div><h2>{E(p[lang][0])}</h2><p>{E(p[lang][2])}</p></div></div><ul class="svc-cards">{items}</ul></div>'
@@ -516,7 +516,7 @@ def apply(g):
     def svc_page(L, S):
         body, ld = orig_svc_page(L, S)
         i = SERVICES.index(S); p = practice_of(i); lang = L["lang"]
-        tag = f'<p class="svc-tag"><span class="code">S{i + 1}</span><a href="{L["prefix"]}/#{A[lang]["pr"]}-{p["id"]}">{E(p[lang][0])}</a></p>'
+        tag = f'<p class="svc-tag"><a href="{L["prefix"]}/#{A[lang]["pr"]}-{p["id"]}">{E(p[lang][0])}</a></p>'
         body = body.replace('<h1>', tag + '<h1>', 1)
         return body, ld
 

@@ -276,16 +276,16 @@
     var n0 = new Intl.NumberFormat(cl, { maximumFractionDigits: 0, useGrouping: 'always' });
     var n1 = new Intl.NumberFormat(cl, { minimumFractionDigits: 1, maximumFractionDigits: 1 });
     var inp = {}; calc.querySelectorAll('[data-i]').forEach(function (el) { inp[el.getAttribute('data-i')] = el; });
-    var out = function (k) { return calc.querySelector('[data-o="' + k + '"]'); };
-    var res = function (k) { return calc.querySelector('[data-r="' + k + '"]'); };
+    var calcOut = function (k) { return calc.querySelector('[data-o="' + k + '"]'); };
+    var calcRes = function (k) { return calc.querySelector('[data-r="' + k + '"]'); };
     var upd = function () {
       Object.keys(inp).forEach(function (k) { var el = inp[k]; el.style.setProperty('--p', ((el.value - el.min) / (el.max - el.min) * 100) + '%'); });
       var h = +inp.h.value, p = +inp.p.value, sh = +inp.s.value / 100, r = +inp.r.value;
-      out('h').textContent = h; out('p').textContent = p; out('s').textContent = Math.round(sh * 100) + '%'; out('r').textContent = r;
+      calcOut('h').textContent = h; calcOut('p').textContent = p; calcOut('s').textContent = Math.round(sh * 100) + '%'; calcOut('r').textContent = r;
       var hours = h * p * sh * 46;
-      res('hours').textContent = n0.format(hours);
-      res('value').textContent = eur.format(hours * r);
-      res('weeks').textContent = n1.format(hours / 40);
+      calcRes('hours').textContent = n0.format(hours);
+      calcRes('value').textContent = eur.format(hours * r);
+      calcRes('weeks').textContent = n1.format(hours / 40);
     };
     calc.addEventListener('input', upd); upd();
   }
