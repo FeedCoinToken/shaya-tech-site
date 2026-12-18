@@ -716,6 +716,8 @@ def jsonld(L):
          "description": H[L["lang"]]["home_desc"], "areaServed": ["IT", "EU", "AE", "SA", "TR"],
          "address": {"@type": "PostalAddress", "addressLocality": "Cassino", "addressCountry": "IT"},
          "knowsLanguage": ["it", "en"],
+         "slogan": "Tecnologia, automazione e crescita internazionale",
+         "knowsAbout": ["Artificial intelligence", "Business process automation", "Technology and digital consulting", "Business development", "International trade and market research", "E-commerce solutions", "Strategic sourcing and technical consulting"],
          "founder": {"@type": "Person", "name": c["owner"], "jobTitle": "Mechanical engineer", "sameAs": [c["linkedin"]]},
          "sameAs": [c["linkedin_company"], c["youtube"], c["x"], c["tiktok"]]}
     return f'\n<script type="application/ld+json">{json.dumps(d, ensure_ascii=False)}</script>'
@@ -992,7 +994,7 @@ def build():
             urls.append(path)
     nf = f'<section class="page-head"><div class="wrap"><h1>{E(IT["nf_h"])}</h1><p>{E(IT["nf_p"])}</p><p><a class="btn" href="/">{E(IT["nf_home"])}</a></p><p lang="en"><a href="/en/">{E(EN["nf_home"])} (English)</a></p></div></section>'
     write("/404.html", page(IT, IT["nf_title"], IT["nf_p"], "/404.html", "/en/", nf).replace('<link rel="canonical"', '<meta name="robots" content="noindex">\n<link rel="canonical"'))
-    write("/portfolio.html", '<!doctype html><html lang="it"><head><meta charset="utf-8"><meta http-equiv="refresh" content="0; url=/"><link rel="canonical" href="https://shaya-tech.com/"><meta name="robots" content="noindex"><title>Shaya-Tech</title></head><body><a href="/">Shaya-Tech</a></body></html>\n')
+    write("/portfolio.html", '<!doctype html><html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Esempi di lavoro | Shaya-Tech</title><meta name="robots" content="noindex, follow"><meta http-equiv="refresh" content="0; url=https://shaya-tech.com/#esempi"><script>location.replace("/#esempi")</script></head><body><p>Questa pagina è stata spostata: <a href="/#esempi">esempi di lavoro di Shaya-Tech</a> · <a href="/en/#samples">work samples (EN)</a>.</p></body></html>\n')
     sm = "".join(f"<url><loc>{CONFIG['domain']}{u}</loc><lastmod>{CONFIG['updated']}</lastmod></url>" for u in urls)
     write("/sitemap.xml", f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{sm}</urlset>\n')
     write("/robots.txt", f"User-agent: *\nAllow: /\nSitemap: {CONFIG['domain']}/sitemap.xml\n")
