@@ -311,7 +311,7 @@ def apply(g):
             '<meta name="theme-color" content="#070D18">', '<meta name="color-scheme" content="dark light">',
             '<link rel="preload" href="/assets/fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>',
             '<link rel="preload" href="/assets/fonts/figtree.woff2" as="font" type="font/woff2" crossorigin>',
-            '<link rel="stylesheet" href="/assets/css/site.css?v=32">',
+            '<link rel="stylesheet" href="/assets/css/site.css?v=33">',
             '<script>document.documentElement.classList.add("js")</script>',
             f'<meta property="og:type" content="website"><meta property="og:site_name" content="Shaya-Tech"><meta property="og:locale" content="{L["locale"]}">',
             f'<meta property="og:title" content="{E(title)}"><meta property="og:description" content="{E(desc)}"><meta property="og:url" content="{url}">',
@@ -349,7 +349,7 @@ def apply(g):
 <p class="wordmark" aria-hidden="true" translate="no">Shaya-Tech</p>
 <div class="legal"><p>{E(legal)}</p><p>© {c["year"]} Shaya-Tech</p></div>
 </div></footer>
-<script src="/assets/js/site.js?v=32" defer></script>
+<script src="/assets/js/site.js?v=33" defer></script>
 {g["cf_beacon"]()}'''
 
     def poster():
