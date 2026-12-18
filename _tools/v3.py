@@ -10,8 +10,8 @@ E = html.escape
 # To add a future service: add it to services_content.SERVICES, then list its index here.
 PRACTICES = [
     {"id": "ai", "svc": [4, 0], "art": "ai",
-     "it": ("Tecnologia e intelligenza artificiale", "IA", "Automazioni e assistenti con l'intelligenza artificiale che tolgono ore di lavoro ripetitivo ogni settimana, installati sugli strumenti che usate già e documentati."),
-     "en": ("Technology & artificial intelligence", "AI", "AI automations and assistants that remove hours of repetitive work every week, set up on the tools you already use and fully documented.")},
+     "it": ("Tecnologia e intelligenza artificiale", "IA", "Automazioni e assistenti con l'intelligenza artificiale pensati per ridurre il lavoro ripetitivo, installati sugli strumenti che usate già e documentati."),
+     "en": ("Technology & artificial intelligence", "AI", "AI automations and assistants designed to reduce repetitive work, set up on the tools you already use and fully documented.")},
     {"id": "dig", "svc": [0, 5], "art": "dig",
      "it": ("Soluzioni digitali e automazione", "Digitale", "Siti che generano richieste qualificate, contenuti per buyer B2B e flussi digitali che collegano sito, email e ufficio."),
      "en": ("Digital solutions & automation", "Digital", "Websites that generate qualified enquiries, content for B2B buyers and digital flows that connect website, email and office.")},
@@ -83,7 +83,7 @@ V3 = {
     "eval_tab": "Valutazione fornitori",
     "go_h": "Come iniziare.",
     "go": [("Primo confronto gratuito", "20 minuti in call o via email, senza impegno. Ci dite cosa vi serve, vi diciamo se e come possiamo aiutarvi.", "Prenota il confronto", "free"),
-           ("Acquista un servizio", "Scegliete tra S1 e S7 con prezzo di partenza chiaro. Ricevete una proposta scritta prima di iniziare.", "Vedi servizi e prezzi", "buy"),
+           ("Acquista un servizio", "Scegliete un servizio con prezzo di partenza chiaro. Ricevete una proposta scritta prima di iniziare.", "Vedi servizi e prezzi", "buy"),
            ("Proponi una partnership", "Per aziende tecnologiche, produttori e partner internazionali: provvigione solo sull'incassato, accordo scritto prima.", "Scrivi una proposta", "partner")],
     "bar": ["Servizi", "Prezzi", "Contatto"],
     "tool_open": "Apri lo strumento",
@@ -145,11 +145,76 @@ V3 = {
     "eval_tab": "Supplier evaluation",
     "go_h": "How to start.",
     "go": [("Free first call", "20 minutes by call or email, no obligation. Tell us what you need; we tell you whether and how we can help.", "Book the call", "free"),
-           ("Buy a service", "Choose from S1 to S7 with a clear starting price. You get a written proposal before work starts.", "See services and prices", "buy"),
+           ("Buy a service", "Choose a service with a clear starting price. You get a written proposal before work starts.", "See services and prices", "buy"),
            ("Propose a partnership", "For technology companies, manufacturers and international partners: commission on collected revenue only, written agreement first.", "Send a proposal", "partner")],
     "bar": ["Services", "Prices", "Contact"],
     "tool_open": "Open the tool",
     "scroll": "Scroll",
+},
+}
+
+
+# ---------------------------------------------------------------- home v4 (conversion structure, Shaya 18 Dec 08:27)
+V4 = {
+"it": {
+    "lede": "Aiutiamo le imprese ad automatizzare i processi, sfruttare l'intelligenza artificiale e sviluppare nuove opportunità commerciali in Italia e all'estero.",
+    "trust": "Proposta scritta a prezzo fisso prima di iniziare. Primo confronto gratuito e senza impegno.",
+    "cta2": "Quali problemi risolviamo",
+    "prob_k": "Problemi che risolviamo",
+    "prob_h": "Riconoscete una di queste situazioni?",
+    "prob_lede": "Partiamo sempre da un problema concreto e misurabile, non dalla tecnologia.",
+    "probs": [
+        ("Ordini e dati copiati a mano", "Ordini da email, PDF o negozio online riportati a mano in Excel o nel gestionale, con errori e ore perse.", 4),
+        ("Clienti che aspettano una risposta", "Richieste e preventivi restano giorni nella casella e il cliente nel frattempo compra altrove.", 4),
+        ("Offerte impossibili da confrontare", "Tre fornitori, tre formati diversi: attrezzature, trasporto e termini di pagamento nascosti in righe diverse.", 1),
+        ("Un sito che non porta richieste", "Le visite ci sono, i contatti pochi: il percorso dal sito alla richiesta di preventivo si perde.", 0),
+        ("Nuovi mercati, ma con chi?", "Volete vendere all'estero ma non sapete quali distributori o partner contattare, né come valutarli.", 3),
+        ("Serve un fornitore affidabile", "Un componente o un prodotto da acquistare in Italia o in Europa, con offerte confrontabili e verificate.", 2),
+    ],
+    "svc_h": "Servizi a prezzo di partenza, in cinque aree.",
+    "svc_lede": "Ogni area elenca solo i servizi disponibili oggi. Prezzi «a partire da», IVA esclusa se dovuta, confermati in una proposta scritta.",
+    "tools_h": "Strumenti gratuiti per decidere meglio.",
+    "tools_lede": "Funzionano nel browser e non inviano dati. Due esempi pratici di come lavoriamo.",
+    "calc_h": "Quanto tempo potreste recuperare con l'automazione",
+    "demo_h": "Esempi di lavoro (DEMO).",
+    "demo_lede": "Formati reali di consegna con dati inventati. Non sono progetti di clienti: mostrano struttura, colonne e livello di dettaglio di ciò che ricevete.",
+    "demo_flag": "DEMO · dati inventati",
+    "about_k": "Chi siamo",
+    "about_h": "Shaya-Tech: tecnologia applicata con metodo.",
+    "about_p": "Shaya-Tech è l'attività professionale di Shaya Ahmadi, con sede in Italia e lavoro da remoto. Prima di occuparmi di intelligenza artificiale e digitale ho lavorato otto anni in controllo qualità, progettazione meccanica e direzione di produzione. Da lì viene il metodo: definire il requisito, verificare le prove, documentare la decisione.",
+    "con_extra": "Per proposte di partnership a provvigione scrivete a",
+    "nav": [("Problemi", "problemi"), ("Servizi", "servizi"), ("Strumenti", "strumenti"), ("Esempi", "esempi"), ("Chi siamo", "profilo")],
+    "bar": ["Problemi", "Servizi", "Contatto"],
+},
+"en": {
+    "lede": "We help companies automate their processes, put artificial intelligence to work and develop new business opportunities in Italy and abroad.",
+    "trust": "A written fixed-price proposal before any work starts. The first call is free, with no obligation.",
+    "cta2": "Problems we solve",
+    "prob_k": "Business problems we solve",
+    "prob_h": "Do you recognise one of these?",
+    "prob_lede": "We always start from a concrete, measurable problem, not from the technology.",
+    "probs": [
+        ("Orders and data typed in by hand", "Orders from email, PDFs or your web shop retyped into Excel or your ERP, with errors and lost hours.", 4),
+        ("Customers waiting for an answer", "Enquiries and quote requests sit in the inbox for days while the customer buys elsewhere.", 4),
+        ("Quotes you cannot compare", "Three suppliers, three formats: tooling, freight and payment terms hidden in different lines.", 1),
+        ("A website that brings no enquiries", "You get visits but few contacts: the path from website to quote request gets lost.", 0),
+        ("New markets, but with whom?", "You want to sell abroad but don't know which distributors or partners to approach, or how to judge them.", 3),
+        ("You need a reliable supplier", "A component or product to buy in Italy or Europe, with comparable, checked quotes.", 2),
+    ],
+    "svc_h": "Services with starting prices, in five practices.",
+    "svc_lede": "Each practice lists only the services available today. Starting prices, VAT excluded where applicable, confirmed in a written proposal.",
+    "tools_h": "Free tools for better decisions.",
+    "tools_lede": "They run in your browser and send no data. Two practical examples of how we work.",
+    "calc_h": "How much time automation could give back",
+    "demo_h": "Work samples (DEMO).",
+    "demo_lede": "Real delivery formats with invented data. These are not client projects: they show the structure, columns and level of detail you receive.",
+    "demo_flag": "DEMO · invented data",
+    "about_k": "About",
+    "about_h": "Shaya-Tech: technology applied with method.",
+    "about_p": "Shaya-Tech is the professional practice of Shaya Ahmadi, based in Italy and working remotely. Before AI and digital work I spent eight years in quality control, mechanical design and production management. That is where the method comes from: define the requirement, check the evidence, document the decision.",
+    "con_extra": "For commission-based partnership proposals write to",
+    "nav": [("Problems", "problems"), ("Services", "services"), ("Tools", "tools"), ("Samples", "samples"), ("About", "background")],
+    "bar": ["Problems", "Services", "Contact"],
 },
 }
 
@@ -246,7 +311,7 @@ def apply(g):
             '<meta name="theme-color" content="#070D18">', '<meta name="color-scheme" content="dark light">',
             '<link rel="preload" href="/assets/fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>',
             '<link rel="preload" href="/assets/fonts/figtree.woff2" as="font" type="font/woff2" crossorigin>',
-            '<link rel="stylesheet" href="/assets/css/site.css?v=31">',
+            '<link rel="stylesheet" href="/assets/css/site.css?v=33">',
             '<script>document.documentElement.classList.add("js")</script>',
             f'<meta property="og:type" content="website"><meta property="og:site_name" content="Shaya-Tech"><meta property="og:locale" content="{L["locale"]}">',
             f'<meta property="og:title" content="{E(title)}"><meta property="og:description" content="{E(desc)}"><meta property="og:url" content="{url}">',
@@ -259,7 +324,7 @@ def apply(g):
     def header(L, current=None, alt_path="/"):
         a = A[L["lang"]]; pre = L["prefix"]; U = SVC_UI[L["lang"]]; v = V3[L["lang"]]
         links = ""
-        for t, anc in v["nav"]:
+        for t, anc in V4[L["lang"]]["nav"]:
             h = f"{pre}/{U['dir']}/" if anc is None else (f"{pre}/insights/" if anc == "ins" else f"{pre}/#{anc}")
             links += f'<a href="{h}"{" aria-current=\"page\"" if current == h else ""}>{E(t)}</a>'
         return f'''<a class="skip" href="#main">{E(L["skip"])}</a>
@@ -278,13 +343,13 @@ def apply(g):
 <div class="foot-top">
 <div class="foot-brand"><p>{E(V3[L["lang"]]["foot_tag"])}</p><a class="btn" href="{pre}/#{a["con"]}">{E(L["cta"])}</a></div>
 <div><h2>{"Aree" if it else "Practices"}</h2><ul>{prs}</ul></div>
-<div><h2>{"Sito" if it else "Site"}</h2><ul><li><a href="{pre}/{U["dir"]}/">{E(H[L["lang"]]["all"])}</a></li><li><a href="{pre}/#{a["pt"]}">{"Partnership a provvigione" if it else "Commission partnerships"}</a></li><li><a href="{pre}/#{a["smp"]}">{"Esempi di consegna" if it else "Sample deliverables"}</a></li><li><a href="{pre}/#{a["tool"]}">{"Strumenti gratuiti" if it else "Free tools"}</a></li><li><a href="{pre}/insights/">Insights</a></li><li><a href="{pre}/privacy.html">{E(L["privacy_label"])}</a></li><li><a href="{L["other_prefix"]}/" lang="{L["other_lang"]}">{E(L["other_label"])}</a></li></ul></div>
+<div><h2>{"Sito" if it else "Site"}</h2><ul><li><a href="{pre}/{U["dir"]}/">{E(H[L["lang"]]["all"])}</a></li><li><a href="{pre}/#{a["con"]}">{"Partnership a provvigione" if it else "Commission partnerships"}</a></li><li><a href="{pre}/#{a["smp"]}">{"Esempi (DEMO)" if it else "Samples (DEMO)"}</a></li><li><a href="{pre}/#{a["tool"]}">{"Strumenti gratuiti" if it else "Free tools"}</a></li><li><a href="{pre}/insights/">Insights</a></li><li><a href="{pre}/privacy.html">{E(L["privacy_label"])}</a></li><li><a href="{L["other_prefix"]}/" lang="{L["other_lang"]}">{E(L["other_label"])}</a></li></ul></div>
 <div><h2>{E(L["foot_con"])}</h2><ul><li><a href="mailto:{c["email"]}">{c["email"]}</a></li>{phone}<li><a href="{c["linkedin"]}" rel="me noopener">LinkedIn</a></li><li><a href="{c["youtube"]}" rel="me noopener">YouTube</a></li><li><a href="{c["x"]}" rel="me noopener">X</a></li><li><a href="{c["tiktok"]}" rel="me noopener">TikTok</a></li></ul></div>
 </div>
 <p class="wordmark" aria-hidden="true" translate="no">Shaya-Tech</p>
 <div class="legal"><p>{E(legal)}</p><p>© {c["year"]} Shaya-Tech</p></div>
 </div></footer>
-<script src="/assets/js/site.js?v=31" defer></script>
+<script src="/assets/js/site.js?v=33" defer></script>
 {g["cf_beacon"]()}'''
 
     def poster():
@@ -315,31 +380,20 @@ def apply(g):
 </div>'''
 
     def home(L):
-        lang = L["lang"]; a = A[lang]; c = CONFIG; f = L["f"]; h = H[lang]; v = V3[lang]; U = SVC_UI[lang]
+        lang = L["lang"]; a = A[lang]; c = CONFIG; f = L["f"]; h = H[lang]; v = V3[lang]; w = V4[lang]; U = SVC_UI[lang]
+        pa = "problemi" if lang == "it" else "problems"; ta = "strumenti" if lang == "it" else "tools"
         stations = "".join(f'<li><a href="#{a["pr"]}-{p["id"]}"><span class="sd" aria-hidden="true"></span>{E(p[lang][1])}</a></li>' for p in PRACTICES)
         facts = "".join(f'<div><dt>{E(k)}</dt><dd>{E(x)}</dd></div>' for k, x in v["facts"])
-        st_words = " ".join(f'<span class="w">{E(w)}</span>' for w in v["st_h"].split())
-        # practices: sticky stage + chapters
+        probs = "".join(f'<li><h3>{E(t)}</h3><p>{E(d)}</p><a class="link" href="{svc_url(L, SERVICES[i])}">{E(SERVICES[i][lang]["title"])} · {E(SERVICES[i][lang]["price"])}</a></li>' for t, d, i in w["probs"])
         stage = "".join(f'<div class="stage-art" data-art="{k}"{"" if k == 0 else " hidden"}>{art(p["art"])}</div>' for k, p in enumerate(PRACTICES))
         chapters = ""
         for k, p in enumerate(PRACTICES):
             name, short, blurb = p[lang]
-            links = "".join(f'<li><a href="{svc_url(L, SERVICES[i])}"><span><b>S{i + 1}</b>{E(SERVICES[i][lang]["title"])}</span><strong class="num">{E(SERVICES[i][lang]["price"])}</strong></a></li>' for i in p["svc"])
-            chapters += f'''<article class="chapter" id="{a["pr"]}-{p["id"]}" data-ch="{k}">
-<div class="ch-art">{art(p["art"])}</div>
-<p class="ch-k"><span class="sd" aria-hidden="true"></span>{E(short)}</p>
-<h3>{E(name)}</h3><p class="ch-p">{E(blurb)}</p>
-<p class="ch-av">{E(v["pr_avail"])}</p><ul class="ch-svc">{links}</ul></article>'''
-        cases = "".join(f'<li><h3>{E(t)}</h3><p>{E(d)}</p></li>' for t, d in v["ai_cases"])
-        flow = "".join(f'<li><span class="fl-dot" aria-hidden="true"></span><span>{E(x)}</span></li>' for x in v["flow"])
+            links = "".join(f'<li><a href="{svc_url(L, SERVICES[i])}"><span>{E(SERVICES[i][lang]["title"])}</span><strong class="num">{E(SERVICES[i][lang]["price"])}</strong></a></li>' for i in p["svc"])
+            chapters += (f'<article class="chapter" id="{a["pr"]}-{p["id"]}" data-ch="{k}">\n<div class="ch-art">{art(p["art"])}</div>\n'
+                         f'<p class="ch-k"><span class="sd" aria-hidden="true"></span>{E(short)}</p>\n<h3>{E(name)}</h3><p class="ch-p">{E(blurb)}</p>\n'
+                         f'<p class="ch-av">{E(v["pr_avail"])}</p><ul class="ch-svc">{links}</ul></article>')
         msteps = "".join(f'<li><span class="st-n num" aria-hidden="true">0{k + 1}</span><h3>{E(t)}</h3><p>{E(d)}</p></li>' for k, (t, d) in enumerate(v["m_steps"]))
-        # price index with practice filter
-        chips = f'<button type="button" aria-pressed="true" data-f="all">{E(v["filter_all"])}</button>' + "".join(f'<button type="button" aria-pressed="false" data-f="{p["id"]}">{E(p[lang][1])}</button>' for p in PRACTICES)
-        rows = ""
-        for i in (4, 0, 5, 3, 2, 1, 6):
-            s = SERVICES[i][lang]; p = practice_of(i)
-            rows += f'<li data-p="{p["id"]}"><a href="{svc_url(L, SERVICES[i])}"><span class="code">S{i + 1}</span><span class="nm">{E(s["title"])}<small>{E(p[lang][0])}</small></span><span class="ds">{E(L["pkgs"][i][1])}</span><span class="tm">{E(s["time"])}</span><span class="pr num">{E(s["price"])}</span><span class="go">{ICO["arrow"]}</span></a></li>'
-        # samples
         tabs = f'<button role="tab" id="tab-eval" aria-controls="pan-eval" aria-selected="true" tabindex="0" data-hash="eval">{E(v["eval_tab"])}</button>'
         panels = f'<div class="panel-doc" role="tabpanel" id="pan-eval" aria-labelledby="tab-eval" tabindex="0">{eval_sheet(L)}<div class="doc-foot"><a class="link" href="{svc_url(L, SERVICES[6])}">{E(h["smp_more"])}: {E(SERVICES[6][lang]["title"])}</a></div></div>'
         for (sid, nm, si, sub, cols, srows, foot) in SAMPLES[lang]:
@@ -354,58 +408,55 @@ def apply(g):
                     else:
                         cells += f'<td>{E(val)}</td>'
                 trs += f"<tr>{cells}</tr>"
-            panels += f'''<div class="panel-doc" role="tabpanel" id="pan-{sid}" aria-labelledby="tab-{sid}" tabindex="0" hidden>
-<div class="doc-head"><div><h3>{E(nm)}</h3><p>{E(sub)}</p></div><span class="pill">{E(h["smp_flag"])}</span></div>
-<div class="table-wrap" tabindex="0" role="region" aria-label="{E(nm)}"><table class="data"><thead><tr>{thr}</tr></thead><tbody>{trs}</tbody></table></div>
-<div class="doc-foot"><p class="muted">{E(foot)}</p><a class="link" href="{svc_url(L, SERVICES[si])}">{E(h["smp_more"])}: {E(SERVICES[si][lang]["title"])}</a></div></div>'''
-        who = "".join(f'<li><span class="who-n num" aria-hidden="true">{k + 1:02d}</span><div><h3>{E(t)}</h3><p>{E(d)}</p></div></li>' for k, (t, d) in enumerate(v["pt_who"]))
-        terms = "".join(f'<li><strong>{E(t)}</strong><span>{E(d)}</span></li>' for t, d in v["pt_terms"])
+            panels += (f'<div class="panel-doc" role="tabpanel" id="pan-{sid}" aria-labelledby="tab-{sid}" tabindex="0" hidden>\n'
+                       f'<div class="doc-head"><div><h3>{E(nm)}</h3><p>{E(sub)}</p></div><span class="pill">{E(w["demo_flag"])}</span></div>\n'
+                       f'<div class="table-wrap" tabindex="0" role="region" aria-label="{E(nm)}"><table class="data"><thead><tr>{thr}</tr></thead><tbody>{trs}</tbody></table></div>\n'
+                       f'<div class="doc-foot"><p class="muted">{E(foot)}</p><a class="link" href="{svc_url(L, SERVICES[si])}">{E(h["smp_more"])}: {E(SERVICES[si][lang]["title"])}</a></div></div>')
         tl = "".join(f'<li{" class=\"now\"" if k == len(h["tl"]) - 1 else ""}><span class="yr num">{E(y)}</span><h3>{E(t)}</h3><p>{E(d)}</p></li>' for k, (y, t, d) in enumerate(h["tl"]))
-        mlist = "".join(f"<li><strong>{E(t)}</strong><span>{E(d)}</span></li>" for t, d in h["mk"])
-        posts = "".join(f'<li><a href="{L["prefix"]}/insights/{q[lang]["slug"]}.html"><span class="meta">{E(q[lang]["date_h"])}</span><span>{E(q[lang]["title"])}</span><span class="go" aria-hidden="true">{ICO["arrow"]}</span></a></li>' for q in POSTS[:3])
         topics = "".join(f"<option>{E(t)}</option>" for t in f["topics"])
         phone_li = f'<li><span class="k">{E(L["k_phone"])}</span><a href="tel:{c["phone_href"]}">{c["phone"]}</a></li>' if c["show_phone"] else ""
         pt_mail = f'mailto:{c["email"]}?subject={E(v["pt_subject"]).replace(" ", "%20")}'
-        go_href = {"free": f'#{a["con"]}" data-topic="0', "buy": f'#{a["svc"]}', "partner": pt_mail}
-        go = "".join(f'<li class="go-{k}"><h3>{E(t)}</h3><p>{E(d)}</p><a class="btn{" amber" if k == "partner" else (" ghost" if k == "buy" else "")}" href="{go_href[k]}">{E(b)}</a></li>' for t, d, b, k in v["go"])
-        photo = os.path.exists(os.path.join(ROOT, "assets", "img", "founder.jpg"))
-        founder_img = f'<figure class="founder-photo"><img src="/assets/img/founder.jpg" width="800" height="1000" loading="lazy" alt="Shaya Ahmadi"></figure>' if photo else ""
-        bar = v["bar"]
-        actionbar = f'<nav class="actionbar" aria-label="{E(v["stations"])}"><a href="{L["prefix"]}/{U["dir"]}/">{E(bar[0])}</a><a href="#{a["svc"]}">{E(bar[1])}</a><a class="btn sm" href="#{a["con"]}" data-topic="0">{E(bar[2])}</a></nav>'
-        return f'''
+        bar = w["bar"]
+        actionbar = f'<nav class="actionbar" aria-label="{E(v["stations"])}"><a href="#{pa}">{E(bar[0])}</a><a href="#{a["svc"]}">{E(bar[1])}</a><a class="btn sm" href="#{a["con"]}" data-topic="0">{E(bar[2])}</a></nav>'
+        form_note = "" if c["formspree_id"] else f'<p class="form-note">{E(f["note_mail"])}</p>'
+        dots = "".join(f'<li data-dot="{k}"></li>' for k in range(len(PRACTICES)))
+        return f"""
 <section class="hero" aria-labelledby="h1">
 <div class="hero-bg" aria-hidden="true">{poster()}<canvas class="route3d" data-route3d></canvas><div class="hero-vignette"></div></div>
 <div class="wrap hero-in">
 <h1 id="h1">{E(v["h1"])}</h1>
 <div class="hero-foot">
-<div><p class="lede">{E(v["lede"])}</p><p class="trust"><span class="sd" aria-hidden="true"></span>{E(v["trust"])}</p></div>
-<div class="actions"><a class="btn" href="#{a["con"]}" data-topic="0">{E(v["cta1"])}</a><a class="btn ghost" href="#{a["svc"]}">{E(v["cta2"])}</a></div>
+<div><p class="lede">{E(w["lede"])}</p><p class="trust"><span class="sd" aria-hidden="true"></span>{E(w["trust"])}</p></div>
+<div class="actions"><a class="btn" href="#{a["con"]}" data-topic="0">{E(v["cta1"])}</a><a class="btn ghost" href="#{pa}">{E(w["cta2"])}</a></div>
 </div>
 <nav class="stations" aria-label="{E(v["stations"])}"><ul>{stations}</ul></nav>
 </div>
 </section>
 
-<section class="statement dark" aria-labelledby="st-h"><div class="wrap">
-<h2 id="st-h" class="lit" data-lit>{st_words}</h2>
-<dl class="facts">{facts}</dl>
+<section id="{pa}" class="ai dark" aria-labelledby="prob-h"><div class="wrap">
+<div class="ai-top"><p class="kicker">{E(w["prob_k"])}</p><h2 id="prob-h">{E(w["prob_h"])}</h2><p class="lede">{E(w["prob_lede"])}</p></div>
+<ul class="cases probs">{probs}</ul>
 </div></section>
 
-<section id="{a["pr"]}" class="practices dark" aria-labelledby="pr-h"><div class="wrap">
-<div class="sec-head"><h2 id="pr-h">{E(v["pr_h"])}</h2><p class="lede">{E(v["pr_lede"])}</p></div>
+<section id="{a["svc"]}" class="practices dark" aria-labelledby="svc-h"><div class="wrap">
+<div class="sec-head"><h2 id="svc-h">{E(w["svc_h"])}</h2><p class="lede">{E(w["svc_lede"])}</p></div>
 <div class="pr-grid">
-<div class="stage" data-stage aria-hidden="true"><div class="stage-card" data-tilt>{stage}<div class="stage-glow"></div></div><ol class="stage-dots">{"".join(f'<li data-dot="{k}"></li>' for k in range(len(PRACTICES)))}</ol></div>
+<div class="stage" data-stage aria-hidden="true"><div class="stage-card" data-tilt>{stage}<div class="stage-glow"></div></div><ol class="stage-dots">{dots}</ol></div>
 <div class="chapters">{chapters}</div>
 </div>
-<p class="pr-more">{E(v["pr_more"])} <a class="link" href="#{a["con"]}">{E(L["cta"])}</a></p>
+<div class="svc-foot"><p>{E(h["partner_note"])}</p><a class="link" href="{L["prefix"]}/{U["dir"]}/">{E(h["all"])}</a></div>
 </div></section>
 
-<section id="{a["ai"]}" class="ai dark" aria-labelledby="ai-h"><div class="wrap">
-<div class="ai-top"><p class="kicker">{E(v["ai_k"])}</p><h2 id="ai-h">{E(v["ai_h"])}</h2><p class="lede">{E(v["ai_lede"])}</p></div>
-<ol class="flow" aria-label="{E(v["flow_aria"])}">{flow}</ol>
-<div class="ai-grid">
-<ul class="cases">{cases}<li class="cases-link"><a class="link" href="{svc_url(L, SERVICES[4])}">S5 · {E(SERVICES[4][lang]["title"])} · {E(SERVICES[4][lang]["price"])}</a></li></ul>
-{calc(L)}
-</div>
+<section id="{ta}" class="tools" aria-labelledby="tools-h"><div class="wrap">
+<div class="sec-head"><h2 id="tools-h">{E(w["tools_h"])}</h2><p class="lede">{E(w["tools_lede"])}</p></div>
+<div id="{a["tool"]}"><h3 class="tool-sub">{E(h["tool_h"])}</h3><p class="muted">{E(h["tool_lede"])}</p>
+{tool_html(L)}</div>
+<div class="ai-grid tools-calc"><div><h3 class="tool-sub">{E(w["calc_h"])}</h3><p class="muted">{E(v["ai_lede"])}</p></div>{calc(L)}</div>
+</div></section>
+
+<section id="{a["smp"]}" class="samples" aria-labelledby="smp-h"><div class="wrap">
+<div class="sec-head"><h2 id="smp-h">{E(w["demo_h"])}</h2><p class="lede">{E(w["demo_lede"])}</p></div>
+<div class="win" data-tabs><div class="win-bar"><span></span><span></span><span></span><div class="tabs" role="tablist" aria-label="{E(w["demo_h"])}">{tabs}</div></div>{panels}</div>
 </div></section>
 
 <section id="{a["proc"]}" class="method" aria-labelledby="m-h"><div class="wrap">
@@ -413,51 +464,11 @@ def apply(g):
 <ol class="msteps">{msteps}</ol>
 </div></section>
 
-<section id="{a["svc"]}" class="prices" aria-labelledby="svc-h"><div class="wrap">
-<div class="sec-head split"><h2 id="svc-h">{E(v["svc_h"])}</h2><p class="lede">{E(v["svc_lede"])}</p></div>
-<div class="chips" role="group" aria-label="{E(v["stations"])}" data-filter>{chips}</div>
-<ul class="price-list" data-list>{rows}</ul>
-<div class="svc-foot"><p>{E(h["partner_note"])}</p><a class="link" href="{L["prefix"]}/{U["dir"]}/">{E(h["all"])}</a></div>
-</div></section>
-
-<section id="{a["pt"]}" class="partner dark" aria-labelledby="pt-h"><div class="wrap">
-<p class="kicker">{E(v["pt_k"])}</p>
-<h2 id="pt-h">{E(v["pt_h"])}</h2>
-<div class="pt-grid">
-<div><p class="lede">{E(v["pt_lede"])}</p><ul class="terms">{terms}</ul><a class="btn amber" href="{pt_mail}">{E(v["pt_cta"])}</a></div>
-<ul class="pt-who">{who}</ul>
-</div>
-</div></section>
-
-<section id="{a["smp"]}" class="samples" aria-labelledby="smp-h"><div class="wrap">
-<div class="sec-head"><h2 id="smp-h">{E(h["smp_h"])}</h2><p class="lede">{E(v["smp_lede"])}</p></div>
-<div class="win" data-tabs><div class="win-bar"><span></span><span></span><span></span><div class="tabs" role="tablist" aria-label="{E(h["smp_h"])}">{tabs}</div></div>{panels}</div>
-</div></section>
-
-<section id="{a["tool"]}" class="tools" aria-labelledby="tool-h" data-collapse="{E(v["tool_open"])}"><div class="wrap">
-<div class="sec-head"><h2 id="tool-h">{E(h["tool_h"])}</h2><p class="lede">{E(h["tool_lede"])}</p></div>
-{tool_html(L)}
-</div></section>
-
-<section id="{a["mk"]}" class="markets-sec dark" aria-labelledby="mk-h"><div class="wrap markets">
-<div><h2 id="mk-h">{E(h["mk_h"])}</h2><p class="lede">{E(h["mk_lede"])}</p><ul class="mlist">{mlist}</ul></div>
-{routes_svg(L)}
-</div></section>
-
 <section id="{a["bg"]}" class="founder" aria-labelledby="bg-h"><div class="wrap">
-<p class="kicker">{E(v["bg_k"])}</p>
-<div class="bg-grid{" has-photo" if photo else ""}">{founder_img}<h2 id="bg-h">{E(v["bg_h"])}</h2><div><p class="lede">{E(v["bg_p"])}</p><p><a class="link" href="{c["linkedin"]}" rel="me noopener">{E(h["bg_more"])}</a></p></div></div>
+<p class="kicker">{E(w["about_k"])}</p>
+<div class="bg-grid"><h2 id="bg-h">{E(w["about_h"])}</h2><div><p class="lede">{E(w["about_p"])}</p><p><a class="link" href="{c["linkedin"]}" rel="me noopener">{E(h["bg_more"])}</a></p></div></div>
+<dl class="facts">{facts}</dl>
 <ol class="timeline">{tl}</ol>
-</div></section>
-
-<section class="insights" aria-labelledby="ins-h"><div class="wrap">
-<div class="sec-head split"><h2 id="ins-h">{E(h["ins_h"])}</h2><p><a class="link" href="{L["prefix"]}/insights/">{E(L["ins_all"])}</a></p></div>
-<ul class="posts">{posts}</ul>
-</div></section>
-
-<section class="start" aria-labelledby="go-h"><div class="wrap">
-<h2 id="go-h">{E(v["go_h"])}</h2>
-<ol class="go">{go}</ol>
 </div></section>
 
 <section id="{a["con"]}" class="contact-sec dark" aria-labelledby="con-h"><div class="wrap contact">
@@ -466,7 +477,8 @@ def apply(g):
 <li><span class="k">{E(L["k_email"])}</span><a href="mailto:{c["email"]}">{c["email"]}</a></li>
 {phone_li}
 <li><span class="k">{E(L["k_li"])}</span><a href="{c["linkedin"]}" rel="me noopener">linkedin.com/in/shaya-ahmadi</a></li>
-</ul></div>
+</ul>
+<p class="muted">{E(w["con_extra"])} <a href="{pt_mail}">{c["email"]}</a>.</p></div>
 <form class="inquiry" novalidate data-fs="{E(c["formspree_id"])}" data-to="{c["email"]}" data-subject="{E(f["subject"])}" data-msg-ok="{E(f["ok"])}" data-msg-mail="{E(f["mail"])}" data-msg-err="{E(f["err"])}" data-msg-sending="{E(f["sending"])}">
 <div class="row2">
 <div class="field"><label for="f-name">{E(f["name"])}</label><input id="f-name" name="name" data-label="{E(f["name"])}" autocomplete="name" required></div>
@@ -481,30 +493,30 @@ def apply(g):
 <div class="hp" aria-hidden="true"><label>{E(f["hp"])}<input name="_gotcha" tabindex="-1" autocomplete="off"></label></div>
 <label class="check"><input type="checkbox" name="privacy" required><span>{f["consent"]}</span></label>
 <button class="btn" type="submit">{E(f["submit"])}</button>
-{"" if c["formspree_id"] else f'<p class="form-note">{E(f["note_mail"])}</p>'}
+{form_note}
 <p class="form-status" role="status" aria-live="polite"></p>
 </form>
 </div></section>
-{actionbar}'''
+{actionbar}"""
 
     def svc_index(L):
         lang = L["lang"]; U = SVC_UI[lang]; h = H[lang]; v = V3[lang]; a = A[lang]
         blocks = ""
         for p in PRACTICES:
-            items = "".join(f'<li><a href="{svc_url(L, SERVICES[i])}"><span class="code">S{i + 1}</span><span class="nm">{E(SERVICES[i][lang]["title"])}</span><span class="ds">{E(SERVICES[i][lang]["desc"])}</span><span class="mt"><span>{E(SERVICES[i][lang]["time"])}</span><strong class="num">{E(SERVICES[i][lang]["price"])}</strong></span></a></li>'
+            items = "".join(f'<li><a href="{svc_url(L, SERVICES[i])}"><span class="nm">{E(SERVICES[i][lang]["title"])}</span><span class="ds">{E(SERVICES[i][lang]["desc"])}</span><span class="mt"><span>{E(SERVICES[i][lang]["time"])}</span><strong class="num">{E(SERVICES[i][lang]["price"])}</strong></span></a></li>'
                             for i in p["svc"] if practice_of(i) is p)
             if items:
                 blocks += f'<div class="idx-block"><div class="idx-head"><div class="idx-art">{art(p["art"])}</div><div><h2>{E(p[lang][0])}</h2><p>{E(p[lang][2])}</p></div></div><ul class="svc-cards">{items}</ul></div>'
         return f'''<section class="page-head"><div class="wrap"><div class="sec-head"><h1>{E(U["idx_h"])}</h1><p class="lede">{E(h["svc_idx_lede"])} {E(L["pkg_lede"].split(". ", 1)[-1])}</p></div>
 {blocks}
-<div class="intro-card"><div><h2 class="h3">{E(v["pt_h"])}</h2><p>{E(v["pt_lede"])}</p></div><a class="btn amber" href="{L["prefix"]}/#{a["pt"]}">{E(v["pt_cta"])}</a></div>
+<div class="intro-card"><div><h2 class="h3">{E(v["pt_h"])}</h2><p>{E(v["pt_lede"])}</p></div><a class="btn amber" href="mailto:{CONFIG["email"]}?subject={E(v["pt_subject"]).replace(" ", "%20")}">{E(v["pt_cta"])}</a></div>
 </div></section>'''
 
     orig_svc_page = g["svc_page"]
     def svc_page(L, S):
         body, ld = orig_svc_page(L, S)
         i = SERVICES.index(S); p = practice_of(i); lang = L["lang"]
-        tag = f'<p class="svc-tag"><span class="code">S{i + 1}</span><a href="{L["prefix"]}/#{A[lang]["pr"]}-{p["id"]}">{E(p[lang][0])}</a></p>'
+        tag = f'<p class="svc-tag"><a href="{L["prefix"]}/#{A[lang]["pr"]}-{p["id"]}">{E(p[lang][0])}</a></p>'
         body = body.replace('<h1>', tag + '<h1>', 1)
         return body, ld
 

@@ -569,3 +569,16 @@ body:not(:has(.hero)) .site-head{background:rgba(7,13,24,.94);border-bottom-colo
   .wordmark{margin-top:40px}
   .site-foot{padding-top:56px}
 }
+/* home v4 (preview 18 Dec): problems grid + tools section */
+.probs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 clamp(24px,3vw,48px);margin-top:clamp(32px,5vh,56px)}
+.probs li{display:flex;flex-direction:column;gap:10px}
+.probs .link{margin-top:auto;font-size:15px}
+.tool-sub{font-size:22px;margin:0 0 8px}
+.tools-calc{margin-top:clamp(56px,9vh,96px)}
+.founder .facts{margin-top:clamp(32px,5vh,56px)}
+@media (max-width:1000px){.probs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){.probs{grid-template-columns:minmax(0,1fr)}}
+/* fix: the sheet reveal class "go" collided with the .go steps grid (Indicazione overlap) */
+.sheet.go{display:block;margin:0;grid-template-columns:none;gap:0}
+.founder .facts dt{color:#5a6577}
+.contact .muted{color:#8f9cb0}
