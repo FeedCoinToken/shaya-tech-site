@@ -7,6 +7,7 @@ Pages are written next to this file (GitHub Pages serves the repo root).
 import sys, html, json, os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from services_content import SERVICES, SVC_UI
+import pilot_report
 
 CONFIG = {
     "domain": "https://shaya-tech.com",
@@ -992,13 +993,15 @@ def build():
             path = f"{pre}/insights/{me['slug']}.html"
             write(path, page(L, me.get("seo_title", me["title"]) + " | Shaya-Tech", me["desc"], path, f"{opre}/insights/{other['slug']}.html", body, current=f"{pre}/insights/", extra_head=ld))
             urls.append(path)
+    pilot_urls = pilot_report.write_pages(globals())
     nf = f'<section class="page-head"><div class="wrap"><h1>{E(IT["nf_h"])}</h1><p>{E(IT["nf_p"])}</p><p><a class="btn" href="/">{E(IT["nf_home"])}</a></p><p lang="en"><a href="/en/">{E(EN["nf_home"])} (English)</a></p></div></section>'
     write("/404.html", page(IT, IT["nf_title"], IT["nf_p"], "/404.html", "/en/", nf).replace('<link rel="canonical"', '<meta name="robots" content="noindex">\n<link rel="canonical"'))
     write("/portfolio.html", '<!doctype html><html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Esempi di lavoro | Shaya-Tech</title><meta name="robots" content="noindex, follow"><meta http-equiv="refresh" content="0; url=https://shaya-tech.com/#esempi"><script>location.replace("/#esempi")</script></head><body><p>Questa pagina è stata spostata: <a href="/#esempi">esempi di lavoro di Shaya-Tech</a> · <a href="/en/#samples">work samples (EN)</a>.</p></body></html>\n')
     sm = "".join(f"<url><loc>{CONFIG['domain']}{u}</loc><lastmod>{CONFIG['updated']}</lastmod></url>" for u in urls)
+    sm += "".join(f"<url><loc>{CONFIG['domain']}{u}</loc><lastmod>{pilot_report.UPDATED}</lastmod></url>" for u in pilot_urls)
     write("/sitemap.xml", f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{sm}</urlset>\n')
     write("/robots.txt", f"User-agent: *\nAllow: /\nSitemap: {CONFIG['domain']}/sitemap.xml\n")
-    print("built", len(urls), "pages")
+    print("built", len(urls) + len(pilot_urls), "pages")
 
 if __name__ == "__main__":
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
