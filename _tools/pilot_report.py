@@ -110,6 +110,9 @@ P = {
     "msg_l": "Which report do you make today, and which files do you use?",
     "subject": "Request: monthly report pilot", "topic": "Monthly marketing report pilot (€390)",
     "crumb": "All services",
+    "idx_h": "Paid pilot", "idx_p": "A separate service with a fixed scope and price. It is new, and so far it has been tested with invented data only.",
+    "idx_ds": "Four CSV files become one monthly marketing report in Excel and PDF. Contradicting figures are held back and a person approves.",
+    "idx_time": "first version in 7 working days", "idx_price": "€390",
 },
 "it": {
     "slug": "report-marketing-mensile",
@@ -211,6 +214,9 @@ P = {
     "msg_l": "Quale report preparate oggi e quali file usate?",
     "subject": "Richiesta: pilota report mensile", "topic": "Progetto pilota report marketing mensile (390 €)",
     "crumb": "Tutti i servizi",
+    "idx_h": "Progetto pilota a pagamento", "idx_p": "Un servizio separato, con contenuto e prezzo fissi. È nuovo e finora è stato provato solo con dati inventati.",
+    "idx_ds": "Quattro file CSV diventano un report marketing mensile in Excel e PDF. I dati in contrasto vengono sospesi e una persona approva.",
+    "idx_time": "prima versione in 7 giorni lavorativi", "idx_price": "390 €",
     "note_mail": "Premendo il pulsante si apre il vostro programma di posta con il messaggio già compilato. Se non si apre, scrivete direttamente a info@shaya-tech.com.",
     "mail": "Si è aperto il vostro programma di posta con il messaggio già compilato: premete Invia per completare.",
     "consent": "Ho letto l'<a href=\"/privacy.html\">informativa privacy</a>.",
@@ -348,6 +354,13 @@ def jsonld(lang, g):
               {"@type": "ListItem", "position": 2, "name": U["idx_h"], "item": c["domain"] + f'{L["prefix"]}/{U["dir"]}/'},
               {"@type": "ListItem", "position": 3, "name": p["h1"], "item": url}]}]
     return CSS + "".join(f'\n<script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>' for x in ld)
+
+
+def index_block(lang, g):
+    """The pilot's own block at the end of the services list, apart from the seven services."""
+    p = P[lang]
+    return (f'<div class="idx-block"><div class="idx-head" style="grid-template-columns:minmax(0,1fr)"><div><h2>{E(p["idx_h"])}</h2><p>{E(p["idx_p"])}</p></div></div><ul class="svc-cards"><li><a href="{path(lang, g)}">'
+            f'<span class="nm">{E(p["name"])}</span><span class="ds">{E(p["idx_ds"])}</span><span class="mt"><span>{E(p["idx_time"])}</span><strong class="num">{E(p["idx_price"])}</strong></span></a></li></ul></div>')
 
 
 def write_pages(g):
