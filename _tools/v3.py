@@ -2,6 +2,7 @@
 # Applied on top of build.py: same URLs, services, prices, samples, tools and legal texts; new identity,
 # home structure and practice architecture. Run: python3 _tools/build.py
 import json, random, html, os
+import pilot_report
 
 E = html.escape
 
@@ -507,6 +508,7 @@ def apply(g):
                             for i in p["svc"] if practice_of(i) is p)
             if items:
                 blocks += f'<div class="idx-block"><div class="idx-head"><div class="idx-art">{art(p["art"])}</div><div><h2>{E(p[lang][0])}</h2><p>{E(p[lang][2])}</p></div></div><ul class="svc-cards">{items}</ul></div>'
+        blocks += pilot_report.index_block(lang, g)
         return f'''<section class="page-head"><div class="wrap"><div class="sec-head"><h1>{E(U["idx_h"])}</h1><p class="lede">{E(h["svc_idx_lede"])} {E(L["pkg_lede"].split(". ", 1)[-1])}</p></div>
 {blocks}
 <div class="intro-card"><div><h2 class="h3">{E(v["pt_h"])}</h2><p>{E(v["pt_lede"])}</p></div><a class="btn amber" href="mailto:{CONFIG["email"]}?subject={E(v["pt_subject"]).replace(" ", "%20")}">{E(v["pt_cta"])}</a></div>
